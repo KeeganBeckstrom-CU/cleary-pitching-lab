@@ -1,0 +1,112 @@
+pitcher,week,opponent,pitches,strikes,first_pitches,fps,csw_pitches,csw,k,bb,fb_avg,fb_max
+Balen Retchko,1,Intersquad,16,11,4,3,16,10,3,1,80.5,82.3
+Brady Tobias,1,Intersquad,16,11,3,3,16,5,2,0,89.0,90.0
+Bryson Roberts,1,Intersquad,21,10,5,3,21,0,0,1,77.0,79.0
+Connor Sindlinger,1,Intersquad,27,14,6,4,27,8,1,2,83.0,85.3
+Connor Zaborny,1,Intersquad,18,10,3,2,18,7,2,1,79.4,80.6
+Darion Amico,1,Intersquad,19,14,6,4,19,8,2,0,87.3,88.5
+Dylan Bloink,1,Intersquad,14,9,3,2,14,4,1,0,78.7,80.4
+Fin Stanaway,1,Intersquad,25,13,5,1,25,8,3,1,83.6,84.8
+Grady Langdon,1,Intersquad,10,7,3,2,10,4,2,0,74.0,75.0
+Hector Montilla,1,Intersquad,21,11,5,2,21,9,2,2,87.8,88.8
+Jack Siik,1,Intersquad,24,14,5,1,24,8,3,1,83.8,85.8
+Jacob Noseworthy,1,Intersquad,29,15,7,5,29,5,1,1,,
+John McNicol,1,Intersquad,15,9,3,3,15,4,1,0,84.3,85.0
+Joseph Schertzer,1,Intersquad,19,13,4,0,19,7,2,0,82.8,84.7
+Luke Hurliman,1,Intersquad,14,8,5,4,14,3,1,2,78.4,80.0
+Luke Nicholson,1,Intersquad,18,11,4,2,18,7,2,0,80.0,81.0
+Matheus Chimeri,1,Intersquad,13,4,4,1,13,4,0,3,80.1,81.8
+Thomas Harmsworth,1,Intersquad,21,13,4,3,21,9,3,0,87.0,88.1
+Vincenzo Miano,1,Intersquad,17,9,3,0,17,4,2,0,83.2,84.5
+Wyatt Jelley-Reid,1,Intersquad,19,9,5,2,19,3,0,1,75.5,77.0
+Balen Retchko,2,Ancilla,27,20,9,7,27,11,2,1,78.9,82.1
+Brady Tobias,2,Ancilla CC,29,18,7,4,29,11,4,0,87.6,89.6
+Connor Sindlinger,2,Ancilla,41,23,10,3,41,17,4,2,83.1,84.9
+Darion Amico,2,Ancilla,24,19,7,4,24,12,2,0,86.8,88.5
+Fin Stanaway,2,Ancilla,27,19,6,4,27,11,2,0,,
+Grady Langdon,2,Hartland,24,13,,,,,1,0,72.4,76.2
+Hector Montilla,2,Ancilla,25,13,6,4,25,8,2,1,87.3,89.4
+Jack Siik,2,Hartland,56,31,,,,,3,3,83.4,86.0
+John McNicol,2,Intersquad,17,9,3,2,17,5,1,0,81.8,82.5
+Joseph Schertzer,2,Hartland,34,21,,,,,1,0,,
+Luke Hurliman,2,Hartland,26,15,,,,,3,1,78.3,81.6
+Matheus Chimeri,2,Intersquad,26,12,5,2,26,6,2,2,81.0,82.7
+Noah Arbogast,2,Hartland,34,21,,,,,2,1,,
+Thomas Harmsworth,2,Intersquad,21,16,6,5,21,7,1,0,86.2,87.2
+Travis Murray,2,Hartland,9,6,,,,,0,0,75.2,77.3
+Vincenzo Miano,2,Ancilla,26,15,7,6,26,7,1,2,82.2,84.3
+Balen Retchko,4,GLC,17,10,4,2,17,7,2,0,79.0,81.5
+Brady Tobias,4,Mott CC,31,16,6,1,31,8,1,1,88.2,89.6
+Connor Sindlinger,4,GLC,19,13,7,5,19,6,1,1,82.5,84.4
+Connor Zaborny,4,Intersquad,18,8,4,1,18,4,0,1,80.2,82.0
+Darion Amico,4,Mott CC,34,18,7,2,34,11,2,1,85.1,87.1
+Dylan Bloink,4,Mott CC,40,25,10,6,40,16,2,2,79.9,82.6
+Fin Stanaway,4,Mott CC,28,16,7,4,28,11,1,2,83.7,85.4
+Grady Langdon,4,GLC,22,11,5,4,22,8,2,1,76.6,80.0
+Hector Montilla,4,Mott CC,42,27,10,8,42,12,2,2,86.9,88.5
+Jacob Noseworthy,4,Intersquad,15,11,4,2,15,5,1,0,,
+John McNicol,4,Intersquad,24,16,7,5,24,7,2,1,82.2,83.5
+Luke Hurliman,4,GLC,27,17,7,4,27,10,1,2,77.2,80.0
+Luke Nicholson,4,Mott CC,19,7,5,0,19,4,1,2,,
+Matheus Chimeri,4,Intersquad,24,12,4,4,24,7,3,0,78.3,80.1
+Noah Arbogast,4,Mott CC,16,12,8,7,16,4,0,0,74.7,75.4
+Thomas Harmsworth,4,Mott CC,19,10,6,3,19,6,2,0,86.7,89.2
+Travis Murray,4,GLC,33,20,8,4,33,15,5,1,75.6,77.7
+Vincenzo Miano,4,GLC,49,28,12,6,49,9,2,2,80.9,84.3
+Balen Retchko,5,Ontario Nats / Windsor Select,53,32,13,6,53,21,5,2,80.1,84.5
+Brady Tobias,5,Schoolcraft,28,19,7,5,28,9,3,0,88.4,89.8
+Connor Sindlinger,5,Ontario Nats / Windsor Select,53,32,13,9,53,18,5,3,83.2,85.7
+Connor Zaborny,5,Intersquad,25,17,8,7,25,8,2,0,,
+Darion Amico,5,Schoolcraft,15,11,4,3,15,6,3,0,,
+Dylan Bloink,5,Schoolcraft,25,13,5,0,25,7,1,1,,
+Fin Stanaway,5,Schoolcraft,29,17,7,4,29,10,2,1,,
+Grady Langdon,5,Ontario Nats / Windsor Select,40,25,10,7,40,14,2,1,78.9,81.5
+Hector Montilla,5,Schoolcraft,26,15,7,4,26,7,3,1,87.7,89.3
+Jack Siik,5,Windsor Select,17,10,5,4,17,8,2,1,84.5,86.7
+Jacob Noseworthy,5,Schoolcraft,13,11,3,2,13,7,2,0,83.1,83.7
+John McNicol,5,Intersquad,29,20,7,3,29,14,4,0,,
+Luke Hurliman,5,Ontario Nats / Windsor Select,53,32,13,6,53,18,4,2,76.5,79.0
+Luke Nicholson,5,Schoolscraft,38,22,10,4,38,16,3,2,80.4,81.9
+Noah Arbogast,5,Schoolcraft,12,9,5,4,12,5,0,0,75.0,77.0
+Thomas Harmsworth,5,Schoolcraft,20,16,8,7,20,5,1,0,87.3,89.9
+Travis Murray,5,Ontario Nats / Windsor Select,43,20,12,7,43,8,1,3,75.5,76.8
+Vincenzo Miano,5,Ontario Nats / Windsor Select,58,35,14,10,58,17,4,1,80.2,83.2
+Balen Retchko,6,Howell,11,8,3,1,11,3,2,0,,
+Brady Tobias,6,Henry Ford,27,20,7,6,27,12,3,1,88.5,90.2
+Bryson Roberts,6,Intersquad,18,9,4,1,18,1,0,1,79.8,81.5
+Connor Sindlinger,6,Henry Ford,15,10,4,2,15,8,3,0,85.8,85.8
+Connor Zaborny,6,Intersquad,22,12,5,2,22,9,2,1,81.7,84.0
+Darion Amico,6,Henry Ford,48,30,9,6,48,18,2,0,87.4,89.4
+Dylan Bloink,6,Henry Ford,31,20,7,7,31,13,2,1,81.0,81.0
+Fin Stanaway,6,Henry Ford,41,24,11,6,41,13,3,1,81.7,83.7
+Grady Langdon,6,Howell,33,21,8,5,33,6,3,1,74.3,78.2
+Hector Montilla,6,Henry Ford,30,15,7,3,30,6,1,1,88.5,89.3
+Jack Siik,6,Henry Ford,14,4,4,0,14,2,0,2,,
+Jacob Noseworthy,6,Henry Ford,20,15,11,7,20,4,0,2,82.5,83.2
+Luke Hurliman,6,Howell,11,6,3,2,11,3,0,0,77.1,79.7
+Luke Nicholson,6,Howell,33,20,6,4,33,6,3,2,80.0,81.8
+Matheus Chimeri,6,Intersquad,16,8,4,1,16,5,2,1,81.6,82.7
+Noah Arbogast,6,Howell,30,19,7,4,30,6,2,0,74.0,75.9
+Thomas Harmsworth,6,Henry Ford,12,8,5,3,12,1,0,0,86.6,89.4
+Travis Murray,6,Howell,17,12,4,3,17,8,3,1,75.3,78.1
+Vincenzo Miano,6,Howell,28,19,6,4,28,12,5,0,82.8,84.2
+Balen Retchko,7,Blue Team,48,29,13,10,48,10,1,2,,
+Brady Tobias,7,Jackson,45,26,9,5,,,4,2,88.7,89.6
+Connor Sindlinger,7,Blue Team,59,38,16,11,59,19,2,1,82.7,85.9
+Connor Zaborny,7,Baby Blue Team,46,17,9,3,46,9,2,5,79.9,81.7
+Darion Amico,7,Jackson,24,15,6,4,,,2,0,84.5,85.4
+Dylan Bloink,7,Blue Team,34,18,9,3,34,6,0,2,79.3,81.1
+Fin Stanaway,7,Jackson,38,25,8,6,,,3,0,82.2,83.3
+Grady Langdon,7,Jackson / Baby Blue,15,10,6,3,,,0,0,,
+Hector Montilla,7,Jackson,45,28,11,9,,,4,2,87.8,89.5
+Jack Siik,7,Baby Blue Team,65,32,17,8,65,17,2,7,82.5,84.0
+Jacob Noseworthy,7,Baby Blue Team,57,34,15,9,57,20,6,2,,
+John McNicol,7,Blue,36,20,8,4,36,12,3,3,,
+Luke Hurliman,7,Baby Blue Team,49,24,12,8,49,12,1,5,78.3,79.4
+Luke Nicholson,7,Baby Blue Team,48,27,12,6,48,13,2,3,80.4,82.6
+Matheus Chimeri,7,Baby Blue,24,14,7,4,24,5,0,1,,
+Noah Arbogast,7,Baby Blue Team,36,19,15,7,36,7,0,3,74.8,76.9
+Thomas Harmsworth,7,Jackson,32,18,8,5,,,3,2,87.3,89.6
+Travis Murray,7,Blue Team,56,30,13,4,56,16,3,2,77.3,78.9
+Vincenzo Miano,7,Blue Team,47,27,13,6,47,8,2,2,83.8,85.4
+Wyatt Jelley-Reid,7,Blue,17,10,6,4,17,5,0,2,,

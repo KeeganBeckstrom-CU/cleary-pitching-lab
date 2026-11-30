@@ -31,6 +31,8 @@
       <button type="button" class="hm-tab" role="tab" data-view="v-cards" aria-selected="false"><i>06</i>Dugout cards</button>
       <button type="button" class="hm-tab" role="tab" data-view="v-guide" aria-selected="false"><i>07</i>Guide</button>
       <button type="button" class="hm-tab" role="tab" data-view="v-notes" aria-selected="false"><i>08</i>Notes</button>
+      <button type="button" class="hm-tab" role="tab" data-view="v-fall" aria-selected="false"><i>09</i>Fall 2026</button>
+      <button type="button" class="hm-tab" role="tab" data-view="v-war" aria-selected="false"><i>10</i>War Room <em class="hm-wipt">WIP</em></button>
     </nav>
   </header>
   <div class="hm-view" id="v-hector" role="tabpanel" hidden>
@@ -684,6 +686,35 @@
   </section>
   </div>
 
+
+  <div class="hm-view" id="v-fall" role="tabpanel" hidden>
+  <nav class="hm-nav" aria-label="Fall 2026 sections"><a href="#f-staff">Staff board</a><a href="#f-pitcher">One pitcher</a></nav>
+  <section class="hm-sec" id="f-staff">
+    <img class="hm-sec-logo" src="img/cu-logo.png" alt="">
+    <h2 class="hm-h2">Fall 2026: staff command and velo</h2>
+    <p class="hm-sub">Final fall snapshot (Oct 16, 2026; arsenal Oct 26) from the Coaches View stats sheet, each pitcher's Individual Log and Rapsodo. Game velo only from game Rapsodo; bullpen velo is its own column. CSW counts charted games only. Tap a column to sort, tap a name to open his fall.</p>
+    <div class="hm-card"><div class="f-tw"><table id="fStaff"><thead><tr>
+      <th data-k="pitcher">Pitcher</th><th data-k="hand">Hand</th><th data-k="grad_year">Class</th><th data-k="fb_avg" data-n>FB avg</th><th data-k="fb_max" data-n>FB max</th><th data-k="pen_fb_avg" data-n>Pen FB</th><th data-k="pitches" data-n>Pitches</th><th data-k="strike_pct" data-n data-p>Strike%</th><th data-k="fps_pct" data-n data-p>FPS%</th><th data-k="csw_pct" data-n data-p>CSW%</th><th data-k="k" data-n>K</th><th data-k="bb" data-n>BB</th><th data-k="k_bb" data-n>K/BB</th><th data-k="baa" data-n data-a>BAA</th><th data-k="lh_baa" data-n data-a>vs L</th><th data-k="rh_baa" data-n data-a>vs R</th>
+    </tr></thead><tbody></tbody></table></div></div>
+  </section>
+  <section class="hm-sec" id="f-pitcher">
+    <h2 class="hm-h2">One pitcher's fall</h2>
+    <div class="hm-h2hpick"><label for="fPick" class="hm-sub" style="margin:0">Pitcher</label> <select id="fPick" class="f-sel"></select></div>
+    <div class="f-kpis" id="fKpis"></div>
+    <div class="hm-card"><h4>Arsenal (Rapsodo)</h4><div class="f-tw"><table id="fArs"><thead><tr><th>Pitch</th><th>Shape</th><th>Game velo</th><th>Game max</th><th>Pen velo</th><th>Spin</th><th>IVB</th><th>HB</th><th>Spin eff</th><th>Tilt</th><th>Rel ht</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="hm-card" style="margin-top:14px"><h4>Outings by week</h4><div class="f-tw"><table id="fWk"><thead><tr><th>Wk</th><th>Opponent</th><th>Pitches</th><th>Strike%</th><th>FPS%</th><th>CSW%</th><th>K</th><th>BB</th><th>FB avg</th><th>FB max</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-war" role="tabpanel" hidden>
+  <section class="hm-sec f-wip">
+    <img class="hm-sec-logo" src="img/cu-logo.png" alt="">
+    <div class="f-wipbadge">Work in progress</div>
+    <h2 class="hm-h2">Cleary Baseball War Room</h2>
+    <p class="hm-sub">The coaches' game-night board is being built here: depth chart on the field, bullpen and travel planning. It isn't ready to use yet.</p>
+  </section>
+  </div>
+
   <footer class="hm-foot">
     <img src="img/cleary-seal.png" alt="Cleary University seal">
     <div><b>Cleary University Cougars Baseball</b><br>Pitching Lab · built from Synergy Baseball, NAIA and WHAC stats · Go Cougars!<br><a href="https://keeganbeckstrom-cu.github.io/">◀ All of Keegan's apps</a></div>
@@ -699,6 +730,7 @@
 <script src="js/hm4.js"></script>
 <script src="js/hm5.js"></script>
 <script src="js/hm6.js"></script>
+<script src="js/fall.js"></script>
 <script>dash.start();</script>
 </body>
 </html>
