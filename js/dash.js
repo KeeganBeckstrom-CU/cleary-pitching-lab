@@ -83,6 +83,8 @@
       ready = true;
       render();
       document.documentElement.classList.add('lab-ready');
+      const h = decodeURIComponent(location.hash.slice(1));
+      if (!h || (document.getElementById(h) || {}).classList?.contains('hm-view')) requestAnimationFrame(() => window.scrollTo(0, 0));
       let t = null;
       window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 180); });
     }
