@@ -1,0 +1,253 @@
+  <div class="hm-view" id="v-hector" role="tabpanel" hidden>
+  <a class="hm-back" href="#v-staff">◀ Back to all pitchers</a>
+  <header class="hm-hero" id="hero">
+    <img class="hm-hero-wm" src="img/cu-logo.png" alt="">
+    <img class="hm-hero-badge" src="img/cougars-badge.png" alt="Cleary Cougars logo">
+    <div class="hm-hero-txt">
+      <p class="hm-kicker">Cleary Cougars Baseball · Pitching Lab · Synergy deep dive</p>
+      <h1 class="hm-title">Hector Montilla</h1>
+      <div class="hm-chips"><span class="red">#16</span><span>RHP</span><span>Junior</span><span>Clearwater, FL</span><span>2026 season</span></div>
+    </div>
+  </header>
+  <p class="hm-lede" id="takeaway">Montilla misses bats and keeps the ball on the ground — opponents hit [[!season.avg.0.avg]] with [[!season.hr.0.int]] home runs while he struck out [[!season.k_pct.0.pct]] of batters. What holds him back is free passes: [[!season.free_pass_pct.0.pct]] of hitters walked or were hit, nearly all of them righties, and most of the damage came with two outs.</p>
+
+  <div class="hm-wins" id="wins">
+    <div class="hm-win c1"><div class="ico">🔥</div><div><div class="wl">Strikeout artist</div><div class="wv">[[season.k_pct.0.pct]]</div><div class="wn">of batters fanned · NAIA avg [[vs_naia.naia.0.pct]]</div></div></div>
+    <div class="hm-win c2"><div class="ico">⚾</div><div><div class="wl">Run-prevention grade</div><div class="wv">FIP+ [[estimators.plus.1.int]]</div><div class="wn">100 = average NAIA arm</div></div></div>
+    <div class="hm-win c3"><div class="ico">🧱</div><div><div class="wl">Ground-ball machine</div><div class="wv">[[season.gb_pct.0.pct]]</div><div class="wn">of balls in play on the ground</div></div></div>
+    <div class="hm-win c4"><div class="ico">🚫</div><div><div class="wl">Long-ball proof</div><div class="wv">[[season.hr.0.int]] HR</div><div class="wn">allowed all season</div></div></div>
+    <div class="hm-win c5"><div class="ico">🎯</div><div><div class="wl">Wipeout slider</div><div class="wv">[[arsenal.whiff_pct.1.pct]]</div><div class="wn">of swings at it missed</div></div></div>
+    <div class="hm-win c6"><div class="ico">🧤</div><div><div class="wl">Lefty lockdown</div><div class="wv">[[platoon.avg.0.avg]]</div><div class="wn">batting average by lefties</div></div></div>
+  </div>
+
+  <nav class="hm-nav" id="nav">
+    <a href="#summary">Summary</a><a href="#arsenal">Arsenal</a><a href="#location">Location</a><a href="#counts">Counts</a><a href="#platoon">Lefty / Righty</a><a href="#freebases">Free bases</a><a href="#situations">Situations</a><a href="#games">Game log</a><a href="#plan">Development plan</a>
+  </nav>
+
+  <section class="hm-sec" id="summary">
+    <h2 class="hm-h2">Season at a glance</h2>
+    <p class="hm-sub">[[season.g.0.int]] games, [[season.pa.0.int]] batters faced, [[season.pitches.0.int]] pitches tracked by Synergy.</p>
+    <div class="hm-tiles">
+      <div class="hm-tile" id="t-slash"><div class="lab">Opponent AVG / OBP / SLG</div><div class="big">[[season.avg.0.avg]] / [[season.obp.0.avg]] / [[season.slg.0.avg]]</div><div class="note">[[season.hr.0.int]] HR allowed · BABIP [[season.babip.0.avg]]</div></div>
+      <div class="hm-tile"><div class="lab">Strikeout rate</div><div class="big">[[season.k_pct.0.pct]]</div><div class="note">[[season.k.0.int]] K</div></div>
+      <div class="hm-tile"><div class="lab">Walk rate</div><div class="big">[[season.bb_pct.0.pct]]</div><div class="note">[[season.bb.0.int]] BB</div></div>
+      <div class="hm-tile"><div class="lab">Hit-by-pitch rate</div><div class="big">[[season.hbp_pct.0.pct]]</div><div class="note">[[season.hbp.0.int]] HBP</div></div>
+      <div class="hm-tile"><div class="lab">K% minus BB%</div><div class="big">[[season.k_minus_bb.0.n1]]</div><div class="note">percentage points</div></div>
+      <div class="hm-tile"><div class="lab">Strike %</div><div class="big">[[season.strike_pct.0.pct]]</div><div class="note">First-pitch strike [[season.fps_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab">Whiff % (misses per swing)</div><div class="big">[[season.whiff_pct.0.pct]]</div><div class="note">CSW [[season.csw_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab">Chase % (swings at balls)</div><div class="big">[[season.chase_pct.0.pct]]</div><div class="note">Zone % [[season.zone_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab">Ground-ball %</div><div class="big">[[season.gb_pct.0.pct]]</div><div class="note">Line drives [[season.ld_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab">Innings (est.)</div><div class="big">[[season.ip_est.0.raw]]</div><div class="note">K/9 [[season.k_per_9_est.0.n1]] · BB/9 [[season.bb_per_9_est.0.n1]] · WHIP [[season.whip_est.0.n2]]</div></div>
+    </div>
+
+    <div class="hm-grid2">
+      <div class="hm-card hm-good" id="strengths">
+        <h4>What he does well</h4>
+        <ul>
+          <li><b>Slider is a real put-away pitch.</b> Hitters miss [[!arsenal.whiff_pct.1.pct]] of their swings on it, and when he buries it below the zone they miss [[!locations.whiff_pct.3.pct]] of the ones they chase.</li>
+          <li><b>Nobody squares him up.</b> [[season.hr.0.int]] home runs, [[season.gb_pct.0.pct]] ground balls, opponents slug [[season.slg.0.avg]].</li>
+          <li><b>He gets ahead.</b> First-pitch strike rate of [[leverage.value.0.pct]], and [[leverage.value.2.pct]] of his 0-1 counts became 0-2.</li>
+          <li><b>Lefties can't touch him.</b> They hit [[platoon.avg.0.avg]] / [[platoon.obp.0.avg]] / [[platoon.slg.0.avg]] with a [[platoon.k_pct.0.pct]] strikeout rate.</li>
+          <li><b>Rises with runners on.</b> With a runner in scoring position he struck out [[situations.k_pct.2.pct]] of hitters.</li>
+        </ul>
+      </div>
+      <div class="hm-card hm-bad" id="concerns">
+        <h4>What's costing him</h4>
+        <ul>
+          <li><b>Free passes to righties.</b> [[platoon.free_pass_pct.1.pct]] of right-handed hitters walked or were hit ([[platoon.bb.1.int]] BB, [[platoon.hbp.1.int]] HBP).</li>
+          <li><b>Two-out walks.</b> [[situations.bb.5.int]] of his [[season.bb.0.int]] walks and [[situations.rbi.5.int]] of [[season.rbi.0.int]] RBI came with two outs (OBP [[situations.obp.5.avg]]).</li>
+          <li><b>The slider is a chase pitch only.</b> It lands in the zone [[arsenal.zone_pct.1.pct]] of the time, and in the zone hitters missed it on [[arsenal.iz_whiff_pct.1.pct]] of swings and hit [[arsenal.iz_avg.1.avg]].</li>
+          <li><b>Predictable when behind.</b> [[leverage.value.10.pct]] fastballs in 2-0, 2-1, 3-0 and 3-1, and righties never saw a changeup.</li>
+          <li><b>Fades in the middle innings.</b> Strikeout rate fell from [[situations.k_pct.6.pct]] in innings 1-3 to [[situations.k_pct.7.pct]] in 4-6.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="hm-h3" id="h-est">Run prevention vs. the NAIA</h3>
+    <p class="hm-sub">ERA plus three estimators that take fielding and luck out of it. The "+" number puts each on a scale where the NAIA average (all 179 teams, 2026) is 100 and higher is better: 120 means 20% better than average.</p>
+    <div class="hm-tiles">
+      <div class="hm-tile"><div class="lab" data-term="era">ERA (official)</div><div class="big">[[estimators.value.0.n2]]</div><div class="note">ERA+ [[estimators.plus.0.int]] · NAIA [[estimators.naia.0.n2]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="fip">FIP</div><div class="big">[[estimators.value.1.n2]]</div><div class="note">FIP+ [[estimators.plus.1.int]] · NAIA [[estimators.naia.1.n2]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="xfip">xFIP</div><div class="big">[[estimators.value.2.n2]]</div><div class="note">xFIP+ [[estimators.plus.2.int]] · NAIA [[estimators.naia.2.n2]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="kwera">kwERA</div><div class="big">[[estimators.value.3.n2]]</div><div class="note">kwERA+ [[estimators.plus.3.int]] · NAIA [[estimators.naia.3.n2]]</div></div>
+    </div>
+    <div class="hm-tw"><table data-source="estimators"><thead><tr>{{stat||Stat}}{{value|n2|Montilla|data-term="est"}}{{plus|int|Scaled (100 = avg, higher = better)|data-min="100"}}{{naia|n2|NAIA avg}}{{how||How it's worked out|class="txt"}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="good"><b>Already better than the average NAIA arm.</b> His [[estimators.value.0.n2]] ERA is an ERA+ of [[estimators.plus.0.int]], against an NAIA average of [[estimators.naia.0.n2]].</li>
+      <li class="good"><b>FIP says even better.</b> On strikeouts, walks, hit batters and home runs alone he grades at [[estimators.value.1.n2]] (FIP+ [[estimators.plus.1.int]]). Most of that gap comes from allowing no home runs.</li>
+      <li class="warn"><b>xFIP is the honest projection.</b> Give him a normal share of home runs on his fly balls and it's [[estimators.value.2.n2]]. Still well better than average, but expect a few to leave the yard.</li>
+    </ul>
+
+    <h3 class="hm-h3" id="h-official">Official line vs. Synergy</h3>
+    <p class="hm-sub">Synergy is missing one appearance. The estimators above use the official line; everything else on the page is Synergy.</p>
+    <div class="hm-tw"><table data-source="official"><thead><tr>{{source||Source}}{{g|int|G}}{{ip|raw|IP}}{{h|int|H}}{{r|int|R}}{{er|int|ER}}{{bb|int|BB}}{{k|int|K}}{{hr|int|HR}}{{hbp|int|HBP}}{{era|n2|ERA}}{{whip|n2|WHIP}}</tr></thead>@TB</table></div>
+
+    <h3 class="hm-h3" id="h-vsnaia">Montilla vs. the average NAIA pitcher</h3>
+    <p class="hm-sub">The white tick is the NAIA average; the dot is Montilla. Each row has its own scale. These are league averages, not percentiles: the NAIA doesn't publish every pitcher's line in one place.</p>
+    <div class="hm-card"><div class="hm-chart" data-draw="vsnaia" data-source="vs_naia" role="img" aria-label="Montilla compared with the NAIA average"></div></div>
+    <ul class="hm-insights">
+      <li class="good"><b>The strikeout gap is huge.</b> [[vs_naia.hector.3.n1]] K−BB% against an NAIA average of [[vs_naia.naia.3.n1]].</li>
+      <li class="bad"><b>Hit batters are the one red mark.</b> [[vs_naia.hector.2.pct]] of hitters were hit, against [[vs_naia.naia.2.pct]] across the NAIA.</li>
+    </ul>
+  </section>
+
+  <section class="hm-sec" id="arsenal">
+    <img class="hm-sec-logo" src="img/cu-logo.png" alt="">
+    <h2 class="hm-h2">Arsenal</h2>
+    <p class="hm-sub">A fastball-slider pitcher. The fastball sits mid-80s and touches [[arsenal.vmax.0.int]]; the changeup is a lefty-only pitch he threw [[arsenal.n.3.int]] times all year.</p>
+    <div class="hm-tw"><table data-source="arsenal"><thead><tr>{{pitch||Pitch}}{{velo|n1|Avg mph}}{{vmax|int|Max}}{{n|int|Thrown}}{{usage_pct|pct|Usage}}{{usage_lhh_pct|pct|vs LHH}}{{usage_rhh_pct|pct|vs RHH}}{{strike_pct|pct|Strike %}}{{zone_pct|pct|Zone %}}{{chase_pct|pct|Chase %}}{{whiff_pct|pct|Whiff %}}{{swstr_pct|pct|SwStr %}}{{csw_pct|pct|CSW %}}{{gb_pct|pct|GB %}}{{h|int|Hits}}</tr></thead>@TB</table></div>
+
+    <h3 class="hm-h3" id="h-zone-split">Same pitch, in the zone vs. out of it</h3>
+    <div class="hm-tw"><table data-source="arsenal"><thead><tr>{{pitch||Pitch}}{{iz|int|In zone}}{{iz_swing_pct|pct|Swing % in zone}}{{iz_whiff_pct|pct|Whiff % in zone}}{{iz_called|int|Called strikes}}{{iz_avg|avg|AVG in zone}}{{oz|int|Out of zone}}{{chase_pct|pct|Chase %}}{{oz_whiff_pct|pct|Whiff % on chases}}{{oz_called|int|Called strikes off the plate}}{{oz_avg|avg|AVG out of zone}}</tr></thead>@TB</table></div>
+
+    <ul class="hm-insights">
+      <li class="good"><b>The slider is elite when it's a ball.</b> Hitters chased it [[arsenal.chase_pct.1.pct]] of the time and missed [[arsenal.oz_whiff_pct.1.pct]] of those swings. [[arsenal.oz_miss.1.int]] of its [[arsenal.miss.1.int]] whiffs came out of the zone.</li>
+      <li class="bad"><b>When it's put in play, it gets hit.</b> [[arsenal.h.1.int]] hits on [[arsenal.bip.1.int]] sliders put in play, including the only triple he allowed, and hitters batted [[arsenal.iz_avg.1.avg]] on sliders in the zone. Hitters are learning to take it: it's a strike only [[arsenal.strike_pct.1.pct]] of the time.</li>
+      <li><b>Fastball does the strike-throwing.</b> [[arsenal.strike_pct.0.pct]] strikes, [[arsenal.gb_pct.0.pct]] ground balls, opponents hit [[arsenal.iz_avg.0.avg]] on fastballs in the zone. It's a contact pitch: [[arsenal.whiff_pct.0.pct]] whiff rate.</li>
+      <li class="warn"><b>Umpires helped.</b> [[season.oz_called_strike.0.int]] pitches out of the zone were called strikes, and only [[season.iz_called_ball.0.int]] in the zone was called a ball. His catcher's framing, or generous zones, are carrying some of his strike rate.</li>
+    </ul>
+
+    <h3 class="hm-h3" id="h-putaway">Results by pitch: putaway, free bases and damage</h3>
+    <p class="hm-sub">Plate appearances that ended on each pitch. Putaway % is strikeouts divided by pitches thrown with two strikes.</p>
+    <div class="hm-tw"><table data-source="pitch_results"><thead><tr>{{pitch||Pitch}}{{pa|int|PA ended}}{{two_strike|int|2-strike pitches}}{{k|int|K}}{{putaway_pct|pct|Putaway %}}{{k_pct|pct|K %}}{{bb|int|BB}}{{hbp|int|HBP}}{{free_pass_pct|pct|BB+HBP %}}{{avg|avg|AVG}}{{obp|avg|OBP}}{{slg|avg|SLG}}{{woba|avg|wOBA}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="warn"><b>The slider doesn't finish any better than the fastball.</b> Putaway [[pitch_results.putaway_pct.1.pct]] on the slider, [[pitch_results.putaway_pct.0.pct]] on the fastball, even though hitters miss the slider twice as often. With two strikes they're fouling it off or taking it.</li>
+      <li class="bad"><b>The slider is also where the free bases come from.</b> [[pitch_results.hbp.1.int]] hit batters and [[pitch_results.bb.1.int]] walks ended on a slider: [[pitch_results.free_pass_pct.1.pct]] of its plate appearances, and a [[pitch_results.woba.1.avg]] wOBA against it versus [[pitch_results.woba.0.avg]] on the fastball.</li>
+    </ul>
+
+    <h3 class="hm-h3" id="h-money">Money-pitch test</h3>
+    <p class="hm-sub">A "money pitch" gets chased 40% of the time, lands in the zone 40% of the time and gets 15% swinging strikes. Green clears the mark, red misses it.</p>
+    <div class="hm-tw"><table data-source="money_pitch"><thead><tr>{{pitch||Pitch}}{{n|int|Thrown}}{{chase_pct|pct|Chase %|data-min="40"}}{{zone_pct|pct|Zone %|data-min="40"}}{{swstr_pct|pct|SwStr %|data-min="15"}}{{grade||Marks hit}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li><b>No money pitch yet.</b> The slider gets the swinging strikes ([[money_pitch.swstr_pct.1.pct]]) but is chased only [[money_pitch.chase_pct.1.pct]] and in the zone [[money_pitch.zone_pct.1.pct]]. The fastball finds the zone ([[money_pitch.zone_pct.0.pct]]) but doesn't miss bats. The curveball and changeup are too few to grade.</li>
+    </ul>
+  </section>
+
+  <section class="hm-sec" id="location">
+    <h2 class="hm-h2">Where the ball goes</h2>
+    <p class="hm-sub">Pitch counts by location. The middle 3×3 is the strike zone; the thin ring is one ball off; the outer blocks are well off the plate. Shown from the pitcher's side: <b>left = glove side</b> (away from a righty, in on a lefty), right = arm side. Darker = more pitches.</p>
+    <div class="hm-heats">
+      <div class="hm-card hm-heatcard"><h4>All pitches</h4><p class="cap">Located pitches only</p><div class="hm-heat" data-draw="heat" data-grid="All pitches" data-source="zones" role="img" aria-label="Location grid of all pitches"></div></div>
+      <div class="hm-card hm-heatcard"><h4>Fastball</h4><p class="cap">Misses mostly low and glove side</p><div class="hm-heat" data-draw="heat" data-grid="Fastball" data-source="zones" role="img" aria-label="Location grid of fastballs"></div></div>
+      <div class="hm-card hm-heatcard"><h4>Slider</h4><p class="cap">Buried low and glove side</p><div class="hm-heat" data-draw="heat" data-grid="Slider" data-source="zones" role="img" aria-label="Location grid of sliders"></div></div>
+    </div>
+
+    <h3 class="hm-h3" id="h-attack">Attack zones</h3>
+    <p class="hm-sub">Heart = the middle of the zone. Shadow = the zone's edges, just in or one ball off. Chase / waste = well off the plate. Built from the grid above, so it's an approximation of the real thing.</p>
+    <div class="hm-tw"><table data-source="attack_zones"><thead><tr>{{grid||Pitches}}{{located|int|Located}}{{heart_pct|pct|Heart %}}{{shadow_pct|pct|Shadow %}}{{chase_waste_pct|pct|Chase / waste %}}{{heart|int|Heart}}{{shadow|int|Shadow}}{{chase_waste|int|Chase / waste}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="good"><b>He stays out of the middle.</b> Only [[attack_zones.heart_pct.1.pct]] of fastballs and [[attack_zones.heart_pct.2.pct]] of sliders were in the heart of the zone.</li>
+      <li class="bad"><b>Maybe too far out of it.</b> [[attack_zones.chase_waste_pct.2.pct]] of sliders landed well off the plate, where hitters can take them. That's where the walks and the high slider ball rate come from.</li>
+    </ul>
+
+    <h3 class="hm-h3" id="h-loc">What happens in each spot</h3>
+    <div class="hm-tw"><table data-source="locations"><thead><tr>{{label||Location}}{{pitches|int|Pitches}}{{swing_pct|pct|Swing %}}{{whiff_pct|pct|Whiff %}}{{pa|int|PA ended}}{{k|int|K}}{{bb|int|BB}}{{hbp|int|HBP}}{{h|int|H}}{{avg|avg|AVG}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="good"><b>Elevate the fastball.</b> In the top third of the zone hitters missed [[locations.whiff_pct.0.pct]] of their swings at it, versus [[locations.whiff_pct.1.pct]] in the bottom third. Above the zone they still chased, and missed [[locations.whiff_pct.2.pct]] of those swings.</li>
+      <li class="good"><b>Bury the slider.</b> Below the zone it produced [[locations.k.3.int]] strikeouts in [[locations.pa.3.int]] plate appearances, with [[locations.whiff_pct.3.pct]] whiffs per swing. In the zone hitters missed [[locations.miss.4.int]] time on [[locations.swing.4.int]] swings.</li>
+      <li class="bad"><b>Fastball misses are one-sided.</b> Of the fastballs well off the plate, most sit low and to the glove side, and [[locations.hbp.2.int]] of the ones above the zone hit batters. Most of his hit batters, though, came on sliders, not fastballs (see Free bases).</li>
+    </ul>
+  </section>
+
+  <section class="hm-sec" id="counts">
+    <h2 class="hm-h2">Winning (and losing) the count</h2>
+    <p class="hm-sub">Benchmarks are the "B grade" marks from one college program's pitcher grading sheet — a reference point, not an NAIA average.</p>
+    <div class="hm-tw"><table data-source="leverage"><thead><tr>{{metric||Count-leverage stat}}{{value|pct|Montilla}}{{num|int|Count}}{{den|int|Out of}}{{benchmark|bench|Benchmark}}</tr></thead>@TB</table></div>
+
+    <h3 class="hm-h3" id="h-mix">Pitch mix and strike rate in every count</h3>
+    <div class="hm-legend"><span><i class="hm-dot" style="background:var(--fb)"></i>Fastball</span><span><i class="hm-dot" style="background:var(--sl)"></i>Slider + curveball</span><span><i class="hm-dot" style="background:var(--ch)"></i>Changeup</span><span>Number at right = strike %</span></div>
+    <div class="hm-card"><div class="hm-chart" data-draw="countmix" data-source="counts" role="img" aria-label="Pitch mix and strike percentage by count"></div></div>
+
+    <h3 class="hm-h3" id="h-counts">Every count</h3>
+    <div class="hm-tw"><table data-source="counts"><thead><tr>{{count||Count}}{{pitches|int|Pitches}}{{fb_pct|pct|FB %}}{{brk_pct|pct|SL+CB %}}{{ch_pct|pct|CH %}}{{strike_pct|pct|Strike %}}{{swing_pct|pct|Swing %}}{{whiff_pct|pct|Whiff %}}{{pa|int|PA ended}}{{h|int|H}}{{k|int|K}}{{bb|int|BB}}{{hbp|int|HBP}}{{avg|avg|AVG}}{{obp|avg|OBP}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="good"><b>Strike one is a strength.</b> [[leverage.value.0.pct]] first-pitch strikes, and once he's ahead 0-2 hitters went [[counts.h.2.int]]-for-[[counts.ab.2.int]] with [[counts.k.2.int]] strikeouts.</li>
+      <li class="bad"><b>The 1-1 pitch is where he slips.</b> Only [[leverage.value.4.pct]] of 1-1 counts became 1-2 (benchmark [[leverage.benchmark.4.bench]]). He threw breaking balls [[counts.brk_pct.4.pct]] of the time on 1-1, and only [[leverage.value.3.pct]] of 1-1 pitches were strikes.</li>
+      <li class="bad"><b>1-2 is a wasted count.</b> [[counts.ball.5.int]] of [[counts.pitches.5.int]] pitches on 1-2 were balls. Hitters there hit [[counts.avg.5.avg]], higher than on 0-2 or 2-2.</li>
+      <li class="warn"><b>Where the walks happened.</b> [[counts.bb.9.int]] walks on 3-0/3-1 (all fastballs) and [[counts.bb.10.int]] on 3-2. In 3-2 counts he threw [[counts.strike_pct.10.pct]] strikes — the walks are the ones he lost, not lack of attacking.</li>
+      <li><b>With two strikes:</b> [[leverage.value.9.pct]] of 2-strike pitches ended in a strikeout, and [[leverage.value.8.pct]] of 2-strike plate appearances became outs (benchmark [[leverage.benchmark.8.bench]]). Opponents hit [[situations.avg.9.avg]] once he got there.</li>
+    </ul>
+
+    <h3 class="hm-h3" id="h-countrv">Runs saved in each count</h3>
+    <p class="hm-sub">Every pitch moves the run expectancy of the at-bat: a strike lowers it, a ball raises it, and the way the at-bat ends settles it. Added up by count, positive means runs he saved. It uses approximate MLB count values, so read the sizes, not the decimals.</p>
+    <div class="hm-tw"><table data-source="count_values"><thead><tr>{{count||Count}}{{pitches|int|Pitches}}{{value_strike|n3|Run value of a strike}}{{value_ball|n3|Run value of a ball}}{{runs_saved|sn2|Runs saved|data-sign}}{{per100|sn2|Per 100 pitches|data-sign}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="bad"><b>1-2 is his costliest count.</b> [[count_values.runs_saved.5.sn2]] runs, the only big negative on the board, from the balls and hits that came after he was ahead.</li>
+      <li class="good"><b>He wins early.</b> First pitches saved [[count_values.runs_saved.0.sn2]] runs and 1-0 saved [[count_values.runs_saved.3.sn2]]: he answers a ball with a strike.</li>
+    </ul>
+  </section>
+
+  <section class="hm-sec" id="platoon">
+    <h2 class="hm-h2">Lefties vs. righties</h2>
+    <p class="hm-sub">He faced righties four times as often, and that's where all the trouble is.</p>
+    <div class="hm-tw"><table data-source="platoon"><thead><tr>{{side||Split}}{{pa|int|PA}}{{avg|avg|AVG}}{{obp|avg|OBP}}{{slg|avg|SLG}}{{k_pct|pct|K %}}{{bb_pct|pct|BB %}}{{hbp_pct|pct|HBP %}}{{free_pass_pct|pct|BB+HBP %}}{{strike_pct|pct|Strike %}}{{whiff_pct|pct|Whiff %}}{{gb_pct|pct|GB %}}{{fb_pct|pct|FB use}}{{sl_pct|pct|SL use}}{{cb_pct|pct|CB use}}{{ch_pct|pct|CH use}}{{fb_strike_pct|pct|FB strike %}}{{sl_whiff_pct|pct|SL whiff %}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="good"><b>Against lefties he's a fastball-first strike thrower.</b> [[platoon.fb_pct.0.pct]] fastballs at [[platoon.fb_strike_pct.0.pct]] strikes, a changeup he trusts, and only [[platoon.bb.0.int]] walks in [[platoon.pa.0.int]] plate appearances.</li>
+      <li class="bad"><b>Against righties the strike rate drops to [[platoon.strike_pct.1.pct]].</b> He leans on the slider ([[platoon.sl_pct.1.pct]]) but it's a strike only [[platoon.sl_strike_pct.1.pct]] of the time, and there's no changeup to get them off the fastball. OBP against: [[platoon.obp.1.avg]].</li>
+    </ul>
+    <h3 class="hm-h3" id="h-woba">wOBA against</h3>
+    <p class="hm-sub">One number for all the damage hitters did: walks, hit batters and every kind of hit, each weighted by how much it's worth.</p>
+    <div class="hm-tw"><table data-source="woba_hand"><thead><tr>{{side||Hitters}}{{pa|int|PA}}{{woba|avg|wOBA}}</tr></thead>@TB</table></div>
+  </section>
+
+  <section class="hm-sec" id="freebases">
+    <h2 class="hm-h2">Free bases</h2>
+    <p class="hm-sub">Walks and hit batters are the biggest thing between him and an elite line. Here they are by pitch and by count.</p>
+    <h3 class="hm-h3">By pitch</h3>
+    <div class="hm-tw"><table data-source="pitch_results"><thead><tr>{{pitch||Pitch}}{{pa|int|PA ended}}{{bb|int|BB}}{{hbp|int|HBP}}{{free_pass|int|BB+HBP}}{{free_pass_pct|pct|BB+HBP %}}</tr></thead>@TB</table></div>
+    <h3 class="hm-h3">By count</h3>
+    <div class="hm-tw"><table data-source="counts"><thead><tr>{{count||Count}}{{pa|int|PA ended}}{{bb|int|BB}}{{hbp|int|HBP}}{{free_pass_pct|pct|BB+HBP %}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="bad"><b>The slider hits people.</b> [[pitch_results.hbp.1.int]] of his [[season.hbp.0.int]] hit batters came on a slider, against [[pitch_results.hbp.0.int]] on the fastball. A slider that backs up drifts arm side, into a right-handed hitter, which fits with nearly all of them coming against righties.</li>
+      <li class="warn"><b>Hit batters happen in any count.</b> [[counts.hbp.1.int]] on 0-1 and [[counts.hbp.5.int]] on 1-2, with one or none in the others, so it's a command problem, not him pitching around hitters.</li>
+      <li><b>The walks are three-ball counts, as you'd expect:</b> [[counts.bb.9.int]] on 3-0 / 3-1 and [[counts.bb.10.int]] on 3-2.</li>
+    </ul>
+  </section>
+
+  <section class="hm-sec" id="situations">
+    <h2 class="hm-h2">Situations</h2>
+    <p class="hm-sub">Runners, outs, innings and two-strike counts. Each group adds back up to the full season.</p>
+    <div class="hm-tw"><table data-source="situations"><thead><tr>{{label||Situation}}{{pa|int|PA}}{{avg|avg|AVG}}{{obp|avg|OBP}}{{slg|avg|SLG}}{{k_pct|pct|K %}}{{bb_pct|pct|BB %}}{{hbp_pct|pct|HBP %}}{{strike_pct|pct|Strike %}}{{whiff_pct|pct|Whiff %}}{{chase_pct|pct|Chase %}}{{fb_velo|n1|FB mph}}{{rbi|int|RBI}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="bad"><b>Two outs is his worst situation.</b> OBP against jumps to [[situations.obp.5.avg]] and walk rate to [[situations.bb_pct.5.pct]], compared with [[situations.bb_pct.4.pct]] with one out. It looks like he nibbles when he's one pitch from getting out of the inning.</li>
+      <li class="good"><b>Runners on make him better.</b> Whiff rate goes from [[situations.whiff_pct.0.pct]] with the bases empty to [[situations.whiff_pct.1.pct]] with runners on.</li>
+      <li class="bad"><b>Innings 4-6 drop-off.</b> Fastball velocity down to [[situations.fb_velo.7.n1]] from [[situations.fb_velo.6.n1]], whiffs down to [[situations.whiff_pct.7.pct]], OBP up to [[situations.obp.7.avg]]. That's around the second and third time through the order.</li>
+    </ul>
+    <h3 class="hm-h3">Windup vs. stretch</h3>
+    <div class="hm-tw"><table data-source="delivery"><thead><tr>{{label||Delivery}}{{pitches|int|Pitches}}{{strike_pct|pct|Strike %}}{{brk_usage_pct|pct|Breaking use}}{{whiff_pct|pct|Whiff %}}{{bip|int|Balls in play}}{{gb_pct|pct|GB %}}{{air_pct|pct|LD + FB %}}{{brk_bip|int|Breaking BIP}}{{brk_gb|int|…on the ground}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="warn"><b>More swing-and-miss from the stretch, but harder contact.</b> From the stretch [[delivery.air_pct.1.pct]] of balls in play were line drives or fly balls, versus [[delivery.air_pct.0.pct]] from the windup. Breaking balls are the reason: only [[delivery.brk_gb.1.int]] of [[delivery.brk_bip.1.int]] put in play from the stretch stayed on the ground. Worth checking on video whether his slider flattens out of the stretch.</li>
+    </ul>
+    <h3 class="hm-h3">Does velocity matter?</h3>
+    <div class="hm-tw"><table data-source="velo_bands"><thead><tr>{{label||Fastball band}}{{velo|n1|Avg mph}}{{pitches|int|Pitches}}{{share_of_fb_pct|pct|Share of FB}}{{strike_pct|pct|Strike %}}{{whiff_pct|pct|Whiff %}}{{chase_pct_syn|pct0|Chase %}}{{pa|int|PA}}{{k|int|K}}{{avg|avg|AVG}}{{slg|avg|SLG}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li><b>Not much, by itself.</b> His 88+ fastballs got whiffs at about the same rate as his 79-85 ones ([[velo_bands.whiff_pct.0.pct]] vs [[velo_bands.whiff_pct.1.pct]]) but found the zone less ([[velo_bands.strike_pct.0.pct]] strikes). Location (up vs. down) moved his whiff rate far more than velocity did.</li>
+    </ul>
+  </section>
+
+  <section class="hm-sec" id="games">
+    <h2 class="hm-h2">Game by game</h2>
+    <p class="hm-sub">Fastball velocity by outing. Point at a dot for the line.</p>
+    <div class="hm-card"><div class="hm-chart" data-draw="velo" data-source="gamelog" role="img" aria-label="Average fastball velocity by game"></div></div>
+    <h3 class="hm-h3">Game log</h3>
+    <div class="hm-tw"><table data-source="gamelog"><thead><tr>{{date|date|Date}}{{opp||Opponent}}{{result||Team result}}{{pitches|int|Pitches}}{{pa|int|BF}}{{h|int|H}}{{k|int|K}}{{bb|int|BB}}{{hbp|int|HBP}}{{rbi|int|RBI}}{{strike_pct|pct|Strike %}}{{whiff_pct|pct|Whiff %}}{{fb_velo|n1|FB mph}}{{fb|int|FB}}{{sl|int|SL}}{{cb|int|CB}}{{ch|int|CH}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="good"><b>Finished strong.</b> His two best velocity days were his last two outings: [[gamelog.fb_velo.8.n1]] and [[gamelog.fb_velo.9.n1]] mph.</li>
+      <li class="bad"><b>One bad command day:</b> at Wright State-Lake he threw [[gamelog.strike_pct.2.pct]] strikes with [[gamelog.bb.2.int]] walks, and leaned on the fastball for [[gamelog.fb.2.int]] of [[gamelog.pitches.2.int]] pitches.</li>
+      <li class="warn"><b>Defiance (Mar 29):</b> [[gamelog.hbp.5.int]] hit batters in one game. Synergy tagged his breaking balls that day as curveballs; they're counted as sliders here (see notes).</li>
+    </ul>
+  </section>
+
+  <section class="hm-sec" id="plan">
+    <img class="hm-sec-logo" src="img/cougars-badge.png" alt="" style="height:64px">
+    <h2 class="hm-h2">Development plan</h2>
+    <p class="hm-sub">What the numbers say to work on, in order of how many runs it would save.</p>
+    <ol class="hm-plan">
+      <li><h4>Stop giving righties free bases</h4>Righties reached on a walk or HBP [[platoon.free_pass_pct.1.pct]] of the time, against [[platoon.free_pass_pct.0.pct]] for lefties. Start with the slider that backs up into them ([[pitch_results.hbp.1.int]] of his [[season.hbp.0.int]] hit batters came on sliders) and the arm-side fastball that runs in, then a two-out mindset: attack with two outs the way he does with runners in scoring position.</li>
+      <li><h4>Build a strike version of the slider</h4>The chase slider works. What's missing is one he can land for a strike on 1-1 and early in counts — right now it's in the zone only [[arsenal.zone_pct.1.pct]] of the time and gets hit when it is. A slightly firmer, back-door shape to righties would also help the 1-2 problem.</li>
+      <li><h4>Give righties a changeup</h4>In hitter's counts he threw [[leverage.value.10.pct]] fastballs. The changeup already works on lefties ([[arsenal.whiff_pct.3.pct]] whiffs, tiny sample) — getting it to the point he'll throw it to righties breaks the pattern.</li>
+      <li><h4>Two-strike plan: fastball up, slider down</h4>Top-third fastballs got [[locations.whiff_pct.0.pct]] whiffs; below-zone sliders got [[locations.whiff_pct.3.pct]] on chases. On 1-2 he threw [[counts.ball.5.int]] balls in [[counts.pitches.5.int]] pitches — the elevated fastball is the finish he isn't using there.</li>
+      <li><h4>Hold stuff through the middle innings</h4>Velocity, whiffs and strikeouts all fell in innings 4-6 (K rate [[situations.k_pct.7.pct]]). Conditioning, pitch-count management, or a different sequence the second time through.</li>
+    </ol>
+  </section>
+  </div>

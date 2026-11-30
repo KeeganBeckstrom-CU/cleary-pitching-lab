@@ -1,0 +1,191 @@
+  <div class="hm-view" id="v-guide" role="tabpanel" hidden>
+  <nav class="hm-nav" aria-label="Guide sections"><a href="#signal">What to trust</a><a href="#key">Stat key</a></nav>
+  <section class="hm-sec" id="signal">
+    <img class="hm-sec-logo" src="img/cu-logo.png" alt="">
+    <h2 class="hm-h2">What to trust: signal vs. noise</h2>
+    <p class="hm-sub">Every stat needs a certain sample before it tells you more about the pitcher than about luck. Each bar is how far along Montilla's sample is toward the point where that stat becomes 70% reliable. Past the line, it's real. Short of halfway, treat it as noise.</p>
+    <div class="hm-legend"><span><i class="hm-dot" style="background:var(--good)"></i>Trust it (100%+)</span><span><i class="hm-dot" style="background:var(--warn)"></i>Getting there (50–99%)</span><span><i class="hm-dot" style="background:var(--bad)"></i>Mostly noise (under 50%)</span></div>
+    <div class="hm-card"><div class="hm-chart" data-draw="signal" role="img" aria-label="How close each stat's sample is to being reliable"></div></div>
+    <ul class="hm-insights">
+      <li class="good"><b>Trust the strikeouts and the ground balls.</b> His strikeout rate has [[signal_noise.pct.0.int]]% of the sample it needs, ground-ball rate [[signal_noise.pct.1.int]]%. The bat-missing and the grounders are who he is.</li>
+      <li class="warn"><b>The walk rate is just about real</b> ([[signal_noise.pct.4.int]]% of the way), so the free-pass problem is worth working on.</li>
+      <li class="bad"><b>Hit batters are mostly noise so far.</b> HBP rate needs about [[signal_noise.needed.8.int]] batters to settle and he's faced [[signal_noise.sample.8.int]], and [[gamelog.hbp.5.int]] of his hit batters came in one game. Watch it, but don't panic over it.</li>
+      <li class="bad"><b>ERA, AVG and BABIP are luck-heavy.</b> BABIP has [[signal_noise.pct.12.int]]% of the sample it needs, and home runs [[signal_noise.pct.10.int]]%. That's why FIP and xFIP above lean on strikeouts and walks instead.</li>
+      <li class="warn"><b>Most splits are things to watch, not conclusions.</b> The slider, runners-in-scoring-position and innings 4-6 strikeout rates are getting there. Two-out walks and anything against lefties are still mostly noise.</li>
+    </ul>
+    <div class="hm-tw"><table data-source="signal_noise"><thead><tr>{{stat||Stat|data-term="signal"}}{{group||Season or split|data-term="signal"}}{{sample|int|His sample|data-term="signal"}}{{unit||Counted in|data-term="signal"}}{{needed|int|Needed|data-term="signal"}}{{pct|int|% of the way|data-min="100" data-term="signal"}}{{verdict||Verdict|data-term="signal"}}</tr></thead>@TB</table></div>
+  </section>
+
+  <section class="hm-sec" id="key">
+    <h2 class="hm-h2">Key</h2>
+    <p class="hm-sub">Every stat on this page: what it is, and what it means. Point at (or tap) a column name in any table to see its entry.</p>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Rates and plate discipline</h3>
+      <dl class="hm-key">
+        <div id="key-pitch"><dt>Pitch</dt><dd class="what">The pitch type Synergy's charter tagged. The 35 Mar 29 "curveballs" are counted as sliders.</dd><dd class="means">Colors stay the same everywhere: orange fastball, blue slider, purple curveball, green changeup.</dd></div>
+        <div id="key-velo"><dt>Avg mph / Max / FB mph</dt><dd class="what">Average (or top) velocity Synergy recorded for that pitch.</dd><dd class="means">Velocity matters less than location for him: his 88+ fastballs didn't miss more bats than his slower ones.</dd></div>
+        <div id="key-pitches"><dt>Pitches</dt><dd class="what">Pitches thrown in that row's count, spot, game or situation.</dd><dd class="means">The sample size for the pitch rates in that row.</dd></div>
+        <div id="key-n"><dt>Thrown</dt><dd class="what">How many of that pitch he threw.</dd><dd class="means">The sample size. Under about 30, treat the rates in that row as a guess.</dd></div>
+        <div id="key-usage_pct"><dt>Usage / vs LHH / vs RHH / Share</dt><dd class="what">That pitch's share of all his pitches (or of his pitches to one side).</dd><dd class="means">Shows what he leans on, and how predictable he is.</dd></div>
+        <div id="key-mix"><dt>Pitch mix (FB % / SL % / CB % / CH %)</dt><dd class="what">Share of pitches in that row that were each type.</dd><dd class="means">When one number gets near 90%, hitters can sit on that pitch.</dd></div>
+        <div id="key-strike_pct"><dt>Strike %</dt><dd class="what">Called strikes, swinging strikes, fouls and balls in play, divided by pitches.</dd><dd class="means">About 62% is solid in college. Below 58% means too many deep counts.</dd></div>
+        <div id="key-zone_pct"><dt>Zone % / In zone / Located</dt><dd class="what">Pitches inside the strike zone, divided by pitches with a tracked location.</dd><dd class="means">Higher means more strikes without needing swings. A chase pitch can live with a low one.</dd></div>
+        <div id="key-chase_pct"><dt>Chase % / Out of zone</dt><dd class="what">Swings at pitches outside the zone, divided by pitches outside the zone.</dd><dd class="means">How often hitters expand. 30%+ on a breaking ball is good.</dd></div>
+        <div id="key-swing_pct"><dt>Swing %</dt><dd class="what">Swings divided by pitches (or by in-zone pitches).</dd><dd class="means">Context for whiffs: a pitch nobody swings at can't miss bats.</dd></div>
+        <div id="key-whiff_pct"><dt>Whiff %</dt><dd class="what">Swings and misses divided by swings.</dd><dd class="means">The cleanest swing-and-miss stat. 30%+ on a breaking ball is a weapon.</dd></div>
+        <div id="key-swstr_pct"><dt>SwStr %</dt><dd class="what">Swings and misses divided by all pitches.</dd><dd class="means">Like whiff %, but also rewards getting swings. 15% marks a bat-missing pitch.</dd></div>
+        <div id="key-csw_pct"><dt>CSW %</dt><dd class="what">Called strikes plus swinging strikes, divided by pitches.</dd><dd class="means">One number for winning pitches. Around 30% is good; he's at 31%.</dd></div>
+        <div id="key-called"><dt>Called strikes</dt><dd class="what">Strikes the umpire called without a swing; off the plate means a called strike on a pitch outside the zone.</dd><dd class="means">Called strikes off the plate are framing or a generous zone, help he can't count on.</dd></div>
+        <div id="key-k_pct"><dt>K %</dt><dd class="what">Strikeouts divided by plate appearances.</dd><dd class="means">NAIA average is about 18%. He's at 28%.</dd></div>
+        <div id="key-bb_pct"><dt>BB %</dt><dd class="what">Walks divided by plate appearances.</dd><dd class="means">NAIA average is about 12%. Lower is better.</dd></div>
+        <div id="key-hbp_pct"><dt>HBP %</dt><dd class="what">Hit batters divided by plate appearances.</dd><dd class="means">NAIA average is about 4%. His is above it.</dd></div>
+        <div id="key-free_pass_pct"><dt>BB+HBP %</dt><dd class="what">Walks plus hit batters, divided by plate appearances.</dd><dd class="means">Every free base is a runner he didn't make anyone earn.</dd></div>
+        <div id="key-k_minus_bb"><dt>K − BB %</dt><dd class="what">Strikeout rate minus walk rate.</dd><dd class="means">The best single quick number for a pitcher. NAIA average is about 6; his is about 18.</dd></div>
+      </dl>
+    </div>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Contact and results</h3>
+      <dl class="hm-key">
+        <div id="key-pa"><dt>PA / PA ended</dt><dd class="what">Plate appearances. In the count, pitch and location tables: plate appearances whose last pitch came in that count, on that pitch or in that spot.</dd><dd class="means">The sample behind every rate in that row.</dd></div>
+        <div id="key-h"><dt>H / Hits</dt><dd class="what">Hits allowed (1B, 2B, 3B and HR are the hit types).</dd></div>
+        <div id="key-k"><dt>K</dt><dd class="what">Strikeouts.</dd></div>
+        <div id="key-bb"><dt>BB</dt><dd class="what">Walks.</dd></div>
+        <div id="key-hbp"><dt>HBP</dt><dd class="what">Hit batters.</dd></div>
+        <div id="key-hr"><dt>HR</dt><dd class="what">Home runs allowed.</dd><dd class="means">He allowed none, which helps his FIP a lot and won't always last.</dd></div>
+        <div id="key-avg"><dt>AVG / AVG in zone / AVG out of zone</dt><dd class="what">Hits divided by at-bats (opponent batting average).</dd><dd class="means">Below .250 is good. On a chase pitch, AVG out of the zone should be very low.</dd></div>
+        <div id="key-obp"><dt>OBP</dt><dd class="what">Hits, walks and hit batters, divided by at-bats plus walks, hit batters and sacrifice flies.</dd><dd class="means">The free-base problem shows up here more than in AVG.</dd></div>
+        <div id="key-slg"><dt>SLG</dt><dd class="what">Total bases divided by at-bats.</dd><dd class="means">How hard he gets hit. His .270 means very little extra-base damage.</dd></div>
+        <div id="key-woba"><dt>wOBA</dt><dd class="what">Weighted on-base average: walks, hit batters and each kind of hit, weighted by how many runs it's worth, divided by plate appearances.</dd><dd class="means">One number for all the damage. Uses MLB-scale weights, so compare it inside this page, not to an NAIA list.</dd></div>
+        <div id="key-babip"><dt>BABIP</dt><dd class="what">Hits minus home runs, divided by balls in play that count.</dd><dd class="means">Mostly luck and fielding. NAIA average is .342; far above or below usually evens out.</dd></div>
+        <div id="key-bip"><dt>Balls in play</dt><dd class="what">Batted balls put in play (hits, outs, errors, sacrifices).</dd></div>
+        <div id="key-gb_pct"><dt>GB % / LD + FB % / …on the ground</dt><dd class="what">Ground balls (or line drives and fly balls) divided by balls in play.</dd><dd class="means">Ground balls rarely go for extra bases. 50%+ is a ground-ball pitcher.</dd></div>
+        <div id="key-rbi"><dt>RBI</dt><dd class="what">Runs batted in by hitters he faced.</dd></div>
+        <div id="key-putaway_pct"><dt>Putaway % / 2-strike pitches</dt><dd class="what">Strikeouts divided by pitches thrown with two strikes.</dd><dd class="means">How well a pitch finishes hitters. Around 20% is average; 25%+ is a real put-away pitch.</dd></div>
+      </dl>
+    </div>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Run estimators</h3>
+      <dl class="hm-key">
+        <div id="key-era"><dt>ERA</dt><dd class="what">Earned runs allowed per 9 innings, from the official line.</dd><dd class="means">What happened, including defense and sequencing luck.</dd></div>
+        <div id="key-fip"><dt>FIP</dt><dd class="what">Fielding Independent Pitching: (13×HR + 3×(BB+HBP) − 2×K) ÷ IP, plus an NAIA constant (4.76) that puts it on the ERA scale.</dd><dd class="means">What his ERA 'should' be from the things a pitcher controls. Lower than ERA means he's pitched better than his runs allowed.</dd></div>
+        <div id="key-xfip"><dt>xFIP</dt><dd class="what">FIP with his home runs replaced by a normal home-run rate on his fly balls (9.4% in the NAIA).</dd><dd class="means">Takes home-run luck out too. The best projection of the three for next year.</dd></div>
+        <div id="key-kwera"><dt>kwERA</dt><dd class="what">Strikeouts and walks only: 7.36 − 12 × (K − BB) ÷ PA, set so the NAIA average equals the NAIA ERA.</dd><dd class="means">The simplest skill-only number. Ignores hit batters and home runs.</dd></div>
+        <div id="key-est"><dt>Run estimators</dt><dd class="what">ERA, FIP, xFIP and kwERA side by side, each in runs per 9 innings.</dd><dd class="means">Lower is better. When FIP and xFIP sit well under ERA, expect his ERA to come down.</dd></div>
+        <div id="key-minus"><dt>ERA+ / FIP+ / Scaled (100 = avg) / NAIA avg</dt><dd class="what">The NAIA average ERA (6.65) divided by his number, times 100, the same way MLB's ERA+ works.</dd><dd class="means">100 is an average NAIA pitcher, and higher is better: 120 is 20% better than average, 80 is 20% worse.</dd></div>
+        <div id="key-ip"><dt>IP</dt><dd class="what">Innings pitched. Synergy's figure is estimated from outs made by batters he faced.</dd></div>
+        <div id="key-r"><dt>R / ER</dt><dd class="what">Runs and earned runs allowed (official line). Earned runs leave out runs that scored because of errors.</dd><dd class="means">All 24 of his runs were earned.</dd></div>
+        <div id="key-er"><dt>ER</dt><dd class="what">Earned runs allowed: runs that would have scored without an error.</dd><dd class="means">The runs that count toward ERA.</dd></div>
+        <div id="key-g"><dt>G</dt><dd class="what">Games (appearances).</dd></div>
+        <div id="key-whip"><dt>WHIP</dt><dd class="what">Walks plus hits, divided by innings.</dd><dd class="means">Base runners per inning. Under 1.30 is good.</dd></div>
+        <div id="key-lob"><dt>Strand rate (LOB %)</dt><dd class="what">Share of base runners who didn't score.</dd><dd class="means">NAIA average is about 57%. Way above or below usually evens out.</dd></div>
+      </dl>
+    </div>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Counts, leverage and location</h3>
+      <dl class="hm-key">
+        <div id="key-count"><dt>Count</dt><dd class="what">Balls-strikes count when the pitch was thrown. 3-0 and 3-1 are grouped, as Synergy groups them.</dd></div>
+        <div id="key-leverage"><dt>Count-leverage stat / Count / Out of / Benchmark</dt><dd class="what">How often he won a key count (for example 0-1 to 0-2), with the counts behind it and a B-grade mark from one college grading sheet.</dd><dd class="means">Green beats the benchmark, red misses it. Those benchmarks are a reference, not an NAIA average.</dd></div>
+        <div id="key-count_rv"><dt>Run value of a strike / ball / Runs saved / Per 100</dt><dd class="what">How much one strike or ball in that count changes the expected runs in the at-bat, and the total runs he saved with every pitch thrown in that count.</dd><dd class="means">Positive runs saved is good for him. It shows which counts cost him; read sizes, not decimals.</dd></div>
+        <div id="key-attack"><dt>Heart / Shadow / Chase / waste</dt><dd class="what">Located pitches split by how far from the middle they were: the middle cell, the edges of the zone (in or one ball off), or well off the plate.</dd><dd class="means">Heart pitches get hit; shadow pitches win counts; chase pitches only work if hitters swing.</dd></div>
+        <div id="key-money"><dt>Marks hit</dt><dd class="what">How many of the three money-pitch marks the pitch clears: 40% chase, 40% zone, 15% swinging strikes.</dd><dd class="means">All three makes it a pitch to build around.</dd></div>
+        <div id="key-signal"><dt>Signal vs. noise (His sample / Needed / % of the way)</dt><dd class="what">His sample for a stat, next to the sample that stat needs before it's 70% reliable for a pitcher (Baseball Prospectus research; about 400 pitches for location).</dd><dd class="means">100% or more: it reflects him. Under 50%: it's mostly luck so far, so don't build a plan on it yet.</dd></div>
+        <div id="key-share"><dt>Share of staff (IP / K / GS share)</dt><dd class="what">That pitcher's or group's innings, strikeouts or starts as a percent of the whole 2026 Cleary staff (385.1 IP, 365 K, 52 starts).</dd><dd class="means">How much of the workload walks out the door, or comes back.</dd></div>
+        <div id="key-split"><dt>Row labels (split, source, game, opponent)</dt><dd class="what">The name of the row: which split, game, source or stat it describes.</dd></div>
+      </dl>
+    </div>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Advanced stats</h3>
+      <dl class="hm-key">
+        <div id="key-o_swing_pct"><dt>Chase % (O-Swing)</dt><dd class="what">Swings at pitches outside the zone, divided by pitches outside the zone. On the Compare tab it's for all his pitches; in tables it's for that row.</dd><dd class="means">The best single stuff-plus-deception number. College staffs sit around 20-25%; 28%+ is a weapon.</dd></div>
+        <div id="key-z_swing_pct"><dt>Zone swing %</dt><dd class="what">Swings at pitches in the zone, divided by pitches in the zone.</dd><dd class="means">Low means hitters are taking strikes, often because they're sitting on something else.</dd></div>
+        <div id="key-z_contact_pct"><dt>Zone contact % / Chase contact %</dt><dd class="what">Swings that made contact, divided by swings, for pitches in the zone (or out of it).</dd><dd class="means">Lower is better for the pitcher. Missing bats in the zone is the hardest thing to do and the most repeatable.</dd></div>
+        <div id="key-z_called_pct"><dt>Called strike % (takes)</dt><dd class="what">Pitches taken in the zone that were called strikes, and pitches taken out of the zone that were called strikes.</dd><dd class="means">The second number is umpire help and catcher framing; don't count on it.</dd></div>
+        <div id="key-rv"><dt>Runs saved / per 100 pitches</dt><dd class="what">Each pitch changes the at-bat's expected runs: count changes use MLB count values, at-bat endings use linear weights (single .47, walk .31, out −.26, etc.). Added up and flipped so positive = good for the pitcher.</dd><dd class="means">Shows which pitch carries him. Read sizes, not decimals: ±2 per 100 is a clear edge.</dd></div>
+        <div id="key-foul_pct"><dt>Foul % / Ball % (two strikes)</dt><dd class="what">Share of two-strike pitches fouled off (at-bat continues) or called balls.</dd><dd class="means">A pitch that gets fouled off a lot isn't finishing; one called a ball a lot isn't being chased.</dd></div>
+        <div id="key-seq"><dt>Sequence</dt><dd class="what">The pitch type (or type + height) right before a pitch, then that pitch, inside one at-bat. Stats are for the second pitch.</dd><dd class="means">Shows which pairs set each other up. Fastball up then breaking ball down is the classic tunnel.</dd></div>
+        <div id="key-guess_pct"><dt>Guess rate / top pitch share</dt><dd class="what">How often a hitter guessing his most-thrown pitch type in each count would be right.</dd><dd class="means">Above 75% is very guessable. The "hitter ahead" row is where it hurts most.</dd></div>
+        <div id="key-mix_score"><dt>Mix score</dt><dd class="what">How evenly he spreads fastball / breaking / changeup in those counts (Shannon entropy, scaled 0-100).</dd><dd class="means">0 = one pitch every time. A pure two-pitch pitcher tops out around 63.</dd></div>
+        <div id="key-won_pct"><dt>1-1 won %</dt><dd class="what">At-bats reaching 1-1 where the first 1-1 pitch was a strike or ended in an out, divided by at-bats reaching 1-1.</dd><dd class="means">After 1-2 hitters hit like a pitcher; after 2-1 they hit like an all-conference bat.</dd></div>
+        <div id="key-tto"><dt>Times through the order</dt><dd class="what">The first, second or third+ time he faced the same hitter in one game.</dd><dd class="means">A big jump the second time is a sign he's a better reliever than starter, or needs a different plan the second time.</dd></div>
+        <div id="key-tto_pen"><dt>2nd-look penalty</dt><dd class="what">wOBA the second time or later through, minus wOBA the first time (10+ PA needed).</dd><dd class="means">Lower is better. Near zero means hitters don't figure him out.</dd></div>
+        <div id="key-fade_worst"><dt>Velo fade / drop</dt><dd class="what">Fastball mph in a 15-pitch band of his outing, minus his first 15 pitches (8+ fastballs in the band). On Compare: his biggest drop.</dd><dd class="means">A 1+ mph drop marks where his stuff starts to go.</dd></div>
+        <div id="key-rest"><dt>Days of rest</dt><dd class="what">Days since his previous appearance that Synergy logged.</dd><dd class="means">Tiny samples; a hint about how he bounces back, not a rule.</dd></div>
+        <div id="key-opp_index"><dt>Opponent index</dt><dd class="what">How the hitters he faced did against the rest of the Cleary staff, as a % of the staff's wOBA allowed. On the Opponents tab: that team against the whole staff.</dd><dd class="means">Over 100 = tougher lineups than average. Built from Cleary games only.</dd></div>
+        <div id="key-woba_adj"><dt>Adjusted wOBA</dt><dd class="what">His wOBA allowed minus how much tougher (or easier) than average his opponents were.</dd><dd class="means">Lower is better. Fairer than raw wOBA for comparing a weekend starter to a midweek arm.</dd></div>
+        <div id="key-pressure"><dt>Pressure</dt><dd class="what">High = 7th inning on with Cleary down 1 to up 2, or 5th on with the tying or go-ahead run on base or up. Low = either team up 5+.</dd><dd class="means">Small samples, but it shows who you trust when it matters.</dd></div>
+        <div id="key-proj"><dt>Projection</dt><dd class="what">His 2026 rates pulled toward the NAIA average by adding the sample each needs to stabilize (K 70 batters, BB 170, HBP 640, HR 1,320), plus a class bump, then FIP from those rates.</dd><dd class="means">"His own data %" = how much of the strikeout projection is him rather than the league.</dd></div>
+        <div id="key-runs50"><dt>Runs saved / 50 IP</dt><dd class="what">Runs he'd save over 50 innings by reaching the goal: free passes .33 runs each, strikeouts .22, first-pitch strikes .072, 1-1 wins .095, extra breaking-ball chases .06.</dd><dd class="means">For ranking what to work on first.</dd></div>
+        <div id="key-damage"><dt>Damage zone</dt><dd class="what">The height (up, middle, down) where that team's at-bats against Cleary ended with the highest wOBA (6+ at-bats).</dd><dd class="means">Where not to miss against them.</dd></div>
+      </dl>
+    </div>
+    <h3 class="hm-h3">Data notes</h3>
+    <details>
+      <summary>How the advanced stats are built</summary>
+      <ul>
+        <li><b>Pitch order is rebuilt.</b> Synergy's export has no pitch number, so each at-bat is grouped by game, pitcher, hitter and inning and ordered by the count. Pitch count in an outing orders at-bats by inning, outs, score and runners, so it can be off by a few pitches.</li>
+        <li><b>Run values use MLB scales</b> (count values and linear weights). NAIA scoring is higher, so real values are somewhat bigger; the rankings hold.</li>
+        <li><b>Opponent strength is from Cleary games only.</b> The NAIA stats site blocked team-by-team batting pulls, so each opponent is graded by how it hit against the rest of the Cleary staff. NAIA team batting totals can replace it later for a sturdier index.</li>
+        <li><b>Conference tags</b> are the 2026 WHAC members, Lourdes and Michigan-Dearborn included. Lourdes has since closed: it counts as WHAC in the 2026 opponent table but is marked closed in the scouting lines.</li>
+        <li><b>Projections and development targets</b> are estimates with stated assumptions (see the key), meant to rank priorities.</li>
+        <li>Every table is a JSON file in this site's <code>data/</code> folder, so it can be rerun on 2027 data.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Data caveats</summary>
+      <ul>
+        <li><b>Mar 29 curveballs counted as sliders.</b> Synergy's charter for the Defiance game tagged all 35 of his breaking balls that day as curveballs and none as sliders. On this page those 35 are counted as sliders everywhere — mix, zone and chase rates, location grid, counts and game log — using Synergy's own numbers for those pitches. The curveball row is the [[arsenal.n.2.int]] left, too few to read much into.</li>
+        <li><b>Untracked locations.</b> [[season.located.0.int]] of [[season.pitches.0.int]] pitches have a location, so zone and chase rates use that smaller total.</li>
+        <li><b>Grid orientation.</b> Synergy doesn't label the grid's sides. Glove side is inferred from where his sliders end up, since a right-hander's slider breaks to his glove side.</li>
+        <li><b>Innings are estimated.</b> Synergy doesn't report innings pitched. The estimate counts outs made by batters he faced (strikeouts, outs in play, the double play's extra out) and leaves out caught stealing and pickoffs. K/9, BB/9 and WHIP use it.</li>
+        <li><b>First pitches.</b> Synergy logs [[season.first_pitches.0.int]] pitches at 0-0 for [[season.pa.0.int]] batters faced, likely two plate appearances interrupted and restarted.</li>
+        <li><b>Situations chase %</b> is Synergy's own figure; the out-of-zone totals behind it aren't shown in those views.</li>
+        <li><b>Small samples.</b> Most splits here are dozens of pitches, not hundreds. Treat gaps under ~5 points as noise.</li>
+        <li><b>Official line vs. Synergy.</b> The estimators and strand rate use the official line (37.2 IP, 33 H, 24 ER, 17 BB, 48 K). Synergy has one fewer game. HBP isn't on the official line read, so Synergy's 9 is used.</li>
+        <li><b>NAIA averages.</b> Summed from every NAIA team's 2026 pitching totals on the NAIA stats site and checked against PEARatings. No park adjustment.</li>
+        <li><b>Approximations.</b> Attack zones are built from Synergy's grid, count run values use MLB count values, and wOBA uses MLB weights. They show sizes and directions well, but aren't exact.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Where this came from</summary>
+      <p>Hector's deep dive was read off the Synergy Baseball desktop app (Montilla, Hector — 2026 — vs all hitters) on Nov 27, 2026: its Basic Statistics, Left/Right Splits, Pitch Types and Pitcher Attributes reports and its Count, Runners, Outs, Innings, Game, Pitch Type/Velocity and Pitch Zones filters. The staff, advanced and opponent tables are built from Synergy Editor exports of all 6,633 charted 2026 Cleary pitches, plus official lines from clearycougars.com and NAIA-wide totals.</p>
+    </details>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-notes" role="tabpanel" hidden>
+  <section class="hm-sec" id="notes">
+    <h2 class="hm-h2">Notes</h2>
+    <p class="hm-sub">Things I love for this app, to keep for the next player reports. Add, edit, reorder or delete. Notes are saved in this browser.</p>
+    <div class="hm-noteform">
+      <label class="hm-h3" for="note-text" style="margin:0">New note</label>
+      <textarea id="note-text" placeholder="Something to keep for next time…"></textarea>
+      <div class="row">
+        <button type="button" class="hm-btn" id="note-add">Add to list</button>
+        <button type="button" class="hm-btn" id="note-save" hidden>Save change</button>
+        <button type="button" class="hm-btn ghost" id="note-cancel" hidden>Cancel</button>
+        <span class="hint">Ctrl/⌘ + Enter saves</span>
+      </div>
+      <p class="hm-warnline" id="note-unsaved" hidden>That wasn't saved — this browser is blocking local storage.</p>
+    </div>
+    <ol class="hm-notes" data-draw="notes"></ol>
+  </section>
+  </div>
+
+  <footer class="hm-foot">
+    <img src="img/cleary-seal.png" alt="Cleary University seal">
+    <div><b>Cleary University Cougars Baseball</b><br>Pitching Lab · built from Synergy Baseball, NAIA and WHAC stats · Go Cougars!<br><a href="https://keeganbeckstrom-cu.github.io/">◀ All of Keegan's apps</a></div>
+    <img src="img/cu-logo.png" alt="Cleary CU logo">
+  </footer>
+  <div class="hm-pop" role="tooltip" data-draw="gloss"></div>
+</div>
+<script src="js/d3.min.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/hm.js"></script>
+<script src="js/hm2.js"></script>
+<script src="js/hm3.js"></script>
+<script src="js/hm4.js"></script>
+<script src="js/hm5.js"></script>
+<script src="js/hm6.js"></script>
+<script>dash.start();</script>
+</body>
+</html>

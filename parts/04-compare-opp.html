@@ -1,0 +1,88 @@
+  <div class="hm-view" id="v-compare" role="tabpanel" hidden>
+  <section class="hm-sec" id="compare">
+    <h2 class="hm-h2">Compare pitchers</h2>
+    <p class="hm-sub">Every pitcher, every stat, side by side. Pick a stat group, click any column to sort, and read the colors: <b class="hm-good-t">green</b> = best on the staff, <b class="hm-bad-t">red</b> = worst. Columns without a "better" direction (usage, tracked %) aren't colored. Pitchers marked † faced fewer than 60 batters, so treat their rates as a first look.</p>
+    <div class="hm-cbar">
+      <div class="hm-cchips" role="group" aria-label="Stat group"><button type="button" class="hm-cchip" data-cat="work">Workload</button><button type="button" class="hm-cchip" data-cat="run">Run prevention</button><button type="button" class="hm-cchip" data-cat="kbb">K &amp; BB</button><button type="button" class="hm-cchip" data-cat="cmd">Command</button><button type="button" class="hm-cchip" data-cat="stuff">Stuff</button><button type="button" class="hm-cchip" data-cat="contact">Contact</button><button type="button" class="hm-cchip" data-cat="split">Lefty / Righty</button><button type="button" class="hm-cchip" data-cat="adv">Advanced</button></div>
+      <div class="hm-cgrp" role="group" aria-label="Which pitchers"><button type="button" data-grp="Returning">Returning 7</button><button type="button" data-grp="All">All 16 from 2026</button></div>
+    </div>
+    <div class="hm-tw"><table id="tbl-compare" class="hm-ctable"><thead><tr>{{label||Pitcher}}{{throws||Throws}}{{year||Yr}}{{app|int|G|data-cat="work" data-better="hi"}}{{gs|int|GS|data-cat="work" data-better="hi"}}{{ip||IP|data-cat="work" data-better="hi" data-sort="ip_n"}}{{bf|int|Batters|data-cat="work" data-better="hi"}}{{pitches|int|Pitches|data-cat="work" data-better="hi"}}{{ip_share|pct|Share of IP|data-cat="work" data-better="hi"}}{{era|n2|ERA|data-cat="run" data-better="lo"}}{{era_plus|int|ERA+|data-cat="run" data-better="hi"}}{{fip|n2|FIP|data-cat="run" data-better="lo"}}{{fip_plus|int|FIP+|data-cat="run" data-better="hi"}}{{xfip|n2|xFIP|data-cat="run" data-better="lo"}}{{kwera|n2|kwERA|data-cat="run" data-better="lo"}}{{whip|n2|WHIP|data-cat="run" data-better="lo"}}{{k_pct|pct|K %|data-cat="kbb" data-better="hi"}}{{bb_pct|pct|BB %|data-cat="kbb" data-better="lo"}}{{hbp_pct|pct|HBP %|data-cat="kbb" data-better="lo"}}{{free_pass_pct|pct|BB+HBP %|data-cat="kbb" data-better="lo"}}{{k_minus_bb|pct|K−BB %|data-cat="kbb" data-better="hi"}}{{k9|n1|K/9|data-cat="kbb" data-better="hi"}}{{bb9|n1|BB/9|data-cat="kbb" data-better="lo"}}{{strike_pct|pct|Strike %|data-cat="cmd" data-better="hi"}}{{fps_pct|pct|1st-pitch strike %|data-cat="cmd" data-better="hi"}}{{in_zone_pct|pct|In zone %|data-cat="cmd" data-better="hi"}}{{heart_pct|pct|Heart %|data-cat="cmd" data-better="lo"}}{{chase_waste_pct|pct|Chase / waste %|data-cat="cmd" data-better="lo"}}{{located_pct|pct|Tracked %|data-cat="cmd" data-better=""}}{{fb_velo|n1|FB velo|data-cat="stuff" data-better="hi"}}{{fb_max|n1|FB max|data-cat="stuff" data-better="hi"}}{{whiff_pct|pct|Whiff %|data-cat="stuff" data-better="hi"}}{{swstr_pct|pct|SwStr %|data-cat="stuff" data-better="hi"}}{{csw_pct|pct|CSW %|data-cat="stuff" data-better="hi"}}{{putaway_pct|pct|Putaway %|data-cat="stuff" data-better="hi"}}{{fb_use|pct|Fastball use|data-cat="stuff" data-better=""}}{{brk_use|pct|Breaking use|data-cat="stuff" data-better=""}}{{ch_use|pct|Changeup use|data-cat="stuff" data-better=""}}{{avg|avg|AVG|data-cat="contact" data-better="lo"}}{{obp|avg|OBP|data-cat="contact" data-better="lo"}}{{slg|avg|SLG|data-cat="contact" data-better="lo"}}{{woba|avg|wOBA|data-cat="contact" data-better="lo"}}{{babip|avg|BABIP|data-cat="contact" data-better="lo"}}{{gb_pct|pct|GB %|data-cat="contact" data-better="hi"}}{{ld_pct|pct|LD %|data-cat="contact" data-better="lo"}}{{air_pct|pct|Air %|data-cat="contact" data-better=""}}{{avg_vl|avg|AVG vs L|data-cat="split" data-better="lo"}}{{obp_vl|avg|OBP vs L|data-cat="split" data-better="lo"}}{{woba_vl|avg|wOBA vs L|data-cat="split" data-better="lo"}}{{k_vl|pct|K % vs L|data-cat="split" data-better="hi"}}{{bb_vl|pct|BB % vs L|data-cat="split" data-better="lo"}}{{avg_vr|avg|AVG vs R|data-cat="split" data-better="lo"}}{{obp_vr|avg|OBP vs R|data-cat="split" data-better="lo"}}{{woba_vr|avg|wOBA vs R|data-cat="split" data-better="lo"}}{{k_vr|pct|K % vs R|data-cat="split" data-better="hi"}}{{bb_vr|pct|BB % vs R|data-cat="split" data-better="lo"}}{{o_swing_pct|pct|Chase %|data-cat="adv" data-better="hi"}}{{z_contact_pct|pct|Zone contact %|data-cat="adv" data-better="lo"}}{{rv100|sn2|Runs saved / 100|data-cat="adv" data-better="hi" data-term="rv"}}{{runs_saved|sn2|Runs saved|data-cat="adv" data-better="hi" data-term="rv"}}{{guess_pct|pct|Guess rate|data-cat="adv" data-better="lo"}}{{won11_pct|pct|1-1 won %|data-cat="adv" data-better="hi" data-term="won_pct"}}{{tto_pen|n3|2nd-look penalty|data-cat="adv" data-better="lo"}}{{fade_worst|n1|Velo fade|data-cat="adv" data-better="hi"}}{{opp_index|int|Opponent index|data-cat="adv" data-better=""}}{{woba_adj|avg|Adj. wOBA|data-cat="adv" data-better="lo"}}{{woba_high|avg|High-pressure wOBA|data-cat="adv" data-better="lo" data-term="pressure"}}{{fip_proj|n2|2027 FIP proj|data-cat="adv" data-better="lo" data-term="proj"}}</tr></thead>
+      <tbody data-draw="cmp"></tbody></table></div>
+    <h3 class="hm-h3">Head to head</h3>
+    <p class="hm-sub">Pick two pitchers. Each stat shows both values with bars scaled across the whole staff; the better one lights up.</p>
+    <div class="hm-h2hpick">
+      <select class="dash-select hm-h2h-a" aria-label="First pitcher" data-draw="h2hsel" data-slot="h2hA"></select>
+      <span class="hm-vs">VS</span>
+      <select class="dash-select hm-h2h-b" aria-label="Second pitcher" data-draw="h2hsel" data-slot="h2hB"></select>
+    </div>
+    <div class="hm-h2h" data-draw="h2h" role="table" aria-label="Head-to-head stat comparison"></div>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-lost" role="tabpanel" hidden>
+  <section class="hm-sec" id="lost">
+    <h2 class="hm-h2">Lost production</h2>
+    <p class="hm-sub">What walks out the door: the nine 2026 arms not coming back (Seman, Parris, Lieng, Fay, Davis, Lucier, Green, Dye, Demko), against the seven returning, Hector included. Official season lines.</p>
+    <div class="hm-tiles hm-lost-tiles">
+      <div class="hm-tile"><div class="lab" data-term="ip_share">Innings leaving</div><div class="big">[[staff_lost.ip.1]]</div><div class="note">[[staff_lost.ip_share.1.pct]] of the staff</div></div>
+      <div class="hm-tile"><div class="lab" data-term="k_share">Strikeouts leaving</div><div class="big">[[staff_lost.k.1.int]]</div><div class="note">[[staff_lost.k_share.1.pct]] of the staff</div></div>
+      <div class="hm-tile"><div class="lab" data-term="gs_share">Starts leaving</div><div class="big">[[staff_lost.gs.1.int]]</div><div class="note">[[staff_lost.gs_share.1.pct]] of the staff</div></div>
+      <div class="hm-tile"><div class="lab" data-term="w">Wins and saves leaving</div><div class="big">[[staff_lost.w.1.int]] W · [[staff_lost.sv.1.int]] SV</div><div class="note">Returning arms: [[staff_lost.w.0.int]] W</div></div>
+      <div class="hm-tile"><div class="lab" data-term="era">ERA, leaving vs back</div><div class="big">[[staff_lost.era.1.n2]] / [[staff_lost.era.0.n2]]</div><div class="note">Leaving / returning</div></div>
+    </div>
+    <div class="hm-legend"><span><i class="hm-dot" style="background:#3ddc97"></i>Coming back</span><span><i class="hm-dot" style="background:#b30838"></i>Leaving</span></div>
+    <div class="hm-chart" data-draw="lostbar" style="min-height:150px"></div>
+    <ul class="hm-insights">
+      <li class="bad"><b>About two-thirds of the 2026 workload is gone.</b> The returning seven threw [[staff_lost.ip_share.0.pct]] of the innings and made [[staff_lost.gs.0.int]] starts. Someone has to absorb roughly 250 innings.</li>
+      <li class="good"><b>The innings are open, not just lost.</b> Bloink and Amico already miss bats at a starter's rate; the question is whether they can hold it across more innings with fewer free bases.</li>
+    </ul>
+    <h3 class="hm-h3">Who's leaving</h3>
+    <div class="hm-tw"><table data-source="staff_pitchers" data-only="group:Lost"><thead><tr>{{label||Pitcher}}{{year||Year}}{{app|int|G}}{{gs|int|GS}}{{ip||IP}}{{ip_share|pct|Share of IP}}{{era|n2|ERA}}{{k_off|int|K}}{{bb_off|int|BB}}{{fip|n2|FIP}}{{fip_plus|int|FIP+|data-min="100"}}</tr></thead>@TB</table></div>
+    <h3 class="hm-h3">Who's back</h3>
+    <div class="hm-tw"><table data-source="staff_pitchers" data-only="group:Returning"><thead><tr>{{label||Pitcher}}{{year||Year}}{{app|int|G}}{{gs|int|GS}}{{ip||IP}}{{ip_share|pct|Share of IP}}{{era|n2|ERA}}{{k_off|int|K}}{{bb_off|int|BB}}{{fip|n2|FIP}}{{fip_plus|int|FIP+|data-min="100"}}</tr></thead>@TB</table></div>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-outlook" role="tabpanel" hidden>
+  <section class="hm-sec" id="outlook">
+    <h2 class="hm-h2">2027 outlook</h2>
+    <p class="hm-sub">What the seven returning arms project to next spring, and what each one should work on first. About [[!staff_lost.ip.1]] innings ([[!staff_lost.ip_share.1.pct]] of 2026) have to come from someone.</p>
+    <h3 class="hm-h3">Projected FIP</h3>
+    <p class="hm-sub">Hollow dot = his 2026 FIP; filled = projected 2027. Small samples get pulled hard toward the NAIA average, which is why the guys with 3 or 9 innings land near the middle. The dashed line is the NAIA average.</p>
+    <div class="hm-card"><div class="hm-chart" data-draw="projchart" role="img" aria-label="2026 FIP and projected 2027 FIP for each returning pitcher" style="min-height:260px"></div></div>
+    <div class="hm-tw"><table data-source="adv_projection"><thead><tr>{{label||Pitcher}}{{next_year||2027 class}}{{bf|int|2026 BF}}{{k_now|pct|K % 2026}}{{k_proj|pct|K % proj|data-term="proj"}}{{bb_now|pct|BB % 2026}}{{bb_proj|pct|BB % proj|data-term="proj"}}{{hbp_proj|pct|HBP % proj|data-term="proj"}}{{hr_proj|n2|HR % proj|data-term="proj"}}{{fip_now|n2|FIP 2026}}{{fip_proj|n2|FIP proj|data-term="proj"}}{{fip_plus_proj|int|FIP+ proj|data-min="100" data-term="proj"}}{{weight_pct|int|His own data %|data-term="proj"}}{{role||Role|data-term="proj"}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="warn"><b>Projections are cautious on purpose.</b> Montilla's 0 home runs become a normal NAIA home-run rate, so his FIP goes from [[sv:adv_projection.fip_now.n2|pitcher=Montilla, H.]] to [[sv:adv_projection.fip_proj.n2|pitcher=Montilla, H.]] without him pitching any worse.</li>
+      <li><b>The class bump is a guess</b> (freshmen +10% on K and −10% on BB, sophomores 6%, juniors 3%). Fall and winter bullpen data should replace it when it exists.</li>
+    </ul>
+    <h3 class="hm-h3">Development targets</h3>
+    <p class="hm-sub">For each returning pitcher, the stats most worth moving, ranked by the runs it would save over 50 innings. Estimates for setting priorities, not promises.</p>
+    <div class="hm-tw"><table data-source="adv_dev"><thead><tr>{{pitcher||Pitcher}}{{rank|int|Priority}}{{target||Target|data-term="runs50"}}{{now|n1|Now}}{{goal|n1|Goal}}{{runs50|n1|Runs saved / 50 IP|data-term="runs50"}}{{how||What it takes|class="txt"}}</tr></thead>@TB</table></div>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-opp" role="tabpanel" hidden>
+  <section class="hm-sec" id="opp">
+    <h2 class="hm-h2">Opponents</h2>
+    <p class="hm-sub">How every 2026 opponent's hitters did against Cleary pitching, from Synergy. These are Cleary games only (a few games per team), and some of these hitters will have graduated, so read it as a first scouting look, not a full report. A full opponent hitter pull is the next step.</p>
+    <h3 class="hm-h3">Who hit Cleary hardest</h3>
+    <div class="hm-tw"><table data-source="adv_opponents"><thead><tr>{{team||Team}}{{whac||Conference}}{{games|int|Games}}{{pa|int|PA}}{{avg|avg|AVG}}{{obp|avg|OBP}}{{slg|avg|SLG}}{{woba|avg|wOBA}}{{k_pct|pct|K %}}{{bb_pct|pct|BB %}}{{index|int|Index|data-term="opp_index"}}</tr></thead>@TB</table></div>
+    <h3 class="hm-h3">Scouting lines</h3>
+    <p class="hm-sub">Plate discipline, what pitch type they hit, which height did the damage, and their best hitters against Cleary (8+ PA). WHAC teams first.</p>
+    <div class="hm-tw"><table data-source="adv_scouting"><thead><tr>{{team||Team}}{{whac||Conf.}}{{pa|int|PA}}{{woba|avg|wOBA}}{{k_pct|pct|K %}}{{bb_pct|pct|BB %}}{{chase_pct|pct|Chase %|data-term="o_swing_pct"}}{{z_swing_pct|pct|Zone swing %|data-term="z_swing_pct"}}{{whiff_fb|pct|Whiff % vs FB|data-term="whiff_pct"}}{{whiff_brk|pct|Whiff % vs breaking|data-term="whiff_pct"}}{{woba_fb|avg|wOBA vs FB}}{{woba_brk|avg|wOBA vs breaking}}{{woba_rhp|avg|wOBA vs RHP}}{{woba_lhp|avg|wOBA vs LHP}}{{pa_lhp|int|PA vs LHP}}{{damage_zone||Damage zone|class="txt" data-term="damage"}}{{damage_woba|avg|wOBA there|data-term="damage"}}{{top_hitters||Best hitters vs Cleary|class="txt"}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="bad"><b>Indiana Tech was the toughest lineup</b> by a wide margin (index [[sv:adv_opponents.index.int|team=Indiana Tech]]). They chased only [[sv:adv_scouting.chase_pct.pct|team=Indiana Tech]] of balls and walked [[sv:adv_scouting.bb_pct.pct|team=Indiana Tech]] of the time: you have to beat them in the zone.</li>
+      <li class="good"><b>Cornerstone did the least damage</b> among WHAC teams (wOBA [[sv:adv_opponents.woba.avg|team=Cornerstone]]), then Rochester Christian ([[sv:adv_opponents.woba.avg|team=Rochester Christian]]).</li>
+      <li class="warn"><b>Lourdes has closed.</b> Its 2026 games against Cleary stay in the WHAC numbers, but it's at the bottom of the scouting lines, marked closed, and won't be on the 2027 schedule.</li>
+    </ul>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-cards" role="tabpanel" hidden>
+  <section class="hm-sec" id="cards">
+    <h2 class="hm-h2">Dugout cards</h2>
+    <p class="hm-sub">One card per pitcher: what to throw by count, his best and worst sequences, where he gets hurt, lefty/righty and stamina. Pick "All seven" and hit Print to get every card, one per page.</p>
+    <div class="hm-picker"><select class="dash-select" aria-label="Pitcher" data-draw="psel"></select><div class="hm-cgrp hm-cardmode" role="group" aria-label="Which cards"><button type="button" data-mode="one">This pitcher</button><button type="button" data-mode="all">All seven</button></div><button type="button" class="hm-btn" data-print-cards>🖨 Print cards</button></div>
+    <div class="hm-dcards" data-draw="cards"></div>
+  </section>
+  </div>
