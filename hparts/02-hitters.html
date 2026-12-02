@@ -90,12 +90,16 @@
     <div class="hm-card"><h4>Hard-hit % across the team <span class="hm-cap">60+ PA · ✝ leaving</span></h4><div class="hm-chart" data-draw="hrank" data-field="hard_pct" data-better="hi" data-label="Hard-hit rate by hitter"></div></div>
 
     <h3 class="hm-h3" id="s-zones">Hot and cold zones</h3>
-    <p class="hm-sub">Pitcher's view, same grid as the Pitching Lab: the middle 3×3 is the strike zone, the thin ring is one ball off, the outer blocks are well off the plate. "In" and "away" are from this hitter's side. Cells with too few pitches stay dark. Hover any cell for the full line.</p>
+    <p class="hm-sub">Pitcher's view, same grid as the Pitching Lab: the middle 3×3 is the strike zone, the thin ring is one ball off, the outer blocks are well off the plate. "In" and "away" are from this hitter's side. Cells with too few pitches stay dark. Hover any cell for the full line; <b>click cells to filter</b> and the line below shows his AVG, SLG and power for just those spots.</p>
     <div class="hm-heats h4">
       <div class="hm-card hm-heatcard"><h4>Pitches seen</h4><p class="cap">Where pitchers went after him</p><div class="hm-heat" data-draw="hheat" data-metric="n" role="img" aria-label="Pitches seen by location"></div></div>
       <div class="hm-card hm-heatcard"><h4>Swing %</h4><p class="cap">Where he offers</p><div class="hm-heat" data-draw="hheat" data-metric="swing_pct" role="img" aria-label="Swing rate by location"></div></div>
       <div class="hm-card hm-heatcard"><h4>Whiff %</h4><p class="cap">Misses per swing</p><div class="hm-heat" data-draw="hheat" data-metric="whiff_pct" role="img" aria-label="Whiff rate by location"></div></div>
       <div class="hm-card hm-heatcard"><h4>Damage (SLG)</h4><p class="cap">Slugging on at-bats ending there</p><div class="hm-heat" data-draw="hheat" data-metric="slg" role="img" aria-label="Slugging by location"></div></div>
+    </div>
+    <div class="hm-zrow">
+      <div class="hm-card hm-boxcard"><h4>Box by box <span class="hm-cap">AVG · SLG · H-for-AB in each strike-zone box</span></h4><p class="cap">Pitcher's view. Brighter green = more slug. Boxes with under 3 at-bats stay dark. Click a box to filter.</p><div class="hm-box" data-draw="hbox"></div></div>
+      <div class="hm-card hm-zsel"><h4>Zone filter <span class="hm-cap">at-bats ending in the picked cells</span></h4><div data-draw="hzsel"></div></div>
     </div>
     <div class="hm-tw" style="margin-top:14px"><table data-source="h_zones" data-filter="hitter" data-only="ring:zone"><thead><tr>{{where||In the zone|class="txt" data-term="cell"}}{{n|int|Pitches}}{{swing_pct|pct|Swing %}}{{whiff_pct|pct|Whiff %}}{{take_k|int|Called strikes}}{{ab|int|AB ended}}{{avg|avg|AVG}}{{slg|avg|SLG}}{{hard|int|Hard-hit}}</tr></thead>@TB</table></div>
     <p class="hm-sub" style="margin-top:8px">The nine cells of the strike zone, top to bottom. Swing % and whiff % are shown as plain numbers inside the grids. About 14% of pitches have no location in Synergy and are left out.</p>
