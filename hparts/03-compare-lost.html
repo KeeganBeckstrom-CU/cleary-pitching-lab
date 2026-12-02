@@ -1,0 +1,63 @@
+  <div class="hm-view" id="v-compare" role="tabpanel" hidden>
+  <section class="hm-sec" id="compare">
+    <h2 class="hm-h2">Compare hitters</h2>
+    <p class="hm-sub">Every 2026 hitter, every stat, side by side. Pick a stat group, click any column to sort, and read the colors: <b class="hm-good-t">green</b> = best on the team, <b class="hm-bad-t">red</b> = worst (hitters with 60+ PA). Hitters marked † had fewer than 60 plate appearances, so treat their rates as a first look. Click a name to open his report.</p>
+    <div class="hm-cbar">
+      <div class="hm-cchips" role="group" aria-label="Stat group"><button type="button" class="hm-cchip" data-hcat="vol">Volume</button><button type="button" class="hm-cchip" data-hcat="res">Results</button><button type="button" class="hm-cchip" data-hcat="disc">Approach</button><button type="button" class="hm-cchip" data-hcat="con">Contact</button><button type="button" class="hm-cchip" data-hcat="spr">Spray</button><button type="button" class="hm-cchip" data-hcat="run">Speed</button></div>
+      <div class="hm-cgrp" role="group" aria-label="Which hitters"><button type="button" data-hgrp="Returning">Coming back</button><button type="button" data-hgrp="All">All from 2026</button></div>
+    </div>
+    <div class="hm-tw"><table id="tbl-hcompare" class="hm-ctable"><thead><tr>{{label||Hitter}}{{bats||B}}{{pos||Pos}}{{year||Yr}}{{g|int|G|data-cat="vol" data-better="hi"}}{{pa_off|int|PA|data-cat="vol" data-better="hi" data-term="pa"}}{{h_off|int|H|data-cat="vol" data-better="hi" data-term="h"}}{{xbh_off|int|XBH|data-cat="vol" data-better="hi" data-term="xbh"}}{{rbi|int|RBI|data-cat="vol" data-better="hi"}}{{avg_off|avg|AVG|data-cat="res" data-better="hi" data-term="avg"}}{{obp_off|avg|OBP|data-cat="res" data-better="hi" data-term="avg"}}{{slg_off|avg|SLG|data-cat="res" data-better="hi" data-term="avg"}}{{iso_off|avg|ISO|data-cat="res" data-better="hi" data-term="iso"}}{{woba_off|avg|wOBA|data-cat="res" data-better="hi" data-term="woba"}}{{babip_off|avg|BABIP|data-cat="res" data-term="babip"}}{{k_pct_off|pct|K %|data-cat="disc" data-better="lo" data-term="k_pct"}}{{bb_pct_off|pct|BB %|data-cat="disc" data-better="hi" data-term="bb_pct"}}{{chase_pct|pct|Chase %|data-cat="disc" data-better="lo"}}{{z_swing_pct|pct|Zone swing %|data-cat="disc"}}{{z_contact_pct|pct|Zone contact %|data-cat="disc" data-better="hi"}}{{whiff_pct|pct|Whiff %|data-cat="disc" data-better="lo"}}{{fp_swing_pct|pct|1st-pitch swing %|data-cat="disc"}}{{p_per_pa|n2|Pitches / PA|data-cat="disc" data-better="hi"}}{{hard_pct|pct|Hard-hit %|data-cat="con" data-better="hi"}}{{ld_pct|pct|LD %|data-cat="con" data-better="hi"}}{{gb_pct|pct|GB %|data-cat="con"}}{{fb_pct|pct|FB %|data-cat="con"}}{{pu_pct|pct|Popup %|data-cat="con" data-better="lo"}}{{pull_pct|pct|Pull %|data-cat="spr"}}{{cent_pct|pct|Center %|data-cat="spr" data-term="pull_pct"}}{{oppo_pct|pct|Oppo %|data-cat="spr" data-term="pull_pct"}}{{pull_air_pct|pct|Air pulled %|data-cat="spr"}}{{r|int|Runs|data-cat="run" data-better="hi" data-term="rbi"}}{{sb|int|SB|data-cat="run" data-better="hi"}}{{cs|int|CS|data-cat="run" data-better="lo" data-term="sb"}}</tr></thead>
+      <tbody data-draw="hcmp"></tbody></table></div>
+    <h3 class="hm-h3">Head to head</h3>
+    <p class="hm-sub">Pick two hitters. Each stat shows both values with bars scaled across the whole team; the better one lights up.</p>
+    <div class="hm-h2hpick">
+      <select class="dash-select hm-h2h-a" aria-label="First hitter" data-draw="hh2hsel" data-slot="hA"></select>
+      <span class="hm-vs">VS</span>
+      <select class="dash-select hm-h2h-b" aria-label="Second hitter" data-draw="hh2hsel" data-slot="hB"></select>
+    </div>
+    <div class="hm-h2h" data-draw="hh2h" role="table" aria-label="Head-to-head stat comparison"></div>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-lost" role="tabpanel" hidden>
+  <section class="hm-sec" id="lost">
+    <h2 class="hm-h2">Lost production</h2>
+    <p class="hm-sub">What walks out the door: the nine 2026 hitters listed as seniors or grad students (Seman, Kempainen, Mackay, Vincent, Rose, Hughes, Boone, Parinello, Torresan), against the thirteen who are freshmen through juniors. Official season lines. No 2026-27 roster is posted yet, so this goes by class year; it updates when the roster does.</p>
+    <div class="hm-tiles hm-lost-tiles">
+      <div class="hm-tile"><div class="lab" data-term="pa">Plate appearances leaving</div><div class="big">[[h_lost.pa.1.int]]</div><div class="note">[[h_lost.pa_share.1.pct]] of the team</div></div>
+      <div class="hm-tile"><div class="lab" data-term="h">Hits leaving</div><div class="big">[[h_lost.h.1.int]]</div><div class="note">[[h_lost.h_share.1.pct]] of the team</div></div>
+      <div class="hm-tile"><div class="lab" data-term="xbh">Extra-base hits leaving</div><div class="big">[[h_lost.xbh.1.int]]</div><div class="note">[[h_lost.hr.1.int]] of [[h_team.hr_off.0.int]] home runs</div></div>
+      <div class="hm-tile"><div class="lab" data-term="rbi">RBI and runs leaving</div><div class="big">[[h_lost.rbi.1.int]] · [[h_lost.r.1.int]]</div><div class="note">[[h_lost.rbi_share.1.pct]] of RBI · [[h_lost.r_share.1.pct]] of runs</div></div>
+      <div class="hm-tile"><div class="lab" data-term="woba">wOBA, leaving vs back</div><div class="big">[[h_lost.woba.1.avg]] / [[h_lost.woba.0.avg]]</div><div class="note">Leaving / coming back</div></div>
+    </div>
+    <div class="hm-legend"><span><i class="hm-dot" style="background:#3ddc97"></i>Coming back</span><span><i class="hm-dot" style="background:#b30838"></i>Leaving</span></div>
+    <div class="hm-chart" data-draw="hlostbar" style="min-height:330px"></div>
+    <ul class="hm-insights">
+      <li class="bad"><b>About three-quarters of the lineup graduates.</b> The returning thirteen took only [[h_lost.pa_share.0.pct]] of the plate appearances. Roughly [[h_lost.pa.1.int]] plate appearances have to come from someone new.</li>
+      <li class="warn"><b>One everyday returner.</b> Brice Wesley ([[sv:h_hitters.pa_off.int|hitter=Wesley, B.]] PA, [[sv:h_hitters.woba_off.avg|hitter=Wesley, B.]] wOBA) is the only returning hitter who played most days; Jake VanderHaar ([[sv:h_hitters.pa_off.int|hitter=VanderHaar, J.]] PA) is the other regular. Everyone else coming back had 40 PA or fewer.</li>
+      <li class="good"><b>Dylan Cambron's 40 PA were loud</b> ([[sv:h_hitters.avg_off.avg|hitter=Cambron, D.]] / [[sv:h_hitters.obp_off.avg|hitter=Cambron, D.]] / [[sv:h_hitters.slg_off.avg|hitter=Cambron, D.]] as a freshman), but 40 PA is far too few to call it real yet.</li>
+    </ul>
+    <h3 class="hm-h3">Who's leaving</h3>
+    <div class="hm-tw"><table data-source="h_hitters" data-only="group:Lost"><thead><tr>{{label||Hitter}}{{year||Year}}{{pos||Pos}}{{g|int|G}}{{pa_off|int|PA|data-term="pa"}}{{avg_off|avg|AVG|data-term="avg"}}{{obp_off|avg|OBP|data-term="avg"}}{{slg_off|avg|SLG|data-term="avg"}}{{woba_off|avg|wOBA|data-term="woba"}}{{xbh_off|int|XBH|data-term="xbh"}}{{rbi|int|RBI}}{{r|int|R|data-term="rbi"}}{{sb|int|SB}}</tr></thead>@TB</table></div>
+    <h3 class="hm-h3">Who's back</h3>
+    <div class="hm-tw"><table data-source="h_hitters" data-only="group:Returning"><thead><tr>{{label||Hitter}}{{year||Year}}{{pos||Pos}}{{g|int|G}}{{pa_off|int|PA|data-term="pa"}}{{avg_off|avg|AVG|data-term="avg"}}{{obp_off|avg|OBP|data-term="avg"}}{{slg_off|avg|SLG|data-term="avg"}}{{woba_off|avg|wOBA|data-term="woba"}}{{xbh_off|int|XBH|data-term="xbh"}}{{rbi|int|RBI}}{{r|int|R|data-term="rbi"}}{{sb|int|SB}}</tr></thead>@TB</table></div>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-outlook" role="tabpanel" hidden>
+  <section class="hm-sec" id="outlook">
+    <h2 class="hm-h2">2027 outlook</h2>
+    <p class="hm-sub">What the returning hitters project to next spring, and what each one should work on first. About [[!h_lost.pa.1.int]] plate appearances ([[!h_lost.pa_share.1.pct]] of 2026) have to come from someone.</p>
+    <h3 class="hm-h3">Projected wOBA</h3>
+    <p class="hm-sub">Hollow dot = his 2026 wOBA; filled = projected 2027. Small samples get pulled hard toward a baseline: for everyday bats that's the 2026 team wOBA ([[h_priors.team.0.avg]], long dashes), and for anyone under 100 PA it's what all of 2026's part-time hitters did together ([[h_priors.bench.0.avg]], short dashes), since the team number was built mostly by graduating seniors. Hitters with fewer than 10 PA are left off the chart.</p>
+    <div class="hm-card"><div class="hm-chart" data-draw="hproj" role="img" aria-label="2026 wOBA and projected 2027 wOBA for each returning hitter" style="min-height:260px"></div></div>
+    <div class="hm-tw"><table data-source="h_projection"><thead><tr>{{label||Hitter}}{{next_year||2027 class}}{{pa|int|2026 PA|data-term="pa"}}{{k_now|pct|K % 2026|data-term="k_pct"}}{{k_proj|pct|K % proj|data-term="proj"}}{{bb_now|pct|BB % 2026|data-term="bb_pct"}}{{bb_proj|pct|BB % proj|data-term="proj"}}{{woba_now|avg|wOBA 2026|data-term="woba"}}{{woba_proj|avg|wOBA proj|data-term="proj"}}{{weight_pct|pct0|Own data|data-term="proj"}}{{role||Role|class="txt"}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="warn"><b>Projections are cautious on purpose.</b> K% leans on his own numbers after about 60 PA, BB% after 120 and wOBA after 220. Below that, the baseline fills in the rest, so a 40-PA freshman projects much closer to the part-time average than to his 2026 line.</li>
+      <li><b>The class bump is a guess</b> (freshmen −10% K and +10% BB, sophomores 6%, juniors 3%, plus half of that on wOBA). Fall scrimmage and BP data should replace it when it exists.</li>
+    </ul>
+    <h3 class="hm-h3">Development targets</h3>
+    <p class="hm-sub">For each returning hitter with 25+ PA, the stats most worth moving toward the team's top third, ranked by a rough wOBA gain. These are estimates for setting priorities, not promises.</p>
+    <div class="hm-tw"><table data-source="h_dev"><thead><tr>{{hitter||Hitter}}{{rank|int|Priority}}{{target||Target}}{{now|n1|Now}}{{goal|n1|Goal}}{{woba_pts|n1|wOBA points|data-term="woba_pts"}}{{how||What it takes|class="txt"}}</tr></thead>@TB</table></div>
+  </section>
+  </div>

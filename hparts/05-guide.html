@@ -1,0 +1,116 @@
+  <div class="hm-view" id="v-guide" role="tabpanel" hidden>
+  <section class="hm-sec" id="guide">
+    <h2 class="hm-h2">How to read this</h2>
+    <p class="hm-sub">Where the numbers come from and what they can't tell you.</p>
+    <ul class="hm-insights">
+      <li><b>Two sources.</b> Season lines (AVG/OBP/SLG, wOBA, K %, BB %, RBI, runs, steals) are the official 2026 numbers from clearycougars.com. Everything pitch by pitch (swings, chases, zones, spray, hardness, counts, splits) comes from Synergy, which charted 1,905 of the 1,969 official plate appearances.</li>
+      <li><b>No exit velocity.</b> Synergy has no exit velocity, launch angle or bat speed (the data source list offers only Synergy and My Team, no TrackMan). Its hard / medium / soft grade is the closest stand-in, and only about 62% of balls in play have one.</li>
+      <li><b>Zone grid orientation.</b> Synergy doesn't label the grid's sides. Hit-by-pitches settle it: right-handed hitters were hit on the grid's right side and lefties on the left, so the grid is the pitcher's view, the same as the Pitching Lab.</li>
+      <li><b>Spray.</b> Only balls with a Synergy field zone count (about 60% of balls in play). Pull and opposite field are worked out from each hitter's side of the plate.</li>
+      <li><b>Who's leaving</b> goes by 2026 class year (seniors and grad students), because no 2026-27 roster is posted yet. Tell me the real list and it updates everywhere.</li>
+      <li><b>Not in here yet.</b> Lineup spot and defensive position by game aren't in Synergy's pitch export, so the situations table doesn't split by them.</li>
+    </ul>
+    <h2 class="hm-h2" style="margin-top:28px">Key</h2>
+    <p class="hm-sub">Every stat on this page: what it is, and what it means. Point at (or tap) a column name in any table to see its entry.</p>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Results</h3>
+      <dl class="hm-key">
+        <div id="key-pa"><dt>PA</dt><dd class="what">Plate appearances: every trip to the plate that ended.</dd><dd class="means">The sample size behind every rate on the page.</dd></div>
+        <div id="key-avg"><dt>AVG / OBP / SLG</dt><dd class="what">Hits per at-bat; times on base per plate appearance; total bases per at-bat.</dd><dd class="means">OBP is the one that tracks runs best of the three.</dd></div>
+        <div id="key-woba"><dt>wOBA</dt><dd class="what">Weighted on-base average: walks, hit batters and each kind of hit, weighted by how many runs it's worth, divided by plate appearances.</dd><dd class="means">One number for all the damage. Uses MLB-scale weights (the same as the Pitching Lab), so compare it inside this page, not to an NAIA list.</dd></div>
+        <div id="key-iso"><dt>ISO</dt><dd class="what">Isolated power: SLG minus AVG.</dd><dd class="means">Extra bases per at-bat. Singles hitters sit near .050; real pop is .200+.</dd></div>
+        <div id="key-babip"><dt>BABIP</dt><dd class="what">Batting average on balls in play (no strikeouts, no home runs).</dd><dd class="means">Swings a lot with luck in small samples. The NAIA average is .342.</dd></div>
+        <div id="key-h"><dt>H / XBH</dt><dd class="what">Hits; extra-base hits (doubles, triples, home runs).</dd></div>
+        <div id="key-xbh"><dt>XBH</dt><dd class="what">Extra-base hits: doubles + triples + home runs.</dd></div>
+        <div id="key-rbi"><dt>RBI / Runs</dt><dd class="what">Runs batted in; runs scored (official).</dd><dd class="means">Depend a lot on who hits around him.</dd></div>
+        <div id="key-hr_pct"><dt>Home run rate</dt><dd class="what">Home runs per plate appearance.</dd></div>
+        <div id="key-g"><dt>G</dt><dd class="what">Games played (official).</dd></div>
+      </dl>
+    </div>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Approach and plate discipline</h3>
+      <dl class="hm-key">
+        <div id="key-k_pct"><dt>K %</dt><dd class="what">Strikeouts per plate appearance.</dd><dd class="means">NAIA average 17.7%. Steadies after about 60 PA.</dd></div>
+        <div id="key-bb_pct"><dt>BB %</dt><dd class="what">Walks per plate appearance.</dd><dd class="means">NAIA average 11.8%. Steadies after about 120 PA.</dd></div>
+        <div id="key-chase_pct"><dt>Chase %</dt><dd class="what">Swings at located pitches outside the 3×3 zone (one ball off and beyond), divided by those pitches.</dd><dd class="means">Lower is better. The fastest-settling approach number there is.</dd></div>
+        <div id="key-z_swing_pct"><dt>Swing % on strikes (zone swing %)</dt><dd class="what">Swings at pitches in the 3×3 zone, divided by those pitches.</dd><dd class="means">Too low means taking hittable strikes; too high with a high chase rate means swinging at everything.</dd></div>
+        <div id="key-z_contact_pct"><dt>Contact % on strikes (zone contact %)</dt><dd class="what">Swings at strikes that made contact (foul or in play), divided by swings at strikes.</dd><dd class="means">Higher is better; misses on strikes are the costliest kind.</dd></div>
+        <div id="key-whiff_pct"><dt>Whiff %</dt><dd class="what">Swinging strikes divided by swings (bunts left out).</dd><dd class="means">How often a swing comes up empty.</dd></div>
+        <div id="key-swing_pct"><dt>Swing %</dt><dd class="what">Swings divided by pitches seen.</dd></div>
+        <div id="key-fp_swing_pct"><dt>First-pitch swing %</dt><dd class="what">How often he swings at 0-0.</dd><dd class="means">A style number, not good or bad on its own.</dd></div>
+        <div id="key-p_per_pa"><dt>Pitches / PA</dt><dd class="what">Pitches seen per plate appearance.</dd><dd class="means">Higher means longer at-bats and more pitches out of the starter.</dd></div>
+        <div id="key-two_k_pct"><dt>K % at two strikes</dt><dd class="what">Of the at-bats that reached two strikes, the share that ended in a strikeout.</dd></div>
+        <div id="key-count"><dt>Count</dt><dd class="what">Count groups use the count the at-bat ended in. "Two strikes", "Got to 0-2" and "Got to 1-2" include every at-bat that passed through that count.</dd></div>
+        <div id="key-mix"><dt>Pitch mix</dt><dd class="what">Share of pitches in that row that were each type (breaking = slider, curveball, cutter).</dd></div>
+        <div id="key-zone_pct"><dt>Zone %</dt><dd class="what">Share of located pitches that were in the 3×3 zone.</dd></div>
+        <div id="key-cell"><dt>In the zone</dt><dd class="what">Which ninth of the strike zone: top / middle / bottom third, and in / middle / away from this hitter's side.</dd></div>
+      </dl>
+    </div>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Contact and spray</h3>
+      <dl class="hm-key">
+        <div id="key-hard_pct"><dt>Hard-hit %</dt><dd class="what">Balls Synergy graded "hard", divided by all balls it graded (hard, medium, soft, very soft).</dd><dd class="means">A sample, not the full picture: about 38% of balls in play have no grade.</dd></div>
+        <div id="key-soft_pct"><dt>Soft-hit %</dt><dd class="what">Balls graded soft or very soft, divided by graded balls.</dd></div>
+        <div id="key-ld_pct"><dt>Line drive %</dt><dd class="what">Line drives and flares per ball in play (bunts left out).</dd><dd class="means">Line drives fall for hits far more than anything else.</dd></div>
+        <div id="key-gb_pct"><dt>Ground ball %</dt><dd class="what">Ground balls per ball in play.</dd></div>
+        <div id="key-fb_pct"><dt>Fly ball %</dt><dd class="what">Fly balls per ball in play.</dd></div>
+        <div id="key-pu_pct"><dt>Popup %</dt><dd class="what">Popups per ball in play.</dd><dd class="means">Almost always outs, so lower is better.</dd></div>
+        <div id="key-pull_pct"><dt>Pull / center / opposite %</dt><dd class="what">Where balls in play went, by Synergy field zone, from his side of the plate (a righty pulls to left field).</dd></div>
+        <div id="key-pull_air_pct"><dt>Air balls pulled / the other way</dt><dd class="what">Of his fly balls, line drives and popups, the share pulled or hit to the opposite field.</dd><dd class="means">Pulled fly balls are where most power lives.</dd></div>
+      </dl>
+    </div>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Speed, roster and outlook</h3>
+      <dl class="hm-key">
+        <div id="key-sb"><dt>SB / CS</dt><dd class="what">Stolen bases and caught stealing (official base-running table).</dd></div>
+        <div id="key-proj"><dt>Projection</dt><dd class="what">His 2026 rates pulled toward a baseline by adding the sample each needs to steady (K 60 PA, BB 120, wOBA 220), plus a class bump. Baseline: the 2026 team rate, except wOBA for hitters under 100 PA, which uses what the team's part-time hitters did.</dd><dd class="means">"Own data" = how much of the projected wOBA is his own 2026 line rather than the team average.</dd></div>
+        <div id="key-woba_pts"><dt>wOBA points</dt><dd class="what">Rough wOBA gain if he moved that stat to the team's top-third mark, using simple run weights. 10 points ≈ .010 wOBA.</dd><dd class="means">For ranking priorities only.</dd></div>
+        <div id="key-split"><dt>Row labels</dt><dd class="what">The name of the row: which split, count, situation or opponent it describes.</dd></div>
+        <div id="key-label"><dt>Hitter</dt><dd class="what">Jersey number and name (official roster). ✝ / gone = leaving after 2026; † = fewer than 60 PA.</dd></div>
+      </dl>
+    </div>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-notes" role="tabpanel" hidden>
+  <section class="hm-sec" id="notes">
+    <h2 class="hm-h2">Notes</h2>
+    <p class="hm-sub">Things to keep for the next hitter reports. Add, edit, reorder or delete. Notes are saved in this browser.</p>
+    <div class="hm-noteform">
+      <label class="hm-h3" for="note-text" style="margin:0">New note</label>
+      <textarea id="note-text" placeholder="Something to keep for next time…"></textarea>
+      <div class="row">
+        <button type="button" class="hm-btn" id="note-add">Add to list</button>
+        <button type="button" class="hm-btn" id="note-save" hidden>Save change</button>
+        <button type="button" class="hm-btn ghost" id="note-cancel" hidden>Cancel</button>
+        <span class="hint">Ctrl/⌘ + Enter saves</span>
+      </div>
+      <p class="hm-warnline" id="note-unsaved" hidden>That wasn't saved — this browser is blocking local storage.</p>
+    </div>
+    <ol class="hm-notes" data-draw="notes"></ol>
+  </section>
+  </div>
+
+  <footer class="hm-foot">
+    <img src="img/cleary-seal.png" alt="Cleary University seal">
+    <div><b>Cleary University Cougars Baseball</b><br>Hitting Lab · built from Synergy Baseball, NAIA and WHAC stats · Go Cougars!<br><a href="index.html">◀ Pitching Lab</a> · <a href="https://keeganbeckstrom-cu.github.io/">Main Frame</a></div>
+    <img src="img/cu-logo.png" alt="Cleary CU logo">
+  </footer>
+  <div class="hm-pop" role="tooltip" data-draw="gloss"></div>
+</div>
+<script>
+  window.LAB_SOURCES = ['h_hitters', 'h_team', 'h_priors', 'h_zones', 'h_counts', 'h_splits', 'h_situations', 'h_smallball', 'h_lost', 'h_projection', 'h_dev', 'h_opponents', 'h_gamelog', 'h_cards'];
+  window.LAB_NOTES_KEY = 'clearyHittingLab.notes';
+  window.LAB_NOTES_SEED = [{ id: 'n1', order: 1, at: '2026-12-02T05:30:00Z', text: 'Swap in the real 2026-27 roster for who is leaving once it is posted' }];
+</script>
+<script src="js/d3.min.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/hm.js"></script>
+<script src="js/hm2.js"></script>
+<script src="js/hm3.js"></script>
+<script src="js/hm4.js"></script>
+<script src="js/hm6.js"></script>
+<script src="js/hit.js"></script>
+<script>dash.start();</script>
+</body>
+</html>

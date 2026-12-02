@@ -1,0 +1,25 @@
+  <div class="hm-view" id="v-opp" role="tabpanel" hidden>
+  <section class="hm-sec" id="opp">
+    <h2 class="hm-h2">Opponents</h2>
+    <p class="hm-sub">How Cleary's hitters did against every 2026 opponent's pitching, and what those staffs threw at us, from Synergy. These are Cleary games only (a few games per team), so read it as a first look at each staff, not a full scouting report. WHAC teams first.</p>
+    <h3 class="hm-h3">How we hit them</h3>
+    <div class="hm-tw"><table data-source="h_opponents"><thead><tr>{{team||Team}}{{whac||Conference}}{{games|int|Games}}{{pa|int|PA}}{{avg|avg|AVG}}{{obp|avg|OBP}}{{slg|avg|SLG}}{{woba|avg|wOBA}}{{k_pct|pct|K %}}{{bb_pct|pct|BB %}}</tr></thead>@TB</table></div>
+    <h3 class="hm-h3">What they threw at us</h3>
+    <p class="hm-sub">Pitch mix, fastball velocity (pitches with a reading), how often they were in the zone, how often our hitters missed and chased, and the share of pitches from lefties.</p>
+    <div class="hm-tw"><table data-source="h_opponents"><thead><tr>{{team||Team}}{{pitchers|int|Pitchers}}{{fb_pct|pct|Fastball %|data-term="mix"}}{{brk_pct|pct|Breaking %|data-term="mix"}}{{ch_pct|pct|Changeup %|data-term="mix"}}{{fb_velo|n1|FB velo}}{{zone_pct|pct|Zone %}}{{whiff_pct|pct|Our whiff %}}{{chase_pct|pct|Our chase %}}{{lhp_pct|pct|From lefties}}</tr></thead>@TB</table></div>
+    <ul class="hm-insights">
+      <li class="bad"><b>Indiana Tech and Mount Vernon Nazarene held us down the most</b> (wOBA [[sv:h_opponents.woba.avg|team=Indiana Institute of Technology]] and [[sv:h_opponents.woba.avg|team=Mount Vernon Nazarene]]). They were two of the three hardest-throwing staffs we saw, averaging [[sv:h_opponents.fb_velo.n1|team=Indiana Institute of Technology]] and [[sv:h_opponents.fb_velo.n1|team=Mount Vernon Nazarene]] mph on the fastball (Northwestern Ohio was hardest at [[sv:h_opponents.fb_velo.n1|team=University of Northwestern Ohio]]).</li>
+      <li class="good"><b>Siena Heights and Cornerstone were our best WHAC matchups</b> (wOBA [[sv:h_opponents.woba.avg|team=Siena Heights]] and [[sv:h_opponents.woba.avg|team=Cornerstone University]]).</li>
+      <li class="warn"><b>Lourdes has closed.</b> Its 2026 games stay in these numbers, but it's at the bottom of the tables, marked closed, and won't be on the 2027 schedule.</li>
+    </ul>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-cards" role="tabpanel" hidden>
+  <section class="hm-sec" id="cards">
+    <h2 class="hm-h2">Dugout cards</h2>
+    <p class="hm-sub">One card per hitter with 25+ PA: approach, where he does damage, where he misses, spray, lefty/righty and steals. Facts from 2026 only. Pick "All coming back" and hit Print to get every returning hitter's card, one per page.</p>
+    <div class="hm-picker"><select class="dash-select" aria-label="Hitter" data-draw="hsel"></select><div class="hm-cgrp hm-cardmode" role="group" aria-label="Which cards"><button type="button" data-hmode="one">This hitter</button><button type="button" data-hmode="all">All coming back</button></div><button type="button" class="hm-btn" data-print-cards>Print cards</button></div>
+    <div class="hm-dcards" data-draw="hcards"></div>
+  </section>
+  </div>

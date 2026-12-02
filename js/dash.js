@@ -1,7 +1,7 @@
 // Tiny stand-in for the dashboard runtime the Claude artifact used:
 // loads every dataset from /data, draws [data-draw] elements, keeps filters in the URL.
 (function () {
-  const SOURCES = ['adv_cards', 'adv_dev', 'adv_discipline', 'adv_fade', 'adv_months', 'adv_oneone', 'adv_opponents',
+  const SOURCES = window.LAB_SOURCES || ['adv_cards', 'adv_dev', 'adv_discipline', 'adv_fade', 'adv_months', 'adv_oneone', 'adv_opponents',
     'adv_predict', 'adv_pressure', 'adv_projection', 'adv_putaway', 'adv_rest', 'adv_runvalue', 'adv_scouting',
     'adv_sequences', 'adv_tto', 'arsenal', 'attack_zones', 'count_mix', 'count_values', 'counts', 'delivery',
     'estimators', 'gamelog', 'leverage', 'locations', 'money_pitch', 'official', 'pitch_results', 'platoon', 'season',
@@ -9,7 +9,7 @@
     'staff_loc_gaps', 'staff_locations', 'staff_lost', 'staff_pitchers', 'staff_platoon', 'staff_situations',
     'staff_zones', 'velo_bands', 'vs_naia', 'woba_hand', 'zones'];
   const DATA = {}, DRAWS = {}, LISTENERS = [];
-  const NOTES_KEY = 'clearyPitchingLab.notes';
+  const NOTES_KEY = window.LAB_NOTES_KEY || 'clearyPitchingLab.notes';
   let ready = false, pending = false;
 
   const params = () => { const o = {}; new URLSearchParams(location.search).forEach((v, k) => { o[k] = v; }); return o; };
@@ -36,7 +36,7 @@
   function loadNotes() {
     let rows = null;
     try { rows = JSON.parse(localStorage.getItem(NOTES_KEY) || 'null'); } catch (e) { rows = null; }
-    if (!Array.isArray(rows)) rows = [{ id: 'n1', order: 1, at: '2026-11-27T18:40:00Z', text: 'Where the ball goes, with what happens in each spot' }];
+    if (!Array.isArray(rows)) rows = window.LAB_NOTES_SEED || [{ id: 'n1', order: 1, at: '2026-11-27T18:40:00Z', text: 'Where the ball goes, with what happens in each spot' }];
     DATA.notes = { status: 'ok', data: rows };
   }
   function saveNotes(rows) {

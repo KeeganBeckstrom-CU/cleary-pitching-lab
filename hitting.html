@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleary Hitting Lab — 2026 Hitter Reports</title>
+<meta name="description" content="Cleary University Cougars baseball: 2026 hitter reports, plate discipline, zones, spray, comparisons, lost production, 2027 outlook and dugout cards, built from Synergy data.">
+<meta name="theme-color" content="#002b5c">
+<meta property="og:title" content="Cleary Hitting Lab — 2026 Hitter Reports">
+<meta property="og:description" content="Every Cougars bat from 2026, broken down pitch by pitch.">
+<meta property="og:image" content="img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/hm.css">
+</head>
+<body>
+<div class="lab-splash" aria-hidden="true"><div class="in"><img src="img/cougars-badge.png" alt=""><div class="ball"></div><div class="t">Loading the lab</div></div></div>
+<div class="hm" id="top">
+  <header class="hm-bar" id="bar">
+    <a class="hm-brand" href="#v-staff"><img src="img/cu-logo.png" alt="Cleary University"><div><b>CLEARY // HITTING LAB</b><span>2026 season · Synergy data · NAIA baselines</span></div></a>
+    <nav class="lab-switch" aria-label="Switch lab"><a href="index.html">Pitching</a><a class="on" href="hitting.html" aria-current="page">Hitting</a></nav>
+    <nav class="hm-tabs" role="tablist" aria-label="Report sections">
+      <button type="button" class="hm-tab" role="tab" data-view="v-staff" aria-selected="true"><i>01</i>Hitters</button>
+      <button type="button" class="hm-tab" role="tab" data-view="v-compare" aria-selected="false"><i>02</i>Compare</button>
+      <button type="button" class="hm-tab" role="tab" data-view="v-lost" aria-selected="false"><i>03</i>Lost production</button>
+      <button type="button" class="hm-tab" role="tab" data-view="v-outlook" aria-selected="false"><i>04</i>2027 outlook</button>
+      <button type="button" class="hm-tab" role="tab" data-view="v-opp" aria-selected="false"><i>05</i>Opponents</button>
+      <button type="button" class="hm-tab" role="tab" data-view="v-cards" aria-selected="false"><i>06</i>Dugout cards</button>
+      <button type="button" class="hm-tab" role="tab" data-view="v-guide" aria-selected="false"><i>07</i>Guide</button>
+      <button type="button" class="hm-tab" role="tab" data-view="v-notes" aria-selected="false"><i>08</i>Notes</button>
+    </nav>
+  </header>
+  <div class="hm-view" id="v-staff" role="tabpanel">
+  <header class="hm-banner">
+    <img class="wm" src="img/cu-logo.png" alt="">
+    <img class="badge" src="img/cougars-badge.png" alt="Cleary Cougars">
+    <div>
+      <p class="kick">Cleary University Cougars · Baseball · Hitting Lab</p>
+      <h1>2026 Hitter <span>Reports</span></h1>
+      <div class="stats">
+        <div><b>7,143</b><span>pitches seen</span></div>
+        <div><b>1,905</b><span>plate appearances</span></div>
+        <div><b>22</b><span>hitters in 2026</span></div>
+        <div><b>13</b><span>coming back</span></div>
+      </div>
+    </div>
+    <svg class="diamond" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><linearGradient id="dg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2ee6ff"/><stop offset="1" stop-color="#ff2e63"/></linearGradient></defs>
+      <path d="M60 8 L112 60 L60 112 L8 60 Z" fill="rgba(2,8,23,.35)" stroke="url(#dg)" stroke-width="2.5"/>
+      <path d="M60 30 L90 60 L60 90 L30 60 Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <rect x="55" y="104" width="10" height="10" fill="#fff" transform="rotate(45 60 109)"/><rect x="104" y="55" width="9" height="9" fill="#fff"/><rect x="55" y="4" width="9" height="9" fill="#fff"/><rect x="7" y="55" width="9" height="9" fill="#fff"/>
+      <circle cx="60" cy="60" r="7" fill="#fff"/><path d="M55 56 q5 4 0 8 M65 56 q-5 4 0 8" stroke="#e8335f" stroke-width="1.3" fill="none"/>
+    </svg>
+  </header>
+
+  <section class="hm-sec" id="team">
+    <h2 class="hm-h2">The 2026 offense</h2>
+    <p class="hm-sub">Official team line from clearycougars.com, against NAIA-wide rates where we have them. Cleary hit <b data-draw="v" data-source="h_team" data-field="avg_off" data-row="0" data-fmt="avg">—</b> / <b data-draw="v" data-source="h_team" data-field="obp_off" data-row="0" data-fmt="avg">—</b> / <b data-draw="v" data-source="h_team" data-field="slg_off" data-row="0" data-fmt="avg">—</b> and scored <span data-draw="v" data-source="h_team" data-field="r_off" data-row="0" data-fmt="int">—</span> runs in 52 games.</p>
+    <div class="hm-tiles">
+      <div class="hm-tile"><div class="lab" data-term="woba">Team wOBA</div><div class="big"><span data-draw="v" data-source="h_team" data-field="woba_off" data-row="0" data-fmt="avg">—</span></div><div class="note">One number for all the damage</div></div>
+      <div class="hm-tile"><div class="lab" data-term="k_pct">Strikeout rate</div><div class="big"><span data-draw="v" data-source="h_team" data-field="k_pct_off" data-row="0" data-fmt="pct">—</span></div><div class="note">NAIA average 17.7%</div></div>
+      <div class="hm-tile"><div class="lab" data-term="bb_pct">Walk rate</div><div class="big"><span data-draw="v" data-source="h_team" data-field="bb_pct_off" data-row="0" data-fmt="pct">—</span></div><div class="note">NAIA average 11.8% · HBP <span data-draw="v" data-source="h_team" data-field="hbp_pct_off" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="hr_pct">Home run rate</div><div class="big"><span data-draw="v" data-source="h_team" data-field="hr_pct_off" data-row="0" data-fmt="pct">—</span></div><div class="note"><span data-draw="v" data-source="h_team" data-field="hr_off" data-row="0" data-fmt="int">—</span> HR · NAIA average 2.1% of PA</div></div>
+      <div class="hm-tile"><div class="lab" data-term="babip">BABIP</div><div class="big"><span data-draw="v" data-source="h_team" data-field="babip_off" data-row="0" data-fmt="avg">—</span></div><div class="note">NAIA average .342</div></div>
+      <div class="hm-tile"><div class="lab" data-term="chase_pct">Chase rate</div><div class="big"><span data-draw="v" data-source="h_team" data-field="chase_pct" data-row="0" data-fmt="pct">—</span></div><div class="note">Zone contact <span data-draw="v" data-source="h_team" data-field="z_contact_pct" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="sb">Steals</div><div class="big"><span data-draw="v" data-source="h_team" data-field="sb_off" data-row="0" data-fmt="int">—</span></div><div class="note"><span data-draw="v" data-source="h_team" data-field="cs_off" data-row="0" data-fmt="int">—</span> caught stealing</div></div>
+      <div class="hm-tile"><div class="lab" data-term="hard_pct">Hard-hit rate</div><div class="big"><span data-draw="v" data-source="h_team" data-field="hard_pct" data-row="0" data-fmt="pct">—</span></div><div class="note">Of balls Synergy graded for hardness</div></div>
+    </div>
+    <ul class="hm-insights">
+      <li class="good"><b>An on-base team, not a power team.</b> Cleary struck out less than the NAIA average (<span data-draw="v" data-source="h_team" data-field="k_pct_off" data-row="0" data-fmt="pct">—</span> vs 17.7%) and walked more (<span data-draw="v" data-source="h_team" data-field="bb_pct_off" data-row="0" data-fmt="pct">—</span> vs 11.8%), but hit home runs at about half the NAIA rate (<span data-draw="v" data-source="h_team" data-field="hr_pct_off" data-row="0" data-fmt="pct">—</span> of plate appearances vs 2.1%).</li>
+      <li class="warn"><b>Velocity was the separator.</b> Against fastballs under 80 the team posted a <span data-draw="sv" data-source="h_splits" data-match="hitter=TEAM&amp;split=Fastballs under 80" data-field="woba" data-fmt="avg">—</span> wOBA; at 84+ it fell to <span data-draw="sv" data-source="h_splits" data-match="hitter=TEAM&amp;split=Fastballs 84+" data-field="woba" data-fmt="avg">—</span>, with the whiff rate climbing from <span data-draw="sv" data-source="h_splits" data-match="hitter=TEAM&amp;split=Fastballs under 80" data-field="whiff_pct" data-fmt="pct">—</span> to <span data-draw="sv" data-source="h_splits" data-match="hitter=TEAM&amp;split=Fastballs 84+" data-field="whiff_pct" data-fmt="pct">—</span>.</li>
+      <li class="warn"><b>The slider and changeup did the most damage to us.</b> Team wOBA on at-bats ending on a slider was <span data-draw="sv" data-source="h_splits" data-match="hitter=TEAM&amp;split=Slider" data-field="woba" data-fmt="avg">—</span> and on a changeup <span data-draw="sv" data-source="h_splits" data-match="hitter=TEAM&amp;split=Changeup" data-field="woba" data-fmt="avg">—</span>, against <span data-draw="sv" data-source="h_splits" data-match="hitter=TEAM&amp;split=Fastball" data-field="woba" data-fmt="avg">—</span> on fastballs.</li>
+      <li class="bad"><b>Most of this offense graduates.</b> The nine leaving hitters took <span data-draw="v" data-source="h_lost" data-field="pa_share" data-row="1" data-fmt="pct">—</span> of the plate appearances and <span data-draw="v" data-source="h_lost" data-field="xbh_share" data-row="1" data-fmt="pct">—</span> of the extra-base hits. See Lost production.</li>
+    </ul>
+  </section>
+
+  <section class="hm-sec" id="staff">
+    <h2 class="hm-h2">Hitter reports</h2>
+    <p class="hm-sub">Every 2026 bat. Pick a hitter and every number, table and chart in this section switches to him. Official lines come from clearycougars.com; pitch-level numbers come from Synergy, which charted 1,905 of the 1,969 official plate appearances.</p>
+    <div class="hm-picker"><select class="dash-select" aria-label="Hitter" data-draw="hsel"></select><div class="hm-pchips" data-draw="hchips"></div></div>
+    <nav class="hm-nav hm-nav-in" aria-label="Hitter report sections"><a href="#s-overview">Overview</a><a href="#s-approach">Approach</a><a href="#s-contact">Contact</a><a href="#s-zones">Zones</a><a href="#s-spray">Spray</a><a href="#s-counts">Counts</a><a href="#s-splits">Lefty / Righty</a><a href="#s-situations">Situations</a><a href="#s-small">Speed &amp; small ball</a><a href="#s-games">Game log</a></nav>
+    <div class="hm-staff-hero" id="s-overview"><img src="img/cougars-badge.png" alt="Cleary Cougars badge"><div><div class="nm"><span data-draw="hv" data-source="h_hitters" data-field="name">—</span> <span data-hgroup></span></div><div class="meta">Bats <span data-draw="hv" data-source="h_hitters" data-field="bats">—</span> · <span data-draw="hv" data-source="h_hitters" data-field="pos">—</span> · <span data-draw="hv" data-source="h_hitters" data-field="year">—</span> · <span data-draw="hv" data-source="h_hitters" data-field="g" data-fmt="int">—</span> games, <span data-draw="hv" data-source="h_hitters" data-field="pa_off" data-fmt="int">—</span> PA</div></div><div class="hm-jersey"><i></i><b>—</b></div></div>
+    <div class="hm-sample" data-draw="hsample">—</div>
+    <div class="hm-tiles">
+      <div class="hm-tile wide"><div class="lab" data-term="avg">AVG / OBP / SLG</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="avg_off" data-fmt="avg">—</span> / <span data-draw="hv" data-source="h_hitters" data-field="obp_off" data-fmt="avg">—</span> / <span data-draw="hv" data-source="h_hitters" data-field="slg_off" data-fmt="avg">—</span></div><div class="note">OPS <span data-draw="hv" data-source="h_hitters" data-field="ops_off" data-fmt="avg">—</span> · ISO <span data-draw="hv" data-source="h_hitters" data-field="iso_off" data-fmt="avg">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="woba">wOBA</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="woba_off" data-fmt="avg">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="woba_off" data-row="0" data-fmt="avg">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="k_pct">Strikeout rate</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="k_pct_off" data-fmt="pct">—</span></div><div class="note"><span data-draw="hv" data-source="h_hitters" data-field="k_off" data-fmt="int">—</span> K · team <span data-draw="v" data-source="h_team" data-field="k_pct_off" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="bb_pct">Walk rate</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="bb_pct_off" data-fmt="pct">—</span></div><div class="note"><span data-draw="hv" data-source="h_hitters" data-field="bb_off" data-fmt="int">—</span> BB · <span data-draw="hv" data-source="h_hitters" data-field="hbp_off" data-fmt="int">—</span> HBP</div></div>
+      <div class="hm-tile"><div class="lab" data-term="xbh">Extra-base hits</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="xbh_off" data-fmt="int">—</span></div><div class="note"><span data-draw="hv" data-source="h_hitters" data-field="b2_off" data-fmt="int">—</span> 2B · <span data-draw="hv" data-source="h_hitters" data-field="b3_off" data-fmt="int">—</span> 3B · <span data-draw="hv" data-source="h_hitters" data-field="hr_off" data-fmt="int">—</span> HR</div></div>
+      <div class="hm-tile"><div class="lab" data-term="rbi">RBI / runs</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="rbi" data-fmt="int">—</span> / <span data-draw="hv" data-source="h_hitters" data-field="r" data-fmt="int">—</span></div><div class="note"><span data-draw="hv" data-source="h_hitters" data-field="sb" data-fmt="int">—</span> SB · <span data-draw="hv" data-source="h_hitters" data-field="cs" data-fmt="int">—</span> CS</div></div>
+      <div class="hm-tile"><div class="lab" data-term="babip">BABIP</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="babip_off" data-fmt="avg">—</span></div><div class="note">NAIA average .342</div></div>
+      <div class="hm-tile"><div class="lab" data-term="p_per_pa">Pitches per PA</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="p_per_pa" data-fmt="n2">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="p_per_pa" data-row="0" data-fmt="n2">—</span></div></div>
+    </div>
+
+    <h3 class="hm-h3" id="s-approach">Approach</h3>
+    <p class="hm-sub">How he swings. Located pitches only for the zone numbers; bunts are left out of every swing count.</p>
+    <div class="hm-tiles">
+      <div class="hm-tile"><div class="lab" data-term="chase_pct">Chase %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="chase_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="chase_pct" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="z_swing_pct">Swing % on strikes</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="z_swing_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="z_swing_pct" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="z_contact_pct">Contact % on strikes</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="z_contact_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="z_contact_pct" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="fp_swing_pct">First-pitch swing %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="fp_swing_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="fp_swing_pct" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="whiff_pct">Whiff % vs fastballs</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="whiff_fb" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="whiff_fb" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="whiff_pct">Whiff % vs breaking</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="whiff_brk" data-fmt="pct">—</span></div><div class="note">Sliders, curves, cutters · team <span data-draw="v" data-source="h_team" data-field="whiff_brk" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="whiff_pct">Whiff % vs changeups</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="whiff_ch" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="whiff_ch" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="two_k_pct">K % once at two strikes</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="two_k_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="two_k_pct" data-row="0" data-fmt="pct">—</span></div></div>
+    </div>
+    <div class="hm-grid2">
+      <div class="hm-card"><h4>Chase % across the team <span class="hm-cap">60+ PA · ✝ leaving</span></h4><div class="hm-chart" data-draw="hrank" data-field="chase_pct" data-better="lo" data-label="Chase rate by hitter"></div></div>
+      <div class="hm-card"><h4>Contact % on strikes <span class="hm-cap">60+ PA · ✝ leaving</span></h4><div class="hm-chart" data-draw="hrank" data-field="z_contact_pct" data-better="hi" data-label="Zone contact by hitter"></div></div>
+    </div>
+
+    <h3 class="hm-h3" id="s-contact">Quality of contact</h3>
+    <p class="hm-sub">Batted-ball type for every ball in play, plus Synergy's hardness grade. Only about 62% of balls in play have a hardness grade, so treat hard-hit % as a sample. There is no exit velocity or launch angle in Synergy.</p>
+    <div class="hm-tiles">
+      <div class="hm-tile"><div class="lab" data-term="hard_pct">Hard-hit %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="hard_pct" data-fmt="pct">—</span></div><div class="note"><span data-draw="hv" data-source="h_hitters" data-field="graded" data-fmt="int">—</span> graded balls · team <span data-draw="v" data-source="h_team" data-field="hard_pct" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="ld_pct">Line drive %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="ld_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="ld_pct" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="gb_pct">Ground ball %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="gb_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="gb_pct" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="fb_pct">Fly ball %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="fb_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="fb_pct" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="pu_pct">Popup %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="pu_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="pu_pct" data-row="0" data-fmt="pct">—</span></div></div>
+      <div class="hm-tile"><div class="lab" data-term="soft_pct">Soft-hit %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="soft_pct" data-fmt="pct">—</span></div><div class="note">Of graded balls</div></div>
+    </div>
+    <div class="hm-card"><h4>Hard-hit % across the team <span class="hm-cap">60+ PA · ✝ leaving</span></h4><div class="hm-chart" data-draw="hrank" data-field="hard_pct" data-better="hi" data-label="Hard-hit rate by hitter"></div></div>
+
+    <h3 class="hm-h3" id="s-zones">Hot and cold zones</h3>
+    <p class="hm-sub">Pitcher's view, same grid as the Pitching Lab: the middle 3×3 is the strike zone, the thin ring is one ball off, the outer blocks are well off the plate. "In" and "away" are from this hitter's side. Cells with too few pitches stay dark. Hover any cell for the full line.</p>
+    <div class="hm-heats h4">
+      <div class="hm-card hm-heatcard"><h4>Pitches seen</h4><p class="cap">Where pitchers went after him</p><div class="hm-heat" data-draw="hheat" data-metric="n" role="img" aria-label="Pitches seen by location"></div></div>
+      <div class="hm-card hm-heatcard"><h4>Swing %</h4><p class="cap">Where he offers</p><div class="hm-heat" data-draw="hheat" data-metric="swing_pct" role="img" aria-label="Swing rate by location"></div></div>
+      <div class="hm-card hm-heatcard"><h4>Whiff %</h4><p class="cap">Misses per swing</p><div class="hm-heat" data-draw="hheat" data-metric="whiff_pct" role="img" aria-label="Whiff rate by location"></div></div>
+      <div class="hm-card hm-heatcard"><h4>Damage (SLG)</h4><p class="cap">Slugging on at-bats ending there</p><div class="hm-heat" data-draw="hheat" data-metric="slg" role="img" aria-label="Slugging by location"></div></div>
+    </div>
+    <div class="hm-tw" style="margin-top:14px"><table data-source="h_zones" data-filter="hitter" data-only="ring:zone"><thead><tr><th data-field="where" class="txt" data-term="cell">In the zone</th><th data-field="n" data-fmt="int">Pitches</th><th data-field="swing_pct" data-fmt="pct">Swing %</th><th data-field="whiff_pct" data-fmt="pct">Whiff %</th><th data-field="take_k" data-fmt="int">Called strikes</th><th data-field="ab" data-fmt="int">AB ended</th><th data-field="avg" data-fmt="avg">AVG</th><th data-field="slg" data-fmt="avg">SLG</th><th data-field="hard" data-fmt="int">Hard-hit</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+    <p class="hm-sub" style="margin-top:8px">The nine cells of the strike zone, top to bottom. Swing % and whiff % are shown as plain numbers inside the grids. About 14% of pitches have no location in Synergy and are left out.</p>
+
+    <h3 class="hm-h3" id="s-spray">Spray</h3>
+    <p class="hm-sub">Where his balls in play went, from Synergy's field zones, split pull / center / opposite field for his side of the plate. Only balls with a field zone count (about 60% of balls in play).</p>
+    <div class="hm-hsplit">
+      <div class="hm-card"><h4>All balls in play</h4><div class="hm-spray" data-draw="hspray"></div></div>
+      <div class="hm-tiles">
+        <div class="hm-tile"><div class="lab" data-term="pull_pct">Pull %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="pull_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="pull_pct" data-row="0" data-fmt="pct">—</span></div></div>
+        <div class="hm-tile"><div class="lab" data-term="pull_pct">Center %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="cent_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="cent_pct" data-row="0" data-fmt="pct">—</span></div></div>
+        <div class="hm-tile"><div class="lab" data-term="pull_pct">Opposite field %</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="oppo_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="oppo_pct" data-row="0" data-fmt="pct">—</span></div></div>
+        <div class="hm-tile"><div class="lab" data-term="pull_air_pct">Air balls pulled</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="pull_air_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="pull_air_pct" data-row="0" data-fmt="pct">—</span></div></div>
+        <div class="hm-tile"><div class="lab" data-term="pull_air_pct">Air balls the other way</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="oppo_air_pct" data-fmt="pct">—</span></div><div class="note">Team <span data-draw="v" data-source="h_team" data-field="oppo_air_pct" data-row="0" data-fmt="pct">—</span></div></div>
+        <div class="hm-tile"><div class="lab" data-term="pull_pct">Grounders pulled</div><div class="big"><span data-draw="hv" data-source="h_hitters" data-field="pull_gb_pct" data-fmt="pct">—</span></div><div class="note"><span data-draw="hv" data-source="h_hitters" data-field="sprayed" data-fmt="int">—</span> balls with a zone</div></div>
+      </div>
+    </div>
+
+    <h3 class="hm-h3" id="s-counts">Counts</h3>
+    <p class="hm-sub">Results by the count the at-bat ended in, plus every at-bat that reached two strikes, 0-2 or 1-2 at any point. Whiff and chase are on every pitch he saw in those counts.</p>
+    <div class="hm-tw"><table data-source="h_counts" data-filter="hitter"><thead><tr><th data-field="split" class="txt">Count</th><th data-field="pa" data-fmt="int">PA</th><th data-field="avg" data-fmt="avg">AVG</th><th data-field="obp" data-fmt="avg">OBP</th><th data-field="slg" data-fmt="avg">SLG</th><th data-field="woba" data-fmt="avg">wOBA</th><th data-field="k_pct" data-fmt="pct">K %</th><th data-field="bb_pct" data-fmt="pct">BB %</th><th data-field="whiff_pct" data-fmt="pct">Whiff %</th><th data-field="chase_pct" data-fmt="pct">Chase %</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+
+    <h3 class="hm-h3" id="s-splits">Lefty / righty, velocity and pitch type</h3>
+    <p class="hm-sub">Results against left- and right-handed pitching, against fastballs grouped by speed, and on at-bats that ended on each pitch type. Whiff, swing and chase are on every pitch of that kind he saw.</p>
+    <div class="hm-tw"><table data-source="h_splits" data-filter="hitter" data-only="kind:hand"><thead><tr><th data-field="split" class="txt">Pitcher</th><th data-field="pa" data-fmt="int">PA</th><th data-field="avg" data-fmt="avg">AVG</th><th data-field="obp" data-fmt="avg">OBP</th><th data-field="slg" data-fmt="avg">SLG</th><th data-field="woba" data-fmt="avg">wOBA</th><th data-field="k_pct" data-fmt="pct">K %</th><th data-field="bb_pct" data-fmt="pct">BB %</th><th data-field="whiff_pct" data-fmt="pct">Whiff %</th><th data-field="chase_pct" data-fmt="pct">Chase %</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+    <div class="hm-tw" style="margin-top:12px"><table data-source="h_splits" data-filter="hitter" data-only="kind:velo"><thead><tr><th data-field="split" class="txt">Fastball speed</th><th data-field="pitches" data-fmt="int">Seen</th><th data-field="pa" data-fmt="int">PA ended</th><th data-field="avg" data-fmt="avg">AVG</th><th data-field="slg" data-fmt="avg">SLG</th><th data-field="woba" data-fmt="avg">wOBA</th><th data-field="swing_pct" data-fmt="pct">Swing %</th><th data-field="whiff_pct" data-fmt="pct">Whiff %</th><th data-field="chase_pct" data-fmt="pct">Chase %</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+    <div class="hm-tw" style="margin-top:12px"><table data-source="h_splits" data-filter="hitter" data-only="kind:pitch"><thead><tr><th data-field="split" class="txt">Pitch type</th><th data-field="pitches" data-fmt="int">Seen</th><th data-field="pa" data-fmt="int">PA ended</th><th data-field="avg" data-fmt="avg">AVG</th><th data-field="slg" data-fmt="avg">SLG</th><th data-field="woba" data-fmt="avg">wOBA</th><th data-field="swing_pct" data-fmt="pct">Swing %</th><th data-field="whiff_pct" data-fmt="pct">Whiff %</th><th data-field="chase_pct" data-fmt="pct">Chase %</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+
+    <h3 class="hm-h3" id="s-situations">Situations</h3>
+    <p class="hm-sub">Runners, outs and innings from Synergy. "Late and close" is the 7th inning or later with the score within one run. Lineup spot and position aren't in the pitch export, so they're not here yet.</p>
+    <div class="hm-tw"><table data-source="h_situations" data-filter="hitter"><thead><tr><th data-field="split" class="txt">Situation</th><th data-field="pa" data-fmt="int">PA</th><th data-field="avg" data-fmt="avg">AVG</th><th data-field="obp" data-fmt="avg">OBP</th><th data-field="slg" data-fmt="avg">SLG</th><th data-field="woba" data-fmt="avg">wOBA</th><th data-field="k_pct" data-fmt="pct">K %</th><th data-field="bb_pct" data-fmt="pct">BB %</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+
+    <h3 class="hm-h3" id="s-small">Speed and small ball</h3>
+    <p class="hm-sub">Steals and runs from the official base-running table; bunts from Synergy (attempts include foul bunts; success = sacrifice or bunt hit on bunts put in play).</p>
+    <div class="hm-tw"><table data-source="h_smallball" data-filter="hitter"><thead><tr><th data-field="label">Hitter</th><th data-field="r" data-fmt="int">Runs</th><th data-field="sb" data-fmt="int">SB</th><th data-field="cs" data-fmt="int">CS</th><th data-field="sb_pct" data-fmt="pct0">SB %</th><th data-field="bunt_att" data-fmt="int">Bunt attempts</th><th data-field="bunt_foul" data-fmt="int">Foul bunts</th><th data-field="bunt_bip" data-fmt="int">Bunts in play</th><th data-field="sac" data-fmt="int">Sacrifices</th><th data-field="bunt_hits" data-fmt="int">Bunt hits</th><th data-field="bunt_success_pct" data-fmt="pct0">Success %</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+
+    <h3 class="hm-h3" id="s-games">Game log</h3>
+    <p class="hm-sub">Game by game from Synergy (charted games only).</p>
+    <div class="hm-tw"><table data-source="h_gamelog" data-filter="hitter"><thead><tr><th data-field="date" data-fmt="date">Date</th><th data-field="opp">Opponent</th><th data-field="pa" data-fmt="int">PA</th><th data-field="h" data-fmt="int">H</th><th data-field="xbh" data-fmt="int">XBH</th><th data-field="hr" data-fmt="int">HR</th><th data-field="bb" data-fmt="int">BB</th><th data-field="hbp" data-fmt="int">HBP</th><th data-field="k" data-fmt="int">K</th><th data-field="woba" data-fmt="avg">wOBA</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+  </section>
+  </div>
+  <div class="hm-view" id="v-compare" role="tabpanel" hidden>
+  <section class="hm-sec" id="compare">
+    <h2 class="hm-h2">Compare hitters</h2>
+    <p class="hm-sub">Every 2026 hitter, every stat, side by side. Pick a stat group, click any column to sort, and read the colors: <b class="hm-good-t">green</b> = best on the team, <b class="hm-bad-t">red</b> = worst (hitters with 60+ PA). Hitters marked † had fewer than 60 plate appearances, so treat their rates as a first look. Click a name to open his report.</p>
+    <div class="hm-cbar">
+      <div class="hm-cchips" role="group" aria-label="Stat group"><button type="button" class="hm-cchip" data-hcat="vol">Volume</button><button type="button" class="hm-cchip" data-hcat="res">Results</button><button type="button" class="hm-cchip" data-hcat="disc">Approach</button><button type="button" class="hm-cchip" data-hcat="con">Contact</button><button type="button" class="hm-cchip" data-hcat="spr">Spray</button><button type="button" class="hm-cchip" data-hcat="run">Speed</button></div>
+      <div class="hm-cgrp" role="group" aria-label="Which hitters"><button type="button" data-hgrp="Returning">Coming back</button><button type="button" data-hgrp="All">All from 2026</button></div>
+    </div>
+    <div class="hm-tw"><table id="tbl-hcompare" class="hm-ctable"><thead><tr><th data-field="label">Hitter</th><th data-field="bats">B</th><th data-field="pos">Pos</th><th data-field="year">Yr</th><th data-field="g" data-fmt="int" data-cat="vol" data-better="hi">G</th><th data-field="pa_off" data-fmt="int" data-cat="vol" data-better="hi" data-term="pa">PA</th><th data-field="h_off" data-fmt="int" data-cat="vol" data-better="hi" data-term="h">H</th><th data-field="xbh_off" data-fmt="int" data-cat="vol" data-better="hi" data-term="xbh">XBH</th><th data-field="rbi" data-fmt="int" data-cat="vol" data-better="hi">RBI</th><th data-field="avg_off" data-fmt="avg" data-cat="res" data-better="hi" data-term="avg">AVG</th><th data-field="obp_off" data-fmt="avg" data-cat="res" data-better="hi" data-term="avg">OBP</th><th data-field="slg_off" data-fmt="avg" data-cat="res" data-better="hi" data-term="avg">SLG</th><th data-field="iso_off" data-fmt="avg" data-cat="res" data-better="hi" data-term="iso">ISO</th><th data-field="woba_off" data-fmt="avg" data-cat="res" data-better="hi" data-term="woba">wOBA</th><th data-field="babip_off" data-fmt="avg" data-cat="res" data-term="babip">BABIP</th><th data-field="k_pct_off" data-fmt="pct" data-cat="disc" data-better="lo" data-term="k_pct">K %</th><th data-field="bb_pct_off" data-fmt="pct" data-cat="disc" data-better="hi" data-term="bb_pct">BB %</th><th data-field="chase_pct" data-fmt="pct" data-cat="disc" data-better="lo">Chase %</th><th data-field="z_swing_pct" data-fmt="pct" data-cat="disc">Zone swing %</th><th data-field="z_contact_pct" data-fmt="pct" data-cat="disc" data-better="hi">Zone contact %</th><th data-field="whiff_pct" data-fmt="pct" data-cat="disc" data-better="lo">Whiff %</th><th data-field="fp_swing_pct" data-fmt="pct" data-cat="disc">1st-pitch swing %</th><th data-field="p_per_pa" data-fmt="n2" data-cat="disc" data-better="hi">Pitches / PA</th><th data-field="hard_pct" data-fmt="pct" data-cat="con" data-better="hi">Hard-hit %</th><th data-field="ld_pct" data-fmt="pct" data-cat="con" data-better="hi">LD %</th><th data-field="gb_pct" data-fmt="pct" data-cat="con">GB %</th><th data-field="fb_pct" data-fmt="pct" data-cat="con">FB %</th><th data-field="pu_pct" data-fmt="pct" data-cat="con" data-better="lo">Popup %</th><th data-field="pull_pct" data-fmt="pct" data-cat="spr">Pull %</th><th data-field="cent_pct" data-fmt="pct" data-cat="spr" data-term="pull_pct">Center %</th><th data-field="oppo_pct" data-fmt="pct" data-cat="spr" data-term="pull_pct">Oppo %</th><th data-field="pull_air_pct" data-fmt="pct" data-cat="spr">Air pulled %</th><th data-field="r" data-fmt="int" data-cat="run" data-better="hi" data-term="rbi">Runs</th><th data-field="sb" data-fmt="int" data-cat="run" data-better="hi">SB</th><th data-field="cs" data-fmt="int" data-cat="run" data-better="lo" data-term="sb">CS</th></tr></thead>
+      <tbody data-draw="hcmp"></tbody></table></div>
+    <h3 class="hm-h3">Head to head</h3>
+    <p class="hm-sub">Pick two hitters. Each stat shows both values with bars scaled across the whole team; the better one lights up.</p>
+    <div class="hm-h2hpick">
+      <select class="dash-select hm-h2h-a" aria-label="First hitter" data-draw="hh2hsel" data-slot="hA"></select>
+      <span class="hm-vs">VS</span>
+      <select class="dash-select hm-h2h-b" aria-label="Second hitter" data-draw="hh2hsel" data-slot="hB"></select>
+    </div>
+    <div class="hm-h2h" data-draw="hh2h" role="table" aria-label="Head-to-head stat comparison"></div>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-lost" role="tabpanel" hidden>
+  <section class="hm-sec" id="lost">
+    <h2 class="hm-h2">Lost production</h2>
+    <p class="hm-sub">What walks out the door: the nine 2026 hitters listed as seniors or grad students (Seman, Kempainen, Mackay, Vincent, Rose, Hughes, Boone, Parinello, Torresan), against the thirteen who are freshmen through juniors. Official season lines. No 2026-27 roster is posted yet, so this goes by class year; it updates when the roster does.</p>
+    <div class="hm-tiles hm-lost-tiles">
+      <div class="hm-tile"><div class="lab" data-term="pa">Plate appearances leaving</div><div class="big"><span data-draw="v" data-source="h_lost" data-field="pa" data-row="1" data-fmt="int">—</span></div><div class="note"><span data-draw="v" data-source="h_lost" data-field="pa_share" data-row="1" data-fmt="pct">—</span> of the team</div></div>
+      <div class="hm-tile"><div class="lab" data-term="h">Hits leaving</div><div class="big"><span data-draw="v" data-source="h_lost" data-field="h" data-row="1" data-fmt="int">—</span></div><div class="note"><span data-draw="v" data-source="h_lost" data-field="h_share" data-row="1" data-fmt="pct">—</span> of the team</div></div>
+      <div class="hm-tile"><div class="lab" data-term="xbh">Extra-base hits leaving</div><div class="big"><span data-draw="v" data-source="h_lost" data-field="xbh" data-row="1" data-fmt="int">—</span></div><div class="note"><span data-draw="v" data-source="h_lost" data-field="hr" data-row="1" data-fmt="int">—</span> of <span data-draw="v" data-source="h_team" data-field="hr_off" data-row="0" data-fmt="int">—</span> home runs</div></div>
+      <div class="hm-tile"><div class="lab" data-term="rbi">RBI and runs leaving</div><div class="big"><span data-draw="v" data-source="h_lost" data-field="rbi" data-row="1" data-fmt="int">—</span> · <span data-draw="v" data-source="h_lost" data-field="r" data-row="1" data-fmt="int">—</span></div><div class="note"><span data-draw="v" data-source="h_lost" data-field="rbi_share" data-row="1" data-fmt="pct">—</span> of RBI · <span data-draw="v" data-source="h_lost" data-field="r_share" data-row="1" data-fmt="pct">—</span> of runs</div></div>
+      <div class="hm-tile"><div class="lab" data-term="woba">wOBA, leaving vs back</div><div class="big"><span data-draw="v" data-source="h_lost" data-field="woba" data-row="1" data-fmt="avg">—</span> / <span data-draw="v" data-source="h_lost" data-field="woba" data-row="0" data-fmt="avg">—</span></div><div class="note">Leaving / coming back</div></div>
+    </div>
+    <div class="hm-legend"><span><i class="hm-dot" style="background:#3ddc97"></i>Coming back</span><span><i class="hm-dot" style="background:#b30838"></i>Leaving</span></div>
+    <div class="hm-chart" data-draw="hlostbar" style="min-height:330px"></div>
+    <ul class="hm-insights">
+      <li class="bad"><b>About three-quarters of the lineup graduates.</b> The returning thirteen took only <span data-draw="v" data-source="h_lost" data-field="pa_share" data-row="0" data-fmt="pct">—</span> of the plate appearances. Roughly <span data-draw="v" data-source="h_lost" data-field="pa" data-row="1" data-fmt="int">—</span> plate appearances have to come from someone new.</li>
+      <li class="warn"><b>One everyday returner.</b> Brice Wesley (<span data-draw="sv" data-source="h_hitters" data-match="hitter=Wesley, B." data-field="pa_off" data-fmt="int">—</span> PA, <span data-draw="sv" data-source="h_hitters" data-match="hitter=Wesley, B." data-field="woba_off" data-fmt="avg">—</span> wOBA) is the only returning hitter who played most days; Jake VanderHaar (<span data-draw="sv" data-source="h_hitters" data-match="hitter=VanderHaar, J." data-field="pa_off" data-fmt="int">—</span> PA) is the other regular. Everyone else coming back had 40 PA or fewer.</li>
+      <li class="good"><b>Dylan Cambron's 40 PA were loud</b> (<span data-draw="sv" data-source="h_hitters" data-match="hitter=Cambron, D." data-field="avg_off" data-fmt="avg">—</span> / <span data-draw="sv" data-source="h_hitters" data-match="hitter=Cambron, D." data-field="obp_off" data-fmt="avg">—</span> / <span data-draw="sv" data-source="h_hitters" data-match="hitter=Cambron, D." data-field="slg_off" data-fmt="avg">—</span> as a freshman), but 40 PA is far too few to call it real yet.</li>
+    </ul>
+    <h3 class="hm-h3">Who's leaving</h3>
+    <div class="hm-tw"><table data-source="h_hitters" data-only="group:Lost"><thead><tr><th data-field="label">Hitter</th><th data-field="year">Year</th><th data-field="pos">Pos</th><th data-field="g" data-fmt="int">G</th><th data-field="pa_off" data-fmt="int" data-term="pa">PA</th><th data-field="avg_off" data-fmt="avg" data-term="avg">AVG</th><th data-field="obp_off" data-fmt="avg" data-term="avg">OBP</th><th data-field="slg_off" data-fmt="avg" data-term="avg">SLG</th><th data-field="woba_off" data-fmt="avg" data-term="woba">wOBA</th><th data-field="xbh_off" data-fmt="int" data-term="xbh">XBH</th><th data-field="rbi" data-fmt="int">RBI</th><th data-field="r" data-fmt="int" data-term="rbi">R</th><th data-field="sb" data-fmt="int">SB</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+    <h3 class="hm-h3">Who's back</h3>
+    <div class="hm-tw"><table data-source="h_hitters" data-only="group:Returning"><thead><tr><th data-field="label">Hitter</th><th data-field="year">Year</th><th data-field="pos">Pos</th><th data-field="g" data-fmt="int">G</th><th data-field="pa_off" data-fmt="int" data-term="pa">PA</th><th data-field="avg_off" data-fmt="avg" data-term="avg">AVG</th><th data-field="obp_off" data-fmt="avg" data-term="avg">OBP</th><th data-field="slg_off" data-fmt="avg" data-term="avg">SLG</th><th data-field="woba_off" data-fmt="avg" data-term="woba">wOBA</th><th data-field="xbh_off" data-fmt="int" data-term="xbh">XBH</th><th data-field="rbi" data-fmt="int">RBI</th><th data-field="r" data-fmt="int" data-term="rbi">R</th><th data-field="sb" data-fmt="int">SB</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-outlook" role="tabpanel" hidden>
+  <section class="hm-sec" id="outlook">
+    <h2 class="hm-h2">2027 outlook</h2>
+    <p class="hm-sub">What the returning hitters project to next spring, and what each one should work on first. About <b data-draw="v" data-source="h_lost" data-field="pa" data-row="1" data-fmt="int">—</b> plate appearances (<b data-draw="v" data-source="h_lost" data-field="pa_share" data-row="1" data-fmt="pct">—</b> of 2026) have to come from someone.</p>
+    <h3 class="hm-h3">Projected wOBA</h3>
+    <p class="hm-sub">Hollow dot = his 2026 wOBA; filled = projected 2027. Small samples get pulled hard toward a baseline: for everyday bats that's the 2026 team wOBA (<span data-draw="v" data-source="h_priors" data-field="team" data-row="0" data-fmt="avg">—</span>, long dashes), and for anyone under 100 PA it's what all of 2026's part-time hitters did together (<span data-draw="v" data-source="h_priors" data-field="bench" data-row="0" data-fmt="avg">—</span>, short dashes), since the team number was built mostly by graduating seniors. Hitters with fewer than 10 PA are left off the chart.</p>
+    <div class="hm-card"><div class="hm-chart" data-draw="hproj" role="img" aria-label="2026 wOBA and projected 2027 wOBA for each returning hitter" style="min-height:260px"></div></div>
+    <div class="hm-tw"><table data-source="h_projection"><thead><tr><th data-field="label">Hitter</th><th data-field="next_year">2027 class</th><th data-field="pa" data-fmt="int" data-term="pa">2026 PA</th><th data-field="k_now" data-fmt="pct" data-term="k_pct">K % 2026</th><th data-field="k_proj" data-fmt="pct" data-term="proj">K % proj</th><th data-field="bb_now" data-fmt="pct" data-term="bb_pct">BB % 2026</th><th data-field="bb_proj" data-fmt="pct" data-term="proj">BB % proj</th><th data-field="woba_now" data-fmt="avg" data-term="woba">wOBA 2026</th><th data-field="woba_proj" data-fmt="avg" data-term="proj">wOBA proj</th><th data-field="weight_pct" data-fmt="pct0" data-term="proj">Own data</th><th data-field="role" class="txt">Role</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+    <ul class="hm-insights">
+      <li class="warn"><b>Projections are cautious on purpose.</b> K% leans on his own numbers after about 60 PA, BB% after 120 and wOBA after 220. Below that, the baseline fills in the rest, so a 40-PA freshman projects much closer to the part-time average than to his 2026 line.</li>
+      <li><b>The class bump is a guess</b> (freshmen −10% K and +10% BB, sophomores 6%, juniors 3%, plus half of that on wOBA). Fall scrimmage and BP data should replace it when it exists.</li>
+    </ul>
+    <h3 class="hm-h3">Development targets</h3>
+    <p class="hm-sub">For each returning hitter with 25+ PA, the stats most worth moving toward the team's top third, ranked by a rough wOBA gain. These are estimates for setting priorities, not promises.</p>
+    <div class="hm-tw"><table data-source="h_dev"><thead><tr><th data-field="hitter">Hitter</th><th data-field="rank" data-fmt="int">Priority</th><th data-field="target">Target</th><th data-field="now" data-fmt="n1">Now</th><th data-field="goal" data-fmt="n1">Goal</th><th data-field="woba_pts" data-fmt="n1" data-term="woba_pts">wOBA points</th><th data-field="how" class="txt">What it takes</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+  </section>
+  </div>
+  <div class="hm-view" id="v-opp" role="tabpanel" hidden>
+  <section class="hm-sec" id="opp">
+    <h2 class="hm-h2">Opponents</h2>
+    <p class="hm-sub">How Cleary's hitters did against every 2026 opponent's pitching, and what those staffs threw at us, from Synergy. These are Cleary games only (a few games per team), so read it as a first look at each staff, not a full scouting report. WHAC teams first.</p>
+    <h3 class="hm-h3">How we hit them</h3>
+    <div class="hm-tw"><table data-source="h_opponents"><thead><tr><th data-field="team">Team</th><th data-field="whac">Conference</th><th data-field="games" data-fmt="int">Games</th><th data-field="pa" data-fmt="int">PA</th><th data-field="avg" data-fmt="avg">AVG</th><th data-field="obp" data-fmt="avg">OBP</th><th data-field="slg" data-fmt="avg">SLG</th><th data-field="woba" data-fmt="avg">wOBA</th><th data-field="k_pct" data-fmt="pct">K %</th><th data-field="bb_pct" data-fmt="pct">BB %</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+    <h3 class="hm-h3">What they threw at us</h3>
+    <p class="hm-sub">Pitch mix, fastball velocity (pitches with a reading), how often they were in the zone, how often our hitters missed and chased, and the share of pitches from lefties.</p>
+    <div class="hm-tw"><table data-source="h_opponents"><thead><tr><th data-field="team">Team</th><th data-field="pitchers" data-fmt="int">Pitchers</th><th data-field="fb_pct" data-fmt="pct" data-term="mix">Fastball %</th><th data-field="brk_pct" data-fmt="pct" data-term="mix">Breaking %</th><th data-field="ch_pct" data-fmt="pct" data-term="mix">Changeup %</th><th data-field="fb_velo" data-fmt="n1">FB velo</th><th data-field="zone_pct" data-fmt="pct">Zone %</th><th data-field="whiff_pct" data-fmt="pct">Our whiff %</th><th data-field="chase_pct" data-fmt="pct">Our chase %</th><th data-field="lhp_pct" data-fmt="pct">From lefties</th></tr></thead><tbody data-draw="tbl"></tbody></table></div>
+    <ul class="hm-insights">
+      <li class="bad"><b>Indiana Tech and Mount Vernon Nazarene held us down the most</b> (wOBA <span data-draw="sv" data-source="h_opponents" data-match="team=Indiana Institute of Technology" data-field="woba" data-fmt="avg">—</span> and <span data-draw="sv" data-source="h_opponents" data-match="team=Mount Vernon Nazarene" data-field="woba" data-fmt="avg">—</span>). They were two of the three hardest-throwing staffs we saw, averaging <span data-draw="sv" data-source="h_opponents" data-match="team=Indiana Institute of Technology" data-field="fb_velo" data-fmt="n1">—</span> and <span data-draw="sv" data-source="h_opponents" data-match="team=Mount Vernon Nazarene" data-field="fb_velo" data-fmt="n1">—</span> mph on the fastball (Northwestern Ohio was hardest at <span data-draw="sv" data-source="h_opponents" data-match="team=University of Northwestern Ohio" data-field="fb_velo" data-fmt="n1">—</span>).</li>
+      <li class="good"><b>Siena Heights and Cornerstone were our best WHAC matchups</b> (wOBA <span data-draw="sv" data-source="h_opponents" data-match="team=Siena Heights" data-field="woba" data-fmt="avg">—</span> and <span data-draw="sv" data-source="h_opponents" data-match="team=Cornerstone University" data-field="woba" data-fmt="avg">—</span>).</li>
+      <li class="warn"><b>Lourdes has closed.</b> Its 2026 games stay in these numbers, but it's at the bottom of the tables, marked closed, and won't be on the 2027 schedule.</li>
+    </ul>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-cards" role="tabpanel" hidden>
+  <section class="hm-sec" id="cards">
+    <h2 class="hm-h2">Dugout cards</h2>
+    <p class="hm-sub">One card per hitter with 25+ PA: approach, where he does damage, where he misses, spray, lefty/righty and steals. Facts from 2026 only. Pick "All coming back" and hit Print to get every returning hitter's card, one per page.</p>
+    <div class="hm-picker"><select class="dash-select" aria-label="Hitter" data-draw="hsel"></select><div class="hm-cgrp hm-cardmode" role="group" aria-label="Which cards"><button type="button" data-hmode="one">This hitter</button><button type="button" data-hmode="all">All coming back</button></div><button type="button" class="hm-btn" data-print-cards>Print cards</button></div>
+    <div class="hm-dcards" data-draw="hcards"></div>
+  </section>
+  </div>
+  <div class="hm-view" id="v-guide" role="tabpanel" hidden>
+  <section class="hm-sec" id="guide">
+    <h2 class="hm-h2">How to read this</h2>
+    <p class="hm-sub">Where the numbers come from and what they can't tell you.</p>
+    <ul class="hm-insights">
+      <li><b>Two sources.</b> Season lines (AVG/OBP/SLG, wOBA, K %, BB %, RBI, runs, steals) are the official 2026 numbers from clearycougars.com. Everything pitch by pitch (swings, chases, zones, spray, hardness, counts, splits) comes from Synergy, which charted 1,905 of the 1,969 official plate appearances.</li>
+      <li><b>No exit velocity.</b> Synergy has no exit velocity, launch angle or bat speed (the data source list offers only Synergy and My Team, no TrackMan). Its hard / medium / soft grade is the closest stand-in, and only about 62% of balls in play have one.</li>
+      <li><b>Zone grid orientation.</b> Synergy doesn't label the grid's sides. Hit-by-pitches settle it: right-handed hitters were hit on the grid's right side and lefties on the left, so the grid is the pitcher's view, the same as the Pitching Lab.</li>
+      <li><b>Spray.</b> Only balls with a Synergy field zone count (about 60% of balls in play). Pull and opposite field are worked out from each hitter's side of the plate.</li>
+      <li><b>Who's leaving</b> goes by 2026 class year (seniors and grad students), because no 2026-27 roster is posted yet. Tell me the real list and it updates everywhere.</li>
+      <li><b>Not in here yet.</b> Lineup spot and defensive position by game aren't in Synergy's pitch export, so the situations table doesn't split by them.</li>
+    </ul>
+    <h2 class="hm-h2" style="margin-top:28px">Key</h2>
+    <p class="hm-sub">Every stat on this page: what it is, and what it means. Point at (or tap) a column name in any table to see its entry.</p>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Results</h3>
+      <dl class="hm-key">
+        <div id="key-pa"><dt>PA</dt><dd class="what">Plate appearances: every trip to the plate that ended.</dd><dd class="means">The sample size behind every rate on the page.</dd></div>
+        <div id="key-avg"><dt>AVG / OBP / SLG</dt><dd class="what">Hits per at-bat; times on base per plate appearance; total bases per at-bat.</dd><dd class="means">OBP is the one that tracks runs best of the three.</dd></div>
+        <div id="key-woba"><dt>wOBA</dt><dd class="what">Weighted on-base average: walks, hit batters and each kind of hit, weighted by how many runs it's worth, divided by plate appearances.</dd><dd class="means">One number for all the damage. Uses MLB-scale weights (the same as the Pitching Lab), so compare it inside this page, not to an NAIA list.</dd></div>
+        <div id="key-iso"><dt>ISO</dt><dd class="what">Isolated power: SLG minus AVG.</dd><dd class="means">Extra bases per at-bat. Singles hitters sit near .050; real pop is .200+.</dd></div>
+        <div id="key-babip"><dt>BABIP</dt><dd class="what">Batting average on balls in play (no strikeouts, no home runs).</dd><dd class="means">Swings a lot with luck in small samples. The NAIA average is .342.</dd></div>
+        <div id="key-h"><dt>H / XBH</dt><dd class="what">Hits; extra-base hits (doubles, triples, home runs).</dd></div>
+        <div id="key-xbh"><dt>XBH</dt><dd class="what">Extra-base hits: doubles + triples + home runs.</dd></div>
+        <div id="key-rbi"><dt>RBI / Runs</dt><dd class="what">Runs batted in; runs scored (official).</dd><dd class="means">Depend a lot on who hits around him.</dd></div>
+        <div id="key-hr_pct"><dt>Home run rate</dt><dd class="what">Home runs per plate appearance.</dd></div>
+        <div id="key-g"><dt>G</dt><dd class="what">Games played (official).</dd></div>
+      </dl>
+    </div>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Approach and plate discipline</h3>
+      <dl class="hm-key">
+        <div id="key-k_pct"><dt>K %</dt><dd class="what">Strikeouts per plate appearance.</dd><dd class="means">NAIA average 17.7%. Steadies after about 60 PA.</dd></div>
+        <div id="key-bb_pct"><dt>BB %</dt><dd class="what">Walks per plate appearance.</dd><dd class="means">NAIA average 11.8%. Steadies after about 120 PA.</dd></div>
+        <div id="key-chase_pct"><dt>Chase %</dt><dd class="what">Swings at located pitches outside the 3×3 zone (one ball off and beyond), divided by those pitches.</dd><dd class="means">Lower is better. The fastest-settling approach number there is.</dd></div>
+        <div id="key-z_swing_pct"><dt>Swing % on strikes (zone swing %)</dt><dd class="what">Swings at pitches in the 3×3 zone, divided by those pitches.</dd><dd class="means">Too low means taking hittable strikes; too high with a high chase rate means swinging at everything.</dd></div>
+        <div id="key-z_contact_pct"><dt>Contact % on strikes (zone contact %)</dt><dd class="what">Swings at strikes that made contact (foul or in play), divided by swings at strikes.</dd><dd class="means">Higher is better; misses on strikes are the costliest kind.</dd></div>
+        <div id="key-whiff_pct"><dt>Whiff %</dt><dd class="what">Swinging strikes divided by swings (bunts left out).</dd><dd class="means">How often a swing comes up empty.</dd></div>
+        <div id="key-swing_pct"><dt>Swing %</dt><dd class="what">Swings divided by pitches seen.</dd></div>
+        <div id="key-fp_swing_pct"><dt>First-pitch swing %</dt><dd class="what">How often he swings at 0-0.</dd><dd class="means">A style number, not good or bad on its own.</dd></div>
+        <div id="key-p_per_pa"><dt>Pitches / PA</dt><dd class="what">Pitches seen per plate appearance.</dd><dd class="means">Higher means longer at-bats and more pitches out of the starter.</dd></div>
+        <div id="key-two_k_pct"><dt>K % at two strikes</dt><dd class="what">Of the at-bats that reached two strikes, the share that ended in a strikeout.</dd></div>
+        <div id="key-count"><dt>Count</dt><dd class="what">Count groups use the count the at-bat ended in. "Two strikes", "Got to 0-2" and "Got to 1-2" include every at-bat that passed through that count.</dd></div>
+        <div id="key-mix"><dt>Pitch mix</dt><dd class="what">Share of pitches in that row that were each type (breaking = slider, curveball, cutter).</dd></div>
+        <div id="key-zone_pct"><dt>Zone %</dt><dd class="what">Share of located pitches that were in the 3×3 zone.</dd></div>
+        <div id="key-cell"><dt>In the zone</dt><dd class="what">Which ninth of the strike zone: top / middle / bottom third, and in / middle / away from this hitter's side.</dd></div>
+      </dl>
+    </div>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Contact and spray</h3>
+      <dl class="hm-key">
+        <div id="key-hard_pct"><dt>Hard-hit %</dt><dd class="what">Balls Synergy graded "hard", divided by all balls it graded (hard, medium, soft, very soft).</dd><dd class="means">A sample, not the full picture: about 38% of balls in play have no grade.</dd></div>
+        <div id="key-soft_pct"><dt>Soft-hit %</dt><dd class="what">Balls graded soft or very soft, divided by graded balls.</dd></div>
+        <div id="key-ld_pct"><dt>Line drive %</dt><dd class="what">Line drives and flares per ball in play (bunts left out).</dd><dd class="means">Line drives fall for hits far more than anything else.</dd></div>
+        <div id="key-gb_pct"><dt>Ground ball %</dt><dd class="what">Ground balls per ball in play.</dd></div>
+        <div id="key-fb_pct"><dt>Fly ball %</dt><dd class="what">Fly balls per ball in play.</dd></div>
+        <div id="key-pu_pct"><dt>Popup %</dt><dd class="what">Popups per ball in play.</dd><dd class="means">Almost always outs, so lower is better.</dd></div>
+        <div id="key-pull_pct"><dt>Pull / center / opposite %</dt><dd class="what">Where balls in play went, by Synergy field zone, from his side of the plate (a righty pulls to left field).</dd></div>
+        <div id="key-pull_air_pct"><dt>Air balls pulled / the other way</dt><dd class="what">Of his fly balls, line drives and popups, the share pulled or hit to the opposite field.</dd><dd class="means">Pulled fly balls are where most power lives.</dd></div>
+      </dl>
+    </div>
+    <div class="hm-key-grp">
+      <h3 class="hm-h3">Speed, roster and outlook</h3>
+      <dl class="hm-key">
+        <div id="key-sb"><dt>SB / CS</dt><dd class="what">Stolen bases and caught stealing (official base-running table).</dd></div>
+        <div id="key-proj"><dt>Projection</dt><dd class="what">His 2026 rates pulled toward a baseline by adding the sample each needs to steady (K 60 PA, BB 120, wOBA 220), plus a class bump. Baseline: the 2026 team rate, except wOBA for hitters under 100 PA, which uses what the team's part-time hitters did.</dd><dd class="means">"Own data" = how much of the projected wOBA is his own 2026 line rather than the team average.</dd></div>
+        <div id="key-woba_pts"><dt>wOBA points</dt><dd class="what">Rough wOBA gain if he moved that stat to the team's top-third mark, using simple run weights. 10 points ≈ .010 wOBA.</dd><dd class="means">For ranking priorities only.</dd></div>
+        <div id="key-split"><dt>Row labels</dt><dd class="what">The name of the row: which split, count, situation or opponent it describes.</dd></div>
+        <div id="key-label"><dt>Hitter</dt><dd class="what">Jersey number and name (official roster). ✝ / gone = leaving after 2026; † = fewer than 60 PA.</dd></div>
+      </dl>
+    </div>
+  </section>
+  </div>
+
+  <div class="hm-view" id="v-notes" role="tabpanel" hidden>
+  <section class="hm-sec" id="notes">
+    <h2 class="hm-h2">Notes</h2>
+    <p class="hm-sub">Things to keep for the next hitter reports. Add, edit, reorder or delete. Notes are saved in this browser.</p>
+    <div class="hm-noteform">
+      <label class="hm-h3" for="note-text" style="margin:0">New note</label>
+      <textarea id="note-text" placeholder="Something to keep for next time…"></textarea>
+      <div class="row">
+        <button type="button" class="hm-btn" id="note-add">Add to list</button>
+        <button type="button" class="hm-btn" id="note-save" hidden>Save change</button>
+        <button type="button" class="hm-btn ghost" id="note-cancel" hidden>Cancel</button>
+        <span class="hint">Ctrl/⌘ + Enter saves</span>
+      </div>
+      <p class="hm-warnline" id="note-unsaved" hidden>That wasn't saved — this browser is blocking local storage.</p>
+    </div>
+    <ol class="hm-notes" data-draw="notes"></ol>
+  </section>
+  </div>
+
+  <footer class="hm-foot">
+    <img src="img/cleary-seal.png" alt="Cleary University seal">
+    <div><b>Cleary University Cougars Baseball</b><br>Hitting Lab · built from Synergy Baseball, NAIA and WHAC stats · Go Cougars!<br><a href="index.html">◀ Pitching Lab</a> · <a href="https://keeganbeckstrom-cu.github.io/">Main Frame</a></div>
+    <img src="img/cu-logo.png" alt="Cleary CU logo">
+  </footer>
+  <div class="hm-pop" role="tooltip" data-draw="gloss"></div>
+</div>
+<script>
+  window.LAB_SOURCES = ['h_hitters', 'h_team', 'h_priors', 'h_zones', 'h_counts', 'h_splits', 'h_situations', 'h_smallball', 'h_lost', 'h_projection', 'h_dev', 'h_opponents', 'h_gamelog', 'h_cards'];
+  window.LAB_NOTES_KEY = 'clearyHittingLab.notes';
+  window.LAB_NOTES_SEED = [{ id: 'n1', order: 1, at: '2026-12-02T05:30:00Z', text: 'Swap in the real 2026-27 roster for who is leaving once it is posted' }];
+</script>
+<script src="js/d3.min.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/hm.js"></script>
+<script src="js/hm2.js"></script>
+<script src="js/hm3.js"></script>
+<script src="js/hm4.js"></script>
+<script src="js/hm6.js"></script>
+<script src="js/hit.js"></script>
+<script>dash.start();</script>
+</body>
+</html>

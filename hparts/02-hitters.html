@@ -1,0 +1,139 @@
+  <div class="hm-view" id="v-staff" role="tabpanel">
+  <header class="hm-banner">
+    <img class="wm" src="img/cu-logo.png" alt="">
+    <img class="badge" src="img/cougars-badge.png" alt="Cleary Cougars">
+    <div>
+      <p class="kick">Cleary University Cougars · Baseball · Hitting Lab</p>
+      <h1>2026 Hitter <span>Reports</span></h1>
+      <div class="stats">
+        <div><b>7,143</b><span>pitches seen</span></div>
+        <div><b>1,905</b><span>plate appearances</span></div>
+        <div><b>22</b><span>hitters in 2026</span></div>
+        <div><b>13</b><span>coming back</span></div>
+      </div>
+    </div>
+    <svg class="diamond" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><linearGradient id="dg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2ee6ff"/><stop offset="1" stop-color="#ff2e63"/></linearGradient></defs>
+      <path d="M60 8 L112 60 L60 112 L8 60 Z" fill="rgba(2,8,23,.35)" stroke="url(#dg)" stroke-width="2.5"/>
+      <path d="M60 30 L90 60 L60 90 L30 60 Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <rect x="55" y="104" width="10" height="10" fill="#fff" transform="rotate(45 60 109)"/><rect x="104" y="55" width="9" height="9" fill="#fff"/><rect x="55" y="4" width="9" height="9" fill="#fff"/><rect x="7" y="55" width="9" height="9" fill="#fff"/>
+      <circle cx="60" cy="60" r="7" fill="#fff"/><path d="M55 56 q5 4 0 8 M65 56 q-5 4 0 8" stroke="#e8335f" stroke-width="1.3" fill="none"/>
+    </svg>
+  </header>
+
+  <section class="hm-sec" id="team">
+    <h2 class="hm-h2">The 2026 offense</h2>
+    <p class="hm-sub">Official team line from clearycougars.com, against NAIA-wide rates where we have them. Cleary hit [[!h_team.avg_off.0.avg]] / [[!h_team.obp_off.0.avg]] / [[!h_team.slg_off.0.avg]] and scored [[h_team.r_off.0.int]] runs in 52 games.</p>
+    <div class="hm-tiles">
+      <div class="hm-tile"><div class="lab" data-term="woba">Team wOBA</div><div class="big">[[h_team.woba_off.0.avg]]</div><div class="note">One number for all the damage</div></div>
+      <div class="hm-tile"><div class="lab" data-term="k_pct">Strikeout rate</div><div class="big">[[h_team.k_pct_off.0.pct]]</div><div class="note">NAIA average 17.7%</div></div>
+      <div class="hm-tile"><div class="lab" data-term="bb_pct">Walk rate</div><div class="big">[[h_team.bb_pct_off.0.pct]]</div><div class="note">NAIA average 11.8% · HBP [[h_team.hbp_pct_off.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="hr_pct">Home run rate</div><div class="big">[[h_team.hr_pct_off.0.pct]]</div><div class="note">[[h_team.hr_off.0.int]] HR · NAIA average 2.1% of PA</div></div>
+      <div class="hm-tile"><div class="lab" data-term="babip">BABIP</div><div class="big">[[h_team.babip_off.0.avg]]</div><div class="note">NAIA average .342</div></div>
+      <div class="hm-tile"><div class="lab" data-term="chase_pct">Chase rate</div><div class="big">[[h_team.chase_pct.0.pct]]</div><div class="note">Zone contact [[h_team.z_contact_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="sb">Steals</div><div class="big">[[h_team.sb_off.0.int]]</div><div class="note">[[h_team.cs_off.0.int]] caught stealing</div></div>
+      <div class="hm-tile"><div class="lab" data-term="hard_pct">Hard-hit rate</div><div class="big">[[h_team.hard_pct.0.pct]]</div><div class="note">Of balls Synergy graded for hardness</div></div>
+    </div>
+    <ul class="hm-insights">
+      <li class="good"><b>An on-base team, not a power team.</b> Cleary struck out less than the NAIA average ([[h_team.k_pct_off.0.pct]] vs 17.7%) and walked more ([[h_team.bb_pct_off.0.pct]] vs 11.8%), but hit home runs at about half the NAIA rate ([[h_team.hr_pct_off.0.pct]] of plate appearances vs 2.1%).</li>
+      <li class="warn"><b>Velocity was the separator.</b> Against fastballs under 80 the team posted a [[sv:h_splits.woba.avg|hitter=TEAM&split=Fastballs under 80]] wOBA; at 84+ it fell to [[sv:h_splits.woba.avg|hitter=TEAM&split=Fastballs 84+]], with the whiff rate climbing from [[sv:h_splits.whiff_pct.pct|hitter=TEAM&split=Fastballs under 80]] to [[sv:h_splits.whiff_pct.pct|hitter=TEAM&split=Fastballs 84+]].</li>
+      <li class="warn"><b>The slider and changeup did the most damage to us.</b> Team wOBA on at-bats ending on a slider was [[sv:h_splits.woba.avg|hitter=TEAM&split=Slider]] and on a changeup [[sv:h_splits.woba.avg|hitter=TEAM&split=Changeup]], against [[sv:h_splits.woba.avg|hitter=TEAM&split=Fastball]] on fastballs.</li>
+      <li class="bad"><b>Most of this offense graduates.</b> The nine leaving hitters took [[h_lost.pa_share.1.pct]] of the plate appearances and [[h_lost.xbh_share.1.pct]] of the extra-base hits. See Lost production.</li>
+    </ul>
+  </section>
+
+  <section class="hm-sec" id="staff">
+    <h2 class="hm-h2">Hitter reports</h2>
+    <p class="hm-sub">Every 2026 bat. Pick a hitter and every number, table and chart in this section switches to him. Official lines come from clearycougars.com; pitch-level numbers come from Synergy, which charted 1,905 of the 1,969 official plate appearances.</p>
+    <div class="hm-picker"><select class="dash-select" aria-label="Hitter" data-draw="hsel"></select><div class="hm-pchips" data-draw="hchips"></div></div>
+    <nav class="hm-nav hm-nav-in" aria-label="Hitter report sections"><a href="#s-overview">Overview</a><a href="#s-approach">Approach</a><a href="#s-contact">Contact</a><a href="#s-zones">Zones</a><a href="#s-spray">Spray</a><a href="#s-counts">Counts</a><a href="#s-splits">Lefty / Righty</a><a href="#s-situations">Situations</a><a href="#s-small">Speed &amp; small ball</a><a href="#s-games">Game log</a></nav>
+    <div class="hm-staff-hero" id="s-overview"><img src="img/cougars-badge.png" alt="Cleary Cougars badge"><div><div class="nm">[[hv:h_hitters.name]] <span data-hgroup></span></div><div class="meta">Bats [[hv:h_hitters.bats]] · [[hv:h_hitters.pos]] · [[hv:h_hitters.year]] · [[hv:h_hitters.g.int]] games, [[hv:h_hitters.pa_off.int]] PA</div></div><div class="hm-jersey"><i></i><b>—</b></div></div>
+    <div class="hm-sample" data-draw="hsample">—</div>
+    <div class="hm-tiles">
+      <div class="hm-tile wide"><div class="lab" data-term="avg">AVG / OBP / SLG</div><div class="big">[[hv:h_hitters.avg_off.avg]] / [[hv:h_hitters.obp_off.avg]] / [[hv:h_hitters.slg_off.avg]]</div><div class="note">OPS [[hv:h_hitters.ops_off.avg]] · ISO [[hv:h_hitters.iso_off.avg]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="woba">wOBA</div><div class="big">[[hv:h_hitters.woba_off.avg]]</div><div class="note">Team [[h_team.woba_off.0.avg]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="k_pct">Strikeout rate</div><div class="big">[[hv:h_hitters.k_pct_off.pct]]</div><div class="note">[[hv:h_hitters.k_off.int]] K · team [[h_team.k_pct_off.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="bb_pct">Walk rate</div><div class="big">[[hv:h_hitters.bb_pct_off.pct]]</div><div class="note">[[hv:h_hitters.bb_off.int]] BB · [[hv:h_hitters.hbp_off.int]] HBP</div></div>
+      <div class="hm-tile"><div class="lab" data-term="xbh">Extra-base hits</div><div class="big">[[hv:h_hitters.xbh_off.int]]</div><div class="note">[[hv:h_hitters.b2_off.int]] 2B · [[hv:h_hitters.b3_off.int]] 3B · [[hv:h_hitters.hr_off.int]] HR</div></div>
+      <div class="hm-tile"><div class="lab" data-term="rbi">RBI / runs</div><div class="big">[[hv:h_hitters.rbi.int]] / [[hv:h_hitters.r.int]]</div><div class="note">[[hv:h_hitters.sb.int]] SB · [[hv:h_hitters.cs.int]] CS</div></div>
+      <div class="hm-tile"><div class="lab" data-term="babip">BABIP</div><div class="big">[[hv:h_hitters.babip_off.avg]]</div><div class="note">NAIA average .342</div></div>
+      <div class="hm-tile"><div class="lab" data-term="p_per_pa">Pitches per PA</div><div class="big">[[hv:h_hitters.p_per_pa.n2]]</div><div class="note">Team [[h_team.p_per_pa.0.n2]]</div></div>
+    </div>
+
+    <h3 class="hm-h3" id="s-approach">Approach</h3>
+    <p class="hm-sub">How he swings. Located pitches only for the zone numbers; bunts are left out of every swing count.</p>
+    <div class="hm-tiles">
+      <div class="hm-tile"><div class="lab" data-term="chase_pct">Chase %</div><div class="big">[[hv:h_hitters.chase_pct.pct]]</div><div class="note">Team [[h_team.chase_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="z_swing_pct">Swing % on strikes</div><div class="big">[[hv:h_hitters.z_swing_pct.pct]]</div><div class="note">Team [[h_team.z_swing_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="z_contact_pct">Contact % on strikes</div><div class="big">[[hv:h_hitters.z_contact_pct.pct]]</div><div class="note">Team [[h_team.z_contact_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="fp_swing_pct">First-pitch swing %</div><div class="big">[[hv:h_hitters.fp_swing_pct.pct]]</div><div class="note">Team [[h_team.fp_swing_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="whiff_pct">Whiff % vs fastballs</div><div class="big">[[hv:h_hitters.whiff_fb.pct]]</div><div class="note">Team [[h_team.whiff_fb.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="whiff_pct">Whiff % vs breaking</div><div class="big">[[hv:h_hitters.whiff_brk.pct]]</div><div class="note">Sliders, curves, cutters · team [[h_team.whiff_brk.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="whiff_pct">Whiff % vs changeups</div><div class="big">[[hv:h_hitters.whiff_ch.pct]]</div><div class="note">Team [[h_team.whiff_ch.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="two_k_pct">K % once at two strikes</div><div class="big">[[hv:h_hitters.two_k_pct.pct]]</div><div class="note">Team [[h_team.two_k_pct.0.pct]]</div></div>
+    </div>
+    <div class="hm-grid2">
+      <div class="hm-card"><h4>Chase % across the team <span class="hm-cap">60+ PA · ✝ leaving</span></h4><div class="hm-chart" data-draw="hrank" data-field="chase_pct" data-better="lo" data-label="Chase rate by hitter"></div></div>
+      <div class="hm-card"><h4>Contact % on strikes <span class="hm-cap">60+ PA · ✝ leaving</span></h4><div class="hm-chart" data-draw="hrank" data-field="z_contact_pct" data-better="hi" data-label="Zone contact by hitter"></div></div>
+    </div>
+
+    <h3 class="hm-h3" id="s-contact">Quality of contact</h3>
+    <p class="hm-sub">Batted-ball type for every ball in play, plus Synergy's hardness grade. Only about 62% of balls in play have a hardness grade, so treat hard-hit % as a sample. There is no exit velocity or launch angle in Synergy.</p>
+    <div class="hm-tiles">
+      <div class="hm-tile"><div class="lab" data-term="hard_pct">Hard-hit %</div><div class="big">[[hv:h_hitters.hard_pct.pct]]</div><div class="note">[[hv:h_hitters.graded.int]] graded balls · team [[h_team.hard_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="ld_pct">Line drive %</div><div class="big">[[hv:h_hitters.ld_pct.pct]]</div><div class="note">Team [[h_team.ld_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="gb_pct">Ground ball %</div><div class="big">[[hv:h_hitters.gb_pct.pct]]</div><div class="note">Team [[h_team.gb_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="fb_pct">Fly ball %</div><div class="big">[[hv:h_hitters.fb_pct.pct]]</div><div class="note">Team [[h_team.fb_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="pu_pct">Popup %</div><div class="big">[[hv:h_hitters.pu_pct.pct]]</div><div class="note">Team [[h_team.pu_pct.0.pct]]</div></div>
+      <div class="hm-tile"><div class="lab" data-term="soft_pct">Soft-hit %</div><div class="big">[[hv:h_hitters.soft_pct.pct]]</div><div class="note">Of graded balls</div></div>
+    </div>
+    <div class="hm-card"><h4>Hard-hit % across the team <span class="hm-cap">60+ PA · ✝ leaving</span></h4><div class="hm-chart" data-draw="hrank" data-field="hard_pct" data-better="hi" data-label="Hard-hit rate by hitter"></div></div>
+
+    <h3 class="hm-h3" id="s-zones">Hot and cold zones</h3>
+    <p class="hm-sub">Pitcher's view, same grid as the Pitching Lab: the middle 3×3 is the strike zone, the thin ring is one ball off, the outer blocks are well off the plate. "In" and "away" are from this hitter's side. Cells with too few pitches stay dark. Hover any cell for the full line.</p>
+    <div class="hm-heats h4">
+      <div class="hm-card hm-heatcard"><h4>Pitches seen</h4><p class="cap">Where pitchers went after him</p><div class="hm-heat" data-draw="hheat" data-metric="n" role="img" aria-label="Pitches seen by location"></div></div>
+      <div class="hm-card hm-heatcard"><h4>Swing %</h4><p class="cap">Where he offers</p><div class="hm-heat" data-draw="hheat" data-metric="swing_pct" role="img" aria-label="Swing rate by location"></div></div>
+      <div class="hm-card hm-heatcard"><h4>Whiff %</h4><p class="cap">Misses per swing</p><div class="hm-heat" data-draw="hheat" data-metric="whiff_pct" role="img" aria-label="Whiff rate by location"></div></div>
+      <div class="hm-card hm-heatcard"><h4>Damage (SLG)</h4><p class="cap">Slugging on at-bats ending there</p><div class="hm-heat" data-draw="hheat" data-metric="slg" role="img" aria-label="Slugging by location"></div></div>
+    </div>
+    <div class="hm-tw" style="margin-top:14px"><table data-source="h_zones" data-filter="hitter" data-only="ring:zone"><thead><tr>{{where||In the zone|class="txt" data-term="cell"}}{{n|int|Pitches}}{{swing_pct|pct|Swing %}}{{whiff_pct|pct|Whiff %}}{{take_k|int|Called strikes}}{{ab|int|AB ended}}{{avg|avg|AVG}}{{slg|avg|SLG}}{{hard|int|Hard-hit}}</tr></thead>@TB</table></div>
+    <p class="hm-sub" style="margin-top:8px">The nine cells of the strike zone, top to bottom. Swing % and whiff % are shown as plain numbers inside the grids. About 14% of pitches have no location in Synergy and are left out.</p>
+
+    <h3 class="hm-h3" id="s-spray">Spray</h3>
+    <p class="hm-sub">Where his balls in play went, from Synergy's field zones, split pull / center / opposite field for his side of the plate. Only balls with a field zone count (about 60% of balls in play).</p>
+    <div class="hm-hsplit">
+      <div class="hm-card"><h4>All balls in play</h4><div class="hm-spray" data-draw="hspray"></div></div>
+      <div class="hm-tiles">
+        <div class="hm-tile"><div class="lab" data-term="pull_pct">Pull %</div><div class="big">[[hv:h_hitters.pull_pct.pct]]</div><div class="note">Team [[h_team.pull_pct.0.pct]]</div></div>
+        <div class="hm-tile"><div class="lab" data-term="pull_pct">Center %</div><div class="big">[[hv:h_hitters.cent_pct.pct]]</div><div class="note">Team [[h_team.cent_pct.0.pct]]</div></div>
+        <div class="hm-tile"><div class="lab" data-term="pull_pct">Opposite field %</div><div class="big">[[hv:h_hitters.oppo_pct.pct]]</div><div class="note">Team [[h_team.oppo_pct.0.pct]]</div></div>
+        <div class="hm-tile"><div class="lab" data-term="pull_air_pct">Air balls pulled</div><div class="big">[[hv:h_hitters.pull_air_pct.pct]]</div><div class="note">Team [[h_team.pull_air_pct.0.pct]]</div></div>
+        <div class="hm-tile"><div class="lab" data-term="pull_air_pct">Air balls the other way</div><div class="big">[[hv:h_hitters.oppo_air_pct.pct]]</div><div class="note">Team [[h_team.oppo_air_pct.0.pct]]</div></div>
+        <div class="hm-tile"><div class="lab" data-term="pull_pct">Grounders pulled</div><div class="big">[[hv:h_hitters.pull_gb_pct.pct]]</div><div class="note">[[hv:h_hitters.sprayed.int]] balls with a zone</div></div>
+      </div>
+    </div>
+
+    <h3 class="hm-h3" id="s-counts">Counts</h3>
+    <p class="hm-sub">Results by the count the at-bat ended in, plus every at-bat that reached two strikes, 0-2 or 1-2 at any point. Whiff and chase are on every pitch he saw in those counts.</p>
+    <div class="hm-tw"><table data-source="h_counts" data-filter="hitter"><thead><tr>{{split||Count|class="txt"}}{{pa|int|PA}}{{avg|avg|AVG}}{{obp|avg|OBP}}{{slg|avg|SLG}}{{woba|avg|wOBA}}{{k_pct|pct|K %}}{{bb_pct|pct|BB %}}{{whiff_pct|pct|Whiff %}}{{chase_pct|pct|Chase %}}</tr></thead>@TB</table></div>
+
+    <h3 class="hm-h3" id="s-splits">Lefty / righty, velocity and pitch type</h3>
+    <p class="hm-sub">Results against left- and right-handed pitching, against fastballs grouped by speed, and on at-bats that ended on each pitch type. Whiff, swing and chase are on every pitch of that kind he saw.</p>
+    <div class="hm-tw"><table data-source="h_splits" data-filter="hitter" data-only="kind:hand"><thead><tr>{{split||Pitcher|class="txt"}}{{pa|int|PA}}{{avg|avg|AVG}}{{obp|avg|OBP}}{{slg|avg|SLG}}{{woba|avg|wOBA}}{{k_pct|pct|K %}}{{bb_pct|pct|BB %}}{{whiff_pct|pct|Whiff %}}{{chase_pct|pct|Chase %}}</tr></thead>@TB</table></div>
+    <div class="hm-tw" style="margin-top:12px"><table data-source="h_splits" data-filter="hitter" data-only="kind:velo"><thead><tr>{{split||Fastball speed|class="txt"}}{{pitches|int|Seen}}{{pa|int|PA ended}}{{avg|avg|AVG}}{{slg|avg|SLG}}{{woba|avg|wOBA}}{{swing_pct|pct|Swing %}}{{whiff_pct|pct|Whiff %}}{{chase_pct|pct|Chase %}}</tr></thead>@TB</table></div>
+    <div class="hm-tw" style="margin-top:12px"><table data-source="h_splits" data-filter="hitter" data-only="kind:pitch"><thead><tr>{{split||Pitch type|class="txt"}}{{pitches|int|Seen}}{{pa|int|PA ended}}{{avg|avg|AVG}}{{slg|avg|SLG}}{{woba|avg|wOBA}}{{swing_pct|pct|Swing %}}{{whiff_pct|pct|Whiff %}}{{chase_pct|pct|Chase %}}</tr></thead>@TB</table></div>
+
+    <h3 class="hm-h3" id="s-situations">Situations</h3>
+    <p class="hm-sub">Runners, outs and innings from Synergy. "Late and close" is the 7th inning or later with the score within one run. Lineup spot and position aren't in the pitch export, so they're not here yet.</p>
+    <div class="hm-tw"><table data-source="h_situations" data-filter="hitter"><thead><tr>{{split||Situation|class="txt"}}{{pa|int|PA}}{{avg|avg|AVG}}{{obp|avg|OBP}}{{slg|avg|SLG}}{{woba|avg|wOBA}}{{k_pct|pct|K %}}{{bb_pct|pct|BB %}}</tr></thead>@TB</table></div>
+
+    <h3 class="hm-h3" id="s-small">Speed and small ball</h3>
+    <p class="hm-sub">Steals and runs from the official base-running table; bunts from Synergy (attempts include foul bunts; success = sacrifice or bunt hit on bunts put in play).</p>
+    <div class="hm-tw"><table data-source="h_smallball" data-filter="hitter"><thead><tr>{{label||Hitter}}{{r|int|Runs}}{{sb|int|SB}}{{cs|int|CS}}{{sb_pct|pct0|SB %}}{{bunt_att|int|Bunt attempts}}{{bunt_foul|int|Foul bunts}}{{bunt_bip|int|Bunts in play}}{{sac|int|Sacrifices}}{{bunt_hits|int|Bunt hits}}{{bunt_success_pct|pct0|Success %}}</tr></thead>@TB</table></div>
+
+    <h3 class="hm-h3" id="s-games">Game log</h3>
+    <p class="hm-sub">Game by game from Synergy (charted games only).</p>
+    <div class="hm-tw"><table data-source="h_gamelog" data-filter="hitter"><thead><tr>{{date|date|Date}}{{opp||Opponent}}{{pa|int|PA}}{{h|int|H}}{{xbh|int|XBH}}{{hr|int|HR}}{{bb|int|BB}}{{hbp|int|HBP}}{{k|int|K}}{{woba|avg|wOBA}}</tr></thead>@TB</table></div>
+  </section>
+  </div>
