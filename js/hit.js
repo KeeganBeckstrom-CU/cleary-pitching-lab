@@ -77,6 +77,11 @@
     whiff_pct: { lab: 'whiff % (misses per swing)', f: 'whiff_pct', fmt: (v) => String(Math.round(v)), min: 4, lo: '#123a73', hi: '#ff4d6d', minField: 'swing' },
     slg: { lab: 'slugging on at-bats ending there', f: 'slg', fmt: (v) => fmt(v, 'avg'), min: 3, lo: '#123a73', hi: '#36f1a4', minField: 'ab' }
   };
+  // selected zone cells live in the URL (?hz=z00,z01,...) so a filtered view can be shared
+  const selCells = () => new Set((prm().hz || '').split(',').filter(Boolean));
+  const setCells = (set) => dash.setParams({ hz: set.size ? [...set].join(',') : null });
+  const toggleCell = (k) => { const s = selCells(); if (s.has(k)) s.delete(k); else s.add(k); setCells(s); };
+  window.hmZoneSel = { selCells, setCells, toggleCell };
   dash.draw('hheat', (el) => {
     const d = dash.data('h_zones'), hd = dash.data('h_hitters');
     if (!ok(d)) return fail(el, d);
@@ -102,14 +107,18 @@
     const nameOf = (c) => ({ TL: 'Up and ' + LS, T: 'Above the zone', TR: 'Up and ' + RS, L: 'Well ' + LS, R: 'Well ' + RS, BL: 'Down and ' + LS, B: 'Below the zone', BR: 'Down and ' + RS }[c.cell]
       || (c.ring === 'edge' ? 'One ball off the plate' : ['Top', 'Middle', 'Bottom'][+c.cell[1]] + ' third, ' + [LS, 'middle', RS][+c.cell[2]]));
     el.replaceChildren();
+    const sel = selCells();
     const tip = window.hmTip(el);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H + 22).attr('viewBox', `0 0 ${W} ${H + 22}`).attr('role', 'img').attr('aria-label', 'Zone grid: ' + M.lab);
     const g = svg.selectAll('g.c').data(cells.filter((c) => rect[c.cell])).join('g').attr('class', 'c');
     g.append('rect').attr('x', (c) => rect[c.cell][0] + 1).attr('y', (c) => rect[c.cell][1] + 1)
       .attr('width', (c) => Math.max(0, rect[c.cell][2] - 2)).attr('height', (c) => Math.max(0, rect[c.cell][3] - 2)).attr('rx', 3)
-      .style('fill', (c) => { const v = val(c); return v === null ? '#0c1d38' : color(v); }).style('stroke', '#020817')
+      .style('fill', (c) => { const v = val(c); return v === null ? '#0c1d38' : color(v); })
+      .style('stroke', (c) => sel.has(c.cell) ? '#ffffff' : '#020817').style('stroke-width', (c) => sel.has(c.cell) ? 3 : 1)
+      .style('opacity', (c) => !sel.size || sel.has(c.cell) ? 1 : 0.45).style('cursor', 'pointer')
+      .on('click', (ev, c) => { tip.hide(); toggleCell(c.cell); })
       .on('mousemove', (ev, c) => tip.show(ev, [nameOf(c), c.n + ' pitches seen · swing ' + fmt(c.swing_pct, 'pct0') + ' · whiff ' + fmt(c.whiff_pct, 'pct0'),
-        (c.ab ? c.ab + ' at-bats ended here: ' + fmt(c.avg, 'avg') + ' AVG, ' + fmt(c.slg, 'avg') + ' SLG' : 'No at-bats ended here'), c.take_k ? c.take_k + ' called strikes taken' : '']))
+        (c.ab ? c.ab + ' at-bats ended here: ' + fmt(c.avg, 'avg') + ' AVG, ' + fmt(c.slg, 'avg') + ' SLG' : 'No at-bats ended here'), c.take_k ? c.take_k + ' called strikes taken' : '', sel.has(c.cell) ? 'Click to remove from the filter' : 'Click to add to the filter']))
       .on('mouseleave', () => tip.hide());
     g.filter((c) => val(c) !== null && c.ring !== 'edge').append('text')
       .attr('x', (c) => rect[c.cell][0] + rect[c.cell][2] / 2).attr('y', (c) => rect[c.cell][1] + rect[c.cell][3] / 2 + 4)
@@ -118,6 +127,98 @@
     svg.append('rect').attr('x', zx).attr('y', zx).attr('width', zw).attr('height', zw).style('fill', 'none').style('stroke', '#e8eef7').style('stroke-width', 1.5).style('pointer-events', 'none');
     svg.append('text').attr('x', 2).attr('y', H + 16).style('fill', '#9fb1c9').style('font-size', '11px').text('◀ ' + LS);
     svg.append('text').attr('x', W - 2).attr('y', H + 16).attr('text-anchor', 'end').style('fill', '#9fb1c9').style('font-size', '11px').text(RS + ' ▶');
+  });
+
+  // ---- box by box: AVG / SLG in each of the nine strike-zone boxes (pitcher's view)
+  dash.draw('hbox', (el) => {
+    const d = dash.data('h_zones'), hd = dash.data('h_hitters');
+    if (!ok(d)) return fail(el, d);
+    const r = meOf(hd), bats = r ? r.bats : 'R';
+    const cells = d.data.filter((z) => z.hitter === HIT() && z.ring === 'zone');
+    if (!cells.length) { el.replaceChildren(); el.textContent = 'No located pitches for this hitter.'; return; }
+    const sel = selCells();
+    const LS = bats === 'L' ? 'in' : 'away', RS = bats === 'L' ? 'away' : 'in';
+    const MIN = 3;
+    const slgs = cells.filter((c) => c.ab >= MIN).map((c) => num(c.slg));
+    const color = d3.scaleSequential(d3.interpolateRgb('#123a73', '#36f1a4')).domain([0, Math.max(0.6, d3.max(slgs) || 0.6)]);
+    const W = Math.min(el.clientWidth || 360, 420), cw = W / 3;
+    el.replaceChildren();
+    const tip = window.hmTip(el);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', W + 22).attr('viewBox', `0 0 ${W} ${W + 22}`).attr('role', 'img').attr('aria-label', 'Average and slugging in each strike-zone box');
+    const g = svg.selectAll('g.b').data(cells).join('g').attr('class', 'b')
+      .attr('transform', (c) => `translate(${+c.cell[2] * cw},${+c.cell[1] * cw})`).style('cursor', 'pointer')
+      .on('click', (ev, c) => { tip.hide(); toggleCell(c.cell); })
+      .on('mousemove', (ev, c) => tip.show(ev, [c.where, c.ab ? c.h + ' for ' + c.ab + ' · ' + fmt(c.avg, 'avg') + ' AVG · ' + fmt(c.slg, 'avg') + ' SLG' : 'No at-bats ended here',
+        c.n + ' pitches · swing ' + fmt(c.swing_pct, 'pct0') + ' · whiff ' + fmt(c.whiff_pct, 'pct0'), c.hard ? c.hard + ' hard-hit' : '', sel.has(c.cell) ? 'Click to remove from the filter' : 'Click to add to the filter']))
+      .on('mouseleave', () => tip.hide());
+    const thin = (c) => (c.ab || 0) < MIN;
+    g.append('rect').attr('x', 2).attr('y', 2).attr('width', cw - 4).attr('height', cw - 4).attr('rx', 6)
+      .style('fill', (c) => thin(c) ? '#0c1d38' : color(num(c.slg) || 0))
+      .style('stroke', (c) => sel.has(c.cell) ? '#ffffff' : '#020817').style('stroke-width', (c) => sel.has(c.cell) ? 3 : 1)
+      .style('opacity', (c) => !sel.size || sel.has(c.cell) ? 1 : 0.45);
+    const ink = (c) => !thin(c) && (num(c.slg) || 0) > color.domain()[1] * 0.6 ? '#0b1220' : '#e8eef7';
+    const fs = Math.max(11, Math.min(20, cw * 0.17));
+    g.append('text').attr('x', cw / 2).attr('y', cw / 2 - fs * 0.35).attr('text-anchor', 'middle').style('fill', ink).style('font-size', fs + 'px').style('font-weight', 700).style('pointer-events', 'none')
+      .text((c) => c.ab ? fmt(c.avg, 'avg') : '—');
+    g.append('text').attr('x', cw / 2).attr('y', cw / 2 + fs * 0.75).attr('text-anchor', 'middle').style('fill', ink).style('font-size', (fs * 0.62) + 'px').style('font-weight', 600).style('pointer-events', 'none')
+      .text((c) => c.ab ? fmt(c.slg, 'avg') + ' SLG' : '');
+    g.append('text').attr('x', cw / 2).attr('y', cw / 2 + fs * 1.6).attr('text-anchor', 'middle').style('fill', ink).style('opacity', 0.75).style('font-size', (fs * 0.55) + 'px').style('pointer-events', 'none')
+      .text((c) => c.ab ? c.h + '-for-' + c.ab : c.n + ' pitches');
+    svg.append('text').attr('x', 2).attr('y', W + 16).style('fill', '#9fb1c9').style('font-size', '11px').text('◀ ' + LS);
+    svg.append('text').attr('x', W - 2).attr('y', W + 16).attr('text-anchor', 'end').style('fill', '#9fb1c9').style('font-size', '11px').text(RS + ' ▶');
+  });
+
+  // ---- zone filter: click cells (or a preset) and get the combined line for just those spots
+  const PRESETS = {
+    zone: { lab: 'Strike zone', f: (c) => c.ring === 'zone' },
+    chase: { lab: 'Chase (off the plate)', f: (c) => c.ring !== 'zone' },
+    heart: { lab: 'Heart', f: (c) => c.cell === 'z11' },
+    up: { lab: 'Up', f: (c) => /^z0|^e_t|^T/.test(c.cell) },
+    down: { lab: 'Down', f: (c) => /^z2|^e_b|^B/.test(c.cell) },
+    inside: { lab: 'In', f: null },
+    away: { lab: 'Away', f: null }
+  };
+  dash.draw('hzsel', (el) => {
+    const d = dash.data('h_zones'), hd = dash.data('h_hitters');
+    if (!ok(d)) return fail(el, d);
+    const r = meOf(hd), bats = r ? r.bats : 'R';
+    const cells = d.data.filter((z) => z.hitter === HIT());
+    const sel = selCells();
+    // pitcher's view: the left side is away from a righty, in on a lefty
+    const left = (c) => /^z.0$|^e_l|^e_[tb]0$|^(TL|L|BL)$/.test(c.cell), right = (c) => /^z.2$|^e_r|^e_[tb]4$|^(TR|R|BR)$/.test(c.cell);
+    PRESETS.inside.f = bats === 'L' ? left : right;
+    PRESETS.away.f = bats === 'L' ? right : left;
+    el.replaceChildren();
+    const bar = mk('div', 'hm-cchips hm-zsel-bar');
+    Object.entries(PRESETS).forEach(([k, p]) => {
+      const keys = cells.filter(p.f).map((c) => c.cell);
+      const on = keys.length && keys.length === sel.size && keys.every((x) => sel.has(x));
+      const b = mk('button', 'hm-cchip' + (on ? ' on' : ''), p.lab); b.type = 'button';
+      b.addEventListener('click', () => setCells(on ? new Set() : new Set(keys)));
+      bar.appendChild(b);
+    });
+    const clr = mk('button', 'hm-cchip', 'Clear'); clr.type = 'button'; clr.disabled = !sel.size;
+    clr.addEventListener('click', () => setCells(new Set())); bar.appendChild(clr);
+    el.appendChild(bar);
+    const picked = cells.filter((c) => sel.has(c.cell));
+    if (!picked.length) { el.appendChild(mk('p', 'hm-sub hm-zsel-empty', 'Click any cell in the grids above (or pick a preset) to see his AVG, SLG and power on at-bats that ended in just those spots. Click more cells to add them; click again to drop one.')); return; }
+    const sum = (f) => picked.reduce((a, c) => a + (num(c[f]) || 0), 0);
+    const n = sum('n'), ab = sum('ab'), h = sum('h');
+    const tb = picked.reduce((a, c) => a + Math.round((num(c.slg) || 0) * (c.ab || 0)), 0);
+    const sw = picked.reduce((a, c) => a + (num(c.swing_pct) || 0) * c.n / 100, 0);
+    const wh = picked.reduce((a, c) => a + (num(c.whiff_pct) || 0) * (num(c.swing_pct) || 0) * c.n / 10000, 0);
+    const avg = ab ? h / ab : null, slg = ab ? tb / ab : null, iso = ab ? (tb - h) / ab : null;
+    const bip = sum('bip'), hard = sum('hard');
+    const tiles = mk('div', 'hm-tiles hm-zsel-tiles');
+    const tile = (lab, big, note) => { const t = mk('div', 'hm-tile'); t.append(mk('div', 'lab', lab), mk('div', 'big', big), mk('div', 'note', note || '')); tiles.appendChild(t); };
+    tile('AVG', fmt(avg, 'avg'), h + ' for ' + ab);
+    tile('SLG', fmt(slg, 'avg'), tb + ' total bases');
+    tile('ISO', fmt(iso, 'avg'), 'Raw power: SLG minus AVG');
+    tile('Hard-hit', String(hard), bip ? hard + ' of ' + bip + ' balls in play' : 'No balls in play');
+    tile('Pitches', String(n), 'Swing ' + (n ? Math.round(sw / n * 100) : 0) + '% · whiff ' + (sw ? Math.round(wh / sw * 100) : 0) + '%');
+    el.appendChild(tiles);
+    const names = picked.length === cells.length ? 'every located spot' : picked.length + ' cell' + (picked.length > 1 ? 's' : '');
+    el.appendChild(mk('p', 'hm-sub', 'Filter: ' + names + '.' + (ab < 10 ? ' Only ' + ab + ' at-bats ended here, so treat these as a first look.' : '')));
   });
 
   // ---- spray fan: pull / center / opposite field, all balls in play and in the air
