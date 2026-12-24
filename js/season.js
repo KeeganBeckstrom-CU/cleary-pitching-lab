@@ -2,7 +2,7 @@
 (function () {
   const bar = document.querySelector('.lab-season'); if (!bar) return;
   const HIT = !!window.LAB_SOURCES, body = document.body;
-  const S27 = ['v-s27', 'v-fall', 'v-2027', 'v-outlook', 'v-war'], S26 = ['v-staff', 'v-deep', 'v-hector', 'v-team', 'v-compare', 'v-opp', 'v-cards', 'v-lost'];
+  const S27 = ['v-s27', 'v-fall', 'v-2027', 'v-outlook', 'v-war', 'v-opp27'], S26 = ['v-staff', 'v-deep', 'v-hector', 'v-team', 'v-compare', 'v-opp', 'v-cards', 'v-lost'];
   let season = '2026'; try { season = sessionStorage.getItem('clearyLab.season') || '2026'; } catch (e) { /* storage blocked */ }
   function mark() {
     const v = document.querySelector('.hm-view:not([hidden])'), id = v && v.id;

@@ -2,7 +2,7 @@
 // loads every dataset from /data, draws [data-draw] elements, keeps filters in the URL.
 (function () {
   const SOURCES = window.LAB_SOURCES || ['basis', 'bench', 'adv_cards', 'adv_dev', 'adv_discipline', 'adv_fade', 'adv_months', 'adv_oneone', 'adv_opponents',
-    'adv_predict', 'adv_pressure', 'adv_projection', 'adv_putaway', 'adv_rest', 'adv_runvalue', 'adv_scouting',
+    'adv_predict', 'adv_pressure', 'adv_projection', 'proj_basis', 'adv_putaway', 'adv_rest', 'adv_runvalue', 'adv_scouting',
     'adv_sequences', 'adv_tto', 'arsenal', 'attack_zones', 'count_mix', 'count_values', 'counts', 'delivery',
     'estimators', 'gamelog', 'leverage', 'locations', 'money_pitch', 'official', 'pitch_results', 'platoon', 'season',
     'signal_noise', 'situations', 'staff_arsenal', 'staff_attack', 'staff_compare', 'staff_counts', 'staff_games',

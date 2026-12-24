@@ -102,6 +102,7 @@
     'v-team': txt('1,969 plate appearances · Official stats and Synergy', 'Synergy charted 1,905 of them. NAIA averages include every hitter, no minimum.'),
     'v-compare': txt('Everyone is listed, no minimum · Official stats and Synergy', 'Hitters under 60 PA are marked as small samples.'),
     'v-lost': txt('Official 2026 stats', 'Who is leaving goes by 2026 class year until the new roster is posted.'),
+    'v-opp27': txt('NAIA stats site (2026) and team roster pages', 'Rosters read Dec 24, 2026.'),
     'v-outlook': txt('Lab estimates from official 2026 stats', 'Small samples are pulled hard toward the average.'),
     'v-opp': txt('Synergy, Cleary games only', 'Most teams were faced a few times, so read these as first looks.')
   } : {
@@ -113,6 +114,7 @@
     'v-hector': ['', (c) => n0(c.pa) + ' batters · ' + n0(c.pitches) + ' pitches · Synergy, Nov 27', 'ERA, FIP and strand rate use his official line: ' + '37.2 IP, 174 batters.'],
     'v-compare': txt('Everyone is listed, no minimum · Official stats and Synergy', 'Pitchers under 60 batters are marked as small samples.'),
     'v-lost': txt('Official 2026 stats', 'Who is leaving goes by 2026 class year.'),
+    'v-opp27': txt('NAIA stats site (2026) and team roster pages', 'Rosters read Dec 24, 2026.'),
     'v-outlook': txt('Lab estimates from official 2026 stats', 'Small samples are pulled hard toward the NAIA average.'),
     'v-opp': txt('Opponent strength: NAIA stats site · Results vs Cleary: Synergy', 'UC Clermont has no season stats. Wright State-Lake and Rochester Christian are partly estimated.')
   };
