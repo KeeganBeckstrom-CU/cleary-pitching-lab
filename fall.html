@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleary Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#002b5c">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;display:grid;place-items:center;padding:20px;background:radial-gradient(90% 60% at 85% 0,rgba(179,8,56,.35),transparent 60%),radial-gradient(80% 60% at 0 10%,rgba(0,90,170,.45),transparent 60%),#020817;color:#eaf3ff;font:400 16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(400px,100%);padding:30px 26px;border:1px solid rgba(46,230,255,.3);border-radius:18px;background:rgba(5,18,44,.94)}
+img{display:block;width:92px;margin:0 auto 14px}h1{margin:0 0 4px;font-size:25px;line-height:1.2;text-align:center}p{margin:0 0 18px;color:#a5b8d6;text-align:center}
+label{display:block;margin:0 0 14px;font-weight:600;font-size:14.5px}input{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 14px;border-radius:10px;border:1px solid rgba(122,190,255,.4);background:#020817;color:#fff;font:inherit}
+button,a.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:10px;background:#b30838;color:#fff;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}button:disabled{opacity:.6}
+.q{margin-top:10px;background:none;border:1px solid rgba(122,190,255,.4)}#err{min-height:24px;margin:12px 0 0;color:#ffb3c1}[hidden]{display:none!important}:focus-visible{outline:2px solid #2ee6ff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <img src="img/cu-logo.png" alt="Cleary University">
+  <div id="wait"><h1>Opening the Lab</h1><p style="margin:0">One second.</p></div>
+  <form id="in" hidden><h1>Cleary Lab</h1><p>Coaches only. Use your Cleary PDP app sign-in.</p>
+    <label>Email<input type="email" id="em" autocomplete="username" required></label><label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
+    <button id="go">Sign in</button><p id="err" role="alert"></p></form>
+  <div id="no" hidden><h1 id="noT"></h1><p id="noP"></p><a class="b" id="noA" href="/Cleary-PDP-s/">Open the PDP app</a><button type="button" class="q" id="out">Sign in as someone else</button></div>
+</main>
+<script src="js/vault.js"></script>
+<script>
+(function () {
+  const PAGE = 'fall', $ = (i) => document.getElementById(i), show = (k) => ['wait', 'in', 'no'].forEach((x) => { $(x).hidden = x !== k; });
+  if (window.top !== window && PAGE !== 'fall') window.top.location = location.href;
+  async function run() {
+    show('wait');
+    try {
+      const s = await LabVault.unlock();
+      if (s.who !== 'coach') throw new Error('nokey');
+      const html = await LabVault.page(PAGE);
+      document.open(); document.write(html); document.close();
+    } catch (e) {
+      if (e.message === 'signin') { show('in'); return; }
+      const off = e.message !== 'nokey';
+      $('noT').textContent = off ? 'The Lab did not load' : 'The Lab is for coaches';
+      $('noP').textContent = off ? 'Check your internet connection, then try again.' : 'Your own numbers are in the PDP app, under Pitching Lab. If you coach here, ask Beck to switch your account to coach.';
+      $('noA').textContent = off ? 'Try again' : 'Open the PDP app'; if (off) $('noA').href = location.href, $('noA').onclick = (ev) => { ev.preventDefault(); location.reload(); };
+      show('no');
+    }
+  }
+  $('in').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); $('go').disabled = true; $('err').textContent = '';
+    try { await LabVault.signIn($('em').value.trim(), $('pw').value); await run(); }
+    catch (e) { if ($('err')) $('err').textContent = /invalid/i.test(e.message || '') ? 'That email and password do not match.' : 'Could not sign in. Check your connection and try again.'; }
+    if ($('go')) $('go').disabled = false;      // the Lab has replaced this page by now if it worked
+  });
+  $('out').addEventListener('click', async () => { await LabVault.signOut(); show('in'); });
+  run();
+})();
+</script>
+</body>
+</html>
