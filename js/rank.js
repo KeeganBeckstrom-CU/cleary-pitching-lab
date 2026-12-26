@@ -204,6 +204,7 @@
   const reportLink = (S, id) => (S.side === 'h' ? 'hitting.html?hitter=' : 'index.html?pitcher=') + encodeURIComponent(id) + '&roster=all#v-staff';
   const synId = (side, n) => { const last = n.split(' ').slice(-1)[0], r = R.syn[side].find((x) => x.n === n) || R.syn[side].find((x) => x.n.split(' ').slice(-1)[0] === last && x.n[0] === n[0]); return r && r.id; };
 
+  const teamCsw = () => { const L = R.syn.p.filter((x) => x.v.csw_pct); return L.reduce((a, x) => a + x.v.csw_pct[0] * x.v.csw_pct[1], 0) / L.reduce((a, x) => a + x.v.csw_pct[1], 0); };
   function draw() {
     use(st.season); const S = cur(), yr = st.season; st.stat = S.id;
     document.querySelectorAll('[data-season]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.season === yr)));
@@ -218,7 +219,17 @@
       tiles = tile('Best', rows[0] ? FM[S.fmt](rows[0].v) : '—', rows[0] ? esc(rows[0].n) : '') + tile('Middle of the ' + (S.side === 'h' ? 'lineup' : 'staff'), med == null ? '—' : FM[S.fmt](med), rows.length + ' ranked');
       cols = col('cu', S.fall ? 'Fall staff' : S.side === 'h' ? 'Cleary hitters' : 'Cleary pitchers', 'Ranked against each other', rows, S, { wide: !S.opp });
       if (S.opp) { const o = rank(R.syn[S.opp].filter((x) => x.v[S.k]).map((x) => ({ n: x.n, v: x.v[S.k][0], sub: 'against us' })), S); cols += col('opp', '2026 opponents', S.opp === 'oh' ? 'Their hitters, in games against us' : 'Their pitchers, in games against us', o, S); tabs = ['Cleary', 'Opponents']; }
+      const CW = S.id === 'sp.csw_pct' && R.csw;      // the one Synergy stat we can also work out for the rest of the WHAC
+      if (CW) {
+        const W = rank(CW.players.map((x) => ({ n: x.n, v: x.v, cu: x.cu, sub: x.t + ' · ' + x.p.toLocaleString() + ' pitches', jump: x.cu && synId('p', x.n) ? reportLink(S, synId('p', x.n)) : null })), S), wr = new Map(W.map((r) => [r.n, r.rk]));
+        rows.forEach((r) => { if (wr.has(r.n)) r.sub2 = 'WHAC ' + ord(wr.get(r.n)); });
+        const TW = rank(CW.teams.map((x) => ({ n: x.t, v: x.t === 'Cleary' ? teamCsw() : x.v, cu: x.t === 'Cleary' ? 1 : 0, sub: (x.t === 'Cleary' ? 'every game, Synergy' : x.g + ' games') })), S);
+        tiles += tile('WHAC average', FM.pct(CW.avg), CW.pitches.toLocaleString() + ' pitches');
+        cols = col('cu', 'Cleary pitchers', 'Ranked against each other', rows, S, {}) + col('wh', 'WHAC', W.length + ' pitchers with ' + CW.min + '+ pitches', W, S, { jump: 1 }) + col('na', 'WHAC teams', 'Whole staffs', TW, S, {});
+        tabs = ['Cleary', 'WHAC', 'WHAC teams'];
+      }
       note = S.fall ? 'Game charts, bullpen charts and every Rapsodo pitch from the fall (3,120). The small number is how many pitches the stat rests on. ' + (LIVE ? 'For official 2027 stats, pick one from the Pitching, Hitting or Team lists.' : 'The WHAC and NAIA lists show up here once 2027 games are on the NAIA stats site.') : 'This comes from Synergy video, which we only have for Cleary games, so there is no WHAC or NAIA ranking for it. Small samples swing a lot, so check the count under each name.';
+      if (S.id === 'sp.csw_pct' && R.csw) note = 'Our numbers come from Synergy. The rest of the WHAC comes from the NAIA play-by-play, where scorers mark called and swinging strikes. ' + R.csw.games + ' games had every pitch marked, so most pitchers are missing some outings. Checked on our own staff over ' + R.csw.check[2].toLocaleString() + ' pitches: scorers ' + R.csw.check[0] + '%, Synergy ' + R.csw.check[1] + '%. One pitcher can be off by a point or so.';
     } else if (teamMode) {
       const val = (x) => (S.side === 't' ? S.f(x) : S.f(x[S.side])), vol = (x) => (S.vol && S.side === 't' ? S.vol(x) : (S.side === 'p' ? x.p.gp : x.h.gp) + ' games');
       const mkT = (L) => L.map((x) => ({ n: x.n, v: val(x), cu: x.u, wh: x.w, o: x.o, sub: vol(x) }));
