@@ -45,3 +45,25 @@ body[data-season="2026"] .hm .hm-tab[data-y="27"], body[data-season="2027"] .hm 
 .o27-new b { color: var(--fg); font-weight: 600; }
 .o27-fr summary { min-height: 40px; padding: 10px 0; color: var(--cy2); font: 600 15px/1.3 var(--font-sans); cursor: pointer; }
 @media (max-width: 640px) { .o27-t .cname, .o27-all .cname { white-space: normal; min-width: 128px; max-width: 150px; } .o27-tag { display: table; margin: 4px 0 0; } }
+/* scouting: spray card and pitcher usage */
+.o27-open { min-height: 36px; padding: 0; border: 0; background: none; color: var(--cy2); font: 600 15px/1.3 var(--font-sans); text-align: left; text-decoration: underline; text-decoration-color: rgba(122,190,255,.4); text-underline-offset: 4px; cursor: pointer; }
+.o27-x > td { padding: 0 !important; background: #071838 !important; white-space: normal !important; }
+.o27-xin { position: sticky; left: 0; width: min(100%, calc(100vw - 72px)); padding: 16px; box-sizing: border-box; }
+.o27-tag.off { background: rgba(255,120,140,.14); color: #ff9db0; }
+.hm-insights + .hm-tw:has(.o27-u) { margin-top: 16px; }
+.o27-u td, .o27-u th { white-space: nowrap; }
+.o27-u tr.gone td { opacity: .6; }
+.osc-card { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 14px 28px; align-items: start; }
+.osc-field { display: block; width: 100%; height: auto; }
+.osc-field text { fill: #fff; font: 700 13px/1 var(--font-sans, system-ui); font-variant-numeric: tabular-nums; pointer-events: none; }
+.osc-txt h4 { margin: 0 0 8px; color: #fff; font: 700 22px/1.2 var(--font-sans, system-ui); }
+.osc-note, .osc-line { margin: 6px 0; color: var(--muted, #a9bbdb); font: 400 14px/1.5 var(--font-sans, system-ui); }
+.osc-stats { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 14px 0 0; }
+.osc-stats dt { color: var(--muted, #a9bbdb); font: 500 13px/1.4 var(--font-sans, system-ui); }
+.osc-stats dd { margin: 0; color: #fff; font: 700 17px/1.3 var(--font-sans, system-ui); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .osc-card { grid-template-columns: 1fr; } .osc-pic { max-width: 340px; } .o27-side { display: flex; } .o27-side button { flex: 1; padding: 6px 8px; font-size: 13.5px; line-height: 1.2; } }
+.o27-park { margin: 14px 0; color: var(--muted); font: 400 15px/1.55 var(--font-sans); }
+.o27-park b { color: #fff; }
+.o27-new li.jc { grid-column: 1 / -1; padding: 10px 0; border-top: 1px solid rgba(122,190,255,.14); }
+.o27-new li.jc span { display: block; }
+.o27-new li.jc em { color: var(--warn); font-style: normal; }

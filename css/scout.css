@@ -1,0 +1,30 @@
+/* Opponent scouting inside the PDP app. Everything is scoped to .osc-app so it never touches the app's own styles. */
+.osc-app { --cy: #2ee6ff; --cy2: #7ad9ff; --fg: #eaf2ff; --muted: #a9bbdb; --font-sans: inherit; padding: 16px; border: 1px solid rgba(122,190,255,.25); border-radius: 16px; background: #061431; color: var(--fg); }
+.osc-app h3 { margin: 4px 0 4px; color: #fff; font-size: 21px; line-height: 1.2; }
+.osc-app h3:not(:first-child) { margin-top: 26px; }
+.osc-app .osc-h { border-top: 1px solid rgba(122,190,255,.18); }
+.osc-app .osc-h summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 44px; padding: 10px 2px; cursor: pointer; }
+.osc-app .osc-h summary b { color: var(--cy2); font-size: 16px; }
+.osc-app .osc-h summary span { color: var(--muted); font-size: 14px; }
+.osc-app .osc-h summary i { flex-basis: 100%; color: #ffd27a; font-size: 14px; font-style: normal; }
+.osc-app .osc-h[open] summary i { display: none; }
+.osc-app .osc-txt h4 { display: none; }
+.osc-app .osc-card { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 12px 26px; padding: 4px 0 18px; }
+.osc-app .osc-field { display: block; width: 100%; height: auto; }
+.osc-app .osc-field text { fill: #fff; font: 700 13px/1 system-ui, sans-serif; }
+.osc-app .osc-note { margin: 6px 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.osc-app .hm-insights { margin: 10px 0; padding: 0; list-style: none; }
+.osc-app .hm-insights li { margin: 0 0 8px; padding: 10px 14px; border: 1px solid rgba(122,190,255,.22); border-radius: 10px; background: #0a1c40; color: #c6d5ef; font-size: 15px; line-height: 1.5; }
+.osc-app .hm-insights b { color: #fff; }
+.osc-app .osc-stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 12px 0 0; }
+.osc-app .osc-stats dt { color: var(--muted); font-size: 13px; }
+.osc-app .osc-stats dd { margin: 0; color: #fff; font-size: 17px; font-weight: 700; }
+.osc-app .hm-tw { overflow-x: auto; border: 1px solid rgba(122,190,255,.22); border-radius: 12px; }
+.osc-app table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.osc-app th, .osc-app td { padding: 9px 12px; border-bottom: 1px solid rgba(122,190,255,.12); text-align: right; white-space: nowrap; }
+.osc-app th { color: var(--cy2); font-size: 12.5px; font-weight: 600; background: #0a1f48; }
+.osc-app th:first-child, .osc-app td:first-child { position: sticky; left: 0; text-align: left; background: #0a1c40; }
+.osc-app tr.gone td { opacity: .55; }
+.osc-app .o27-tag { margin-left: 8px; padding: 2px 7px; border-radius: 6px; background: rgba(54,241,164,.13); color: #4be3a4; font-size: 12px; font-style: normal; font-weight: 600; }
+.osc-app .o27-tag.off { background: rgba(255,120,140,.14); color: #ff9db0; }
+@media (max-width: 700px) { .osc-app { padding: 14px 12px; } .osc-app .osc-card { grid-template-columns: 1fr; } .osc-app .osc-pic { max-width: 330px; } .osc-app th:first-child, .osc-app td:first-child { white-space: normal; min-width: 112px; } }
