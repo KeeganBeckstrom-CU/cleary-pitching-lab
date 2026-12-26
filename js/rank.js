@@ -1,4 +1,4 @@
-// ---------- Stat ranks: pick any stat, see Cleary, the WHAC and the whole NAIA (players and teams), Cleary highlighted
+// ---------- Stat ranks: pick any stat, see Cleary, the WHAC, the whole NAIA, the playoff teams and the World Series teams (players and teams), Cleary highlighted
 // Data: data/rank_2026.json and data/rank_2027.json (tools/build_rank.py)
 (async function () {
   const $ = (s) => document.querySelector(s), esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -166,7 +166,7 @@
   const mk = (keys, a, o) => { const r = {}; for (let i = 0; i < keys.length; i++) r[keys[i]] = a[i + o]; return r; };
   const add = (L) => { const z = {}; L.forEach((r) => { for (const k in r) z[k] = (z[k] || 0) + (+r[k] || 0); }); return z; };
   const unpack = (R) => {
-    const teams = R.teams.map((x) => ({ n: x.n, c: x.c, w: x.w, o: x.o, u: x.u, h: mk(R.hf, x.h, 0), p: mk(R.pf, x.p, 0) }));
+    const teams = R.teams.map((x) => ({ n: x.n, c: x.c, w: x.w, o: x.o, u: x.u, po: x.po || 0, ws: x.ws || 0, h: mk(R.hf, x.h, 0), p: mk(R.pf, x.p, 0) }));
     const ppl = { h: R.h.map((a) => ({ n: a[0], t: teams[a[1]], y: a[2], x: mk(R.hf, a, 3) })), p: R.p.map((a) => ({ n: a[0], t: teams[a[1]], y: a[2], x: mk(R.pf, a, 3) })) };
     const all = { h: add(ppl.h.map((r) => r.x)), p: add(ppl.p.map((r) => r.x)) }, wh = { h: add(ppl.h.filter((r) => r.t.w).map((r) => r.x)), p: add(ppl.p.filter((r) => r.t.w).map((r) => r.x)) };
     const LG = { h: { obp: obp(all.h), slg: slg(all.h), woba: woba(all.h) }, p: { era: era(all.p), woba: woba(all.p) } };
@@ -194,7 +194,7 @@
     return L;
   }
   const seg = (name, opts, val, on) => '<div class="rk-seg" role="group" aria-label="' + name + '">' + opts.map(([k, l]) => '<button type="button" data-' + on + '="' + k + '" aria-pressed="' + (String(k) === String(val)) + '">' + l + '</button>').join('') + '</div>';
-  const row = (r, S, o) => '<li class="' + (r.cu ? 'cu' : '') + (r.wh && o.wh ? ' wh' : '') + (o.off ? ' off' : '') + '"' + (r.jump ? ' data-go="' + esc(r.jump) + '" tabindex="0" role="button"' : '') + '><i>' + (o.off ? '–' : r.rk) + '</i><span><b>' + esc(r.n) + '</b><small>' + esc(o.sub ? o.sub(r) : r.sub || '') + '</small></span><em>' + (r.v == null || !isFinite(r.v) ? '—' : FM[S.fmt](r.v)) + '</em></li>';
+  const row = (r, S, o) => '<li class="' + (r.cu ? 'cu' : '') + (r.wh && o.wh ? ' wh' : '') + (o.off ? ' off' : '') + '"' + (r.jump ? ' data-go="' + esc(r.jump) + '" tabindex="0" role="button"' : '') + '><i>' + (o.off ? '–' : r.rk) + '</i><span><b>' + esc(r.n) + '</b><small>' + esc(o.sub ? o.sub(r) : r.sub || '') + '</small>' + (r.sub2 ? '<small>' + esc(r.sub2) + '</small>' : '') + '</span><em>' + (r.v == null || !isFinite(r.v) ? '—' : FM[S.fmt](r.v)) + '</em></li>';
   const col = (id, title, note, list, S, o) => {
     o = o || {}; const cu = list.filter((r) => r.cu).length;
     return '<section class="rk-col' + (o.wide ? ' wide' : '') + '" data-col="' + id + '"><header><div><h3>' + title + '</h3><p>' + note + '</p></div>' + (o.jump && cu ? '<button type="button" class="rk-jump">Next Cleary</button>' : '') + '</header><ol>' + (list.length ? list.map((r) => row(r, S, o)).join('') : '<li class="none">Nobody has enough to rank here.</li>') +
@@ -210,6 +210,8 @@
     $('#rkPickName').textContent = S.label;
     const teamMode = !S.syn && !S.fall && (S.teamOnly || (st.mode === 'teams' && !S.noTeam));
     let tiles = '', cols = '', ctl = '', note = '', tabs = [];
+    const LV = [{ k: 'po', name: 'Playoff teams', tab: 'Playoffs', txt: 'made the NAIA tournament' }, { k: 'ws', name: 'World Series teams', tab: 'World Series', txt: 'made it to Lewiston' }].filter((l) => teams.some((x) => x[l.k]));
+    const lvNote = LV.length ? ' Playoff teams are the ' + teams.filter((x) => x.po).length + ' that made the ' + yr + ' NAIA tournament, and World Series teams are the last ' + teams.filter((x) => x.ws).length + '. We are mixed into both lists to show where we would land.' : '';
     if (S.fall || S.syn) {
       const src = S.fall ? F.fall : R.syn[S.side], rows = rank(src.filter((x) => x.v[S.k]).map((x) => ({ n: x.n, v: x.v[S.k][0], cu: 1, sub: (S.u && x.v[S.k][1] ? Math.round(x.v[S.k][1]).toLocaleString() + ' ' + S.u : '') + (S.fall ? '' : (x.g === 'Returning' ? ' · back in 2027' : '')), jump: S.fall ? null : reportLink(S, x.id) })), S);
       const vals = rows.map((r) => r.v).sort((a, b) => a - b), med = vals.length ? vals[vals.length >> 1] : null;
@@ -222,32 +224,37 @@
       const mkT = (L) => L.map((x) => ({ n: x.n, v: val(x), cu: x.u, wh: x.w, o: x.o, sub: vol(x) }));
       const GM = yr === 2027 ? 3 : 20, ok = teams.filter((x) => x.h.gp >= GM), N = rank(mkT(ok), S), W = rank(mkT(ok.filter((x) => x.w)), S);
       const ex = R.extra.map((e) => { const l = e.h; let v = e.fix[S.id]; if (v == null && l && S.side === 'h') { try { v = S.f(Object.assign({ gp: 0 }, l)); } catch (er) { v = null; } } return { n: e.n, v: v == null || !isFinite(v) ? null : v, sub: e.est ? 'estimated' : 'from their own site' }; }).filter((r) => S.id === 't.bat' || ['avg', 'obp', 'slg', 'ops', 'opsplus', 'woba', 'babip', 'k_pct', 'bb_pct', 'bbk', 'hbp_pct', 'iso', 'hr_pct', 'xbh_pct'].some((k) => S.id === 'h.' + k) || (r.v = null));
+      const avgT = (G) => { if (S.side === 't' || S.count) { const v = G.map(val).filter((q) => q != null && isFinite(q)); return v.reduce((a, q) => a + q, 0) / v.length; } return S.f(add(G.map((x) => x[S.side]))); };
       const O = rank(mkT(ok.filter((x) => x.o || x.u)).concat(ex.filter((r) => r.v != null)), S), miss = ex.filter((r) => r.v == null);
       const cn = N.find((r) => r.cu), cw = W.find((r) => r.cu), co = O.find((r) => r.cu), la = S.side === 't' ? (S.id === 't.bat' || S.id === 't.arm' ? 100 : N.reduce((a, r) => a + r.v, 0) / N.length) : S.count ? N.reduce((a, r) => a + r.v, 0) / N.length : S.f(all[S.side]);
       const wa = S.side === 't' || S.count ? W.reduce((a, r) => a + r.v, 0) / W.length : S.f(wh[S.side]);
-      tiles = tile('Cleary', cn ? FM[S.fmt](cn.v) : '—', yr + ' team', 'cu') + tile('In the WHAC', cw ? ord(cw.rk) : '—', 'of ' + W.length) + tile('In the NAIA', cn ? ord(cn.rk) : '—', 'of ' + N.length) + tile('Among our opponents', co ? ord(co.rk) : '—', 'of ' + O.length + ' with us in it') + tile('NAIA average', FM[S.fmt](la), 'WHAC ' + FM[S.fmt](wa));
-      cols = col('opp', yr + ' opponents', yr === 2027 ? 'Everyone on our schedule, plus us' : 'Everyone we played, plus us', O, S, { rest: miss, restTxt: 'Not on the NAIA stats site' }) + col('wh', 'WHAC', W.length + ' teams', W, S) + col('na', 'NAIA', N.length + ' teams with ' + GM + '+ games', N, S, { jump: 1, wh: 1 });
-      tabs = ['Opponents', 'WHAC', 'NAIA'];
-      note = 'Official ' + yr + ' team totals from the NAIA stats site, pulled ' + new Date(R.pulled + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '.' + (S.id === 't.arm' ? ' No pitching line for opponents outside the NAIA stats site.' : '') + ' Teams with a blue edge are in the WHAC.';
+      tiles = tile('Cleary', cn ? FM[S.fmt](cn.v) : '—', yr + ' team', 'cu') + tile('In the WHAC', cw ? ord(cw.rk) : '—', 'of ' + W.length) + tile('In the NAIA', cn ? ord(cn.rk) : '—', 'of ' + N.length) + tile('Among our opponents', co ? ord(co.rk) : '—', 'of ' + O.length + ' with us in it') + tile('NAIA average', FM[S.fmt](la), 'WHAC ' + FM[S.fmt](wa)) + LV.map((l) => tile(l.name.replace(' teams', '') + ' average', FM[S.fmt](avgT(ok.filter((x) => x[l.k]))), l.txt)).join('');
+      cols = col('opp', yr + ' opponents', yr === 2027 ? 'Everyone on our schedule, plus us' : 'Everyone we played, plus us', O, S, { rest: miss, restTxt: 'Not on the NAIA stats site' }) + col('wh', 'WHAC', W.length + ' teams', W, S) + col('na', 'NAIA', N.length + ' teams with ' + GM + '+ games', N, S, { jump: 1, wh: 1 }) + LV.map((l) => col(l.k, l.name, ok.filter((x) => x[l.k]).length + ' teams, plus us', rank(mkT(ok.filter((x) => x[l.k] || x.u)), S), S, { jump: 1, wh: 1 })).join('');
+      tabs = ['Opponents', 'WHAC', 'NAIA', ...LV.map((l) => l.tab)];
+      note = 'Official ' + yr + ' team totals from the NAIA stats site, pulled ' + new Date(R.pulled + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '.' + (S.id === 't.arm' ? ' No pitching line for opponents outside the NAIA stats site.' : '') + ' Teams with a blue edge are in the WHAC.' + lvNote;
     } else {
       const m = +minOf(S), base = (x) => (S.side === 'p' ? x.ip : x.pa), okq = (x) => S.count || (S.need ? S.need(x) : base(x) >= m), vol = (x) => (S.vol ? S.vol(x) : S.side === 'p' ? FM.ip(x.ip) + ' IP' : x.pa + ' PA');
       const mkP = (L) => L.map((r) => ({ n: r.n, v: S.f(r.x), cu: r.t.u, wh: r.t.w, sub: r.t.n + ' · ' + vol(r.x), y: r.y, vol: vol(r.x), src: r }));
       const L = ppl[S.side], pool = L.filter((r) => okq(r.x) && !(S.count && S.f(r.x) === 0)), N = rank(mkP(pool), S), W = rank(mkP(pool.filter((r) => r.t.w)), S), C = rank(mkP(pool.filter((r) => r.t.u)), S);
       const nr = new Map(N.map((r) => [r.src, r.rk])), wr = new Map(W.map((r) => [r.src, r.rk]));
-      C.forEach((r) => { r.sub = r.vol + ' · WHAC ' + ord(wr.get(r.src)) + ' · NAIA ' + ord(nr.get(r.src)); const id = synId(S.side, r.n); if (id) r.jump = reportLink(S, id); });
+      const LL = LV.map((l) => rank(mkP(pool.filter((r) => r.t[l.k] || r.t.u)), S)), lr = LL.map((G) => new Map(G.map((r) => [r.src, r.rk])));
+      C.forEach((r) => { r.sub = r.vol + ' · WHAC ' + ord(wr.get(r.src)) + ' · NAIA ' + ord(nr.get(r.src)); r.sub2 = LV.map((l, i) => l.tab + ' ' + ord(lr[i].get(r.src))).join(' · '); const id = synId(S.side, r.n); if (id) r.jump = reportLink(S, id); });
       const rest = L.filter((r) => r.t.u && !pool.includes(r)).map((r) => mkP([r])[0]).filter((r) => r.v != null && isFinite(r.v)); rest.forEach((r) => { r.sub = r.vol; const id = synId(S.side, r.n); if (id) r.jump = reportLink(S, id); }); rest.sort((a, b) => (S.hi ? b.v - a.v : a.v - b.v));
       const cuT = teams.find((x) => x.u), lead = C.length ? C.reduce((a, b) => (nr.get(a.src) <= nr.get(b.src) ? a : b)) : null;
-      tiles = (S.noTeam ? '' : tile('Cleary as a team', FM[S.fmt](S.f(cuT[S.side])), '', 'cu')) + (S.count ? tile('NAIA leader', N[0] ? FM[S.fmt](N[0].v) : '—', N[0] ? esc(N[0].n) : '') : tile('NAIA average', FM[S.fmt](S.id === 'p.pip' ? N.reduce((a, r) => a + r.v, 0) / N.length : S.f(all[S.side])), 'everyone') + tile('WHAC average', FM[S.fmt](S.id === 'p.pip' ? W.reduce((a, r) => a + r.v, 0) / W.length : S.f(wh[S.side])), 'everyone')) + (lead ? tile('Our best', ord(nr.get(lead.src)) + ' in the NAIA', esc(lead.n) + ', ' + FM[S.fmt](lead.v)) : tile('Our best', '—', 'nobody qualifies'));
+      // the averages use the same minimum as the lists, so they match the levels on a pitcher's report. ERA+ and OPS+ are built on everyone, where 100 is average.
+      const plus = /plus$/.test(S.id), AP = plus ? L : pool, who = plus ? 'everyone' : S.need ? S.needTxt : m ? m + '+ ' + (S.side === 'p' ? 'IP' : 'PA') : 'everyone';
+      const avgP = (k) => { const G = AP.filter(k); if (!G.length) return '—'; if (S.id === 'p.pip') { const v = G.map((r) => S.f(r.x)).filter((q) => q != null && isFinite(q)); return FM[S.fmt](v.reduce((a, q) => a + q, 0) / v.length); } const v = S.f(add(G.map((r) => r.x))); return v == null ? '—' : FM[S.fmt](v); };
+      tiles = (S.noTeam ? '' : tile('Cleary as a team', FM[S.fmt](S.f(cuT[S.side])), '', 'cu')) + (S.count ? tile('NAIA leader', N[0] ? FM[S.fmt](N[0].v) : '—', N[0] ? esc(N[0].n) : '') : tile('NAIA average', avgP(() => 1), who) + tile('WHAC average', avgP((r) => r.t.w), who) + LV.map((l) => tile(l.name.replace(' teams', '') + ' average', avgP((r) => r.t[l.k]), who)).join('')) + (lead ? tile('Our best', ord(nr.get(lead.src)) + ' in the NAIA', esc(lead.n) + ', ' + FM[S.fmt](lead.v)) : tile('Our best', '—', 'nobody qualifies'));
       if (!S.count && !S.need) ctl = '<span>Minimum</span>' + seg('Minimum', mins()[S.side], minOf(S), 'min');
       const q = S.count ? 'anyone with at least one' : S.need ? S.needTxt : m ? m + '+ ' + (S.side === 'p' ? 'innings' : 'plate appearances') : 'no minimum';
-      cols = col('cu', 'Cleary', C.length + ' ranked, ' + q, C, S, { rest, restTxt: S.count ? 'None this season' : 'Under the minimum, not ranked' }) + col('wh', 'WHAC', W.length.toLocaleString() + ' players', W, S, { jump: 1 }) + col('na', 'NAIA', N.length.toLocaleString() + ' players', N, S, { jump: 1, wh: 1 });
-      tabs = ['Cleary', 'WHAC', 'NAIA'];
-      note = 'Official ' + yr + ' stats from the NAIA stats site' + (yr === 2027 ? ', pulled ' + new Date(R.pulled + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') + '. Tap a Cleary player to open his report. Players with a blue edge are in the WHAC.';
+      cols = col('cu', 'Cleary', C.length + ' ranked, ' + q, C, S, { rest, restTxt: S.count ? 'None this season' : 'Under the minimum, not ranked' }) + col('wh', 'WHAC', W.length.toLocaleString() + ' players', W, S, { jump: 1 }) + col('na', 'NAIA', N.length.toLocaleString() + ' players', N, S, { jump: 1, wh: 1 }) + LV.map((l, i) => col(l.k, l.name, pool.filter((r) => r.t[l.k]).length.toLocaleString() + ' players, plus ours', LL[i], S, { jump: 1, wh: 1 })).join('');
+      tabs = ['Cleary', 'WHAC', 'NAIA', ...LV.map((l) => l.tab)];
+      note = 'Official ' + yr + ' stats from the NAIA stats site' + (yr === 2027 ? ', pulled ' + new Date(R.pulled + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '') + '. Tap a Cleary player to open his report. Players with a blue edge are in the WHAC.' + lvNote;
     }
     if (!S.syn && !S.fall && !S.teamOnly && !S.noTeam) ctl = seg('Players or teams', [['players', 'Players'], ['teams', 'Teams']], teamMode ? 'teams' : 'players', 'mode') + ctl;
     $('#rkHead').innerHTML = '<p class="rk-kick">' + yr + ' · ' + (S.fall ? 'Fall staff' : SIDE[S.side]) + ' · ' + esc(S.g) + '</p><h1>' + esc(S.label) + '</h1><p class="rk-what">' + esc(S.what) + ' <b>' + (/usage|break|release|Swing %|Zone % seen|Pull|middle|Opposite|swing %/.test(S.label) && (S.syn || S.fall) && !/Swinging/.test(S.label) ? 'Highest number first. Not good or bad by itself.' : S.hi ? 'Higher is better.' : 'Lower is better.') + '</b></p><div class="rk-tiles">' + tiles + '</div>';
     $('#rkCtl').innerHTML = ctl; $('#rkCtl').hidden = !ctl;
-    $('#rkCols').innerHTML = cols; $('#rkNote').textContent = note;
+    $('#rkCols').innerHTML = cols; $('#rkCols').classList.toggle('five', tabs.length === 5); $('#rkNote').textContent = note;
     if (st.col >= tabs.length) st.col = 0;
     $('#rkTabs').innerHTML = tabs.map((x, i) => '<button type="button" data-c="' + i + '" aria-pressed="' + (i === st.col) + '">' + x + '</button>').join(''); $('#rkTabs').hidden = tabs.length < 2;
     showCol(); list();
