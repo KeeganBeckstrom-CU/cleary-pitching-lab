@@ -1,5 +1,6 @@
 // ---------- Staff reports: one pitcher at a time, picked from the dropdown
 window.hmPitcher = function () {
+  if (window.LAB_ME) return window.LAB_ME;      // the players' version only ever shows him
   const p = (dash.params() || {}).pitcher;
   return p || 'Montilla, H.';
 };
@@ -33,13 +34,8 @@ window.hmPitcher = function () {
   };
 })();
 
-// link to Hector's extended deep dive, shown only while Hector is picked
+// the staff hero
 dash.onData(() => {
-  const hec = window.hmPitcher() === 'Montilla, H.';
-  document.querySelectorAll('.hm-deeplink').forEach((el) => {
-    el.classList.remove('off');
-    if (el.tagName === 'A') el.setAttribute('href', hec ? '#v-hector' : '#v-deep');
-  });
   // jersey number on the staff hero
   const sp = dash.data('staff_pitchers');
   const r = sp.status === 'ok' ? sp.data.find((x) => x.pitcher === window.hmPitcher()) : null;

@@ -13,7 +13,7 @@
     if (!vs.some((v) => v.id === id)) return;
     vs.forEach((v) => { v.hidden = v.id !== id; });
     tabs().forEach((t) => {
-      const on = t.dataset.view === id || ((id === 'v-hector' || id === 'v-deep') && t.dataset.view === 'v-staff');
+      const on = t.dataset.view === id || (id === 'v-deep' && t.dataset.view === 'v-staff');
       if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
     dash.nav({ params: o.params, hash: id, push: o.push });
@@ -23,7 +23,8 @@
 
   // open whatever page (and section of it) holds the target, then scroll there
   function go(hash, opts) {
-    const o = opts || {}, id = decodeURIComponent((hash || '').replace(/^#/, ''));
+    const o0 = opts || {}; let o = o0, id = decodeURIComponent((hash || '').replace(/^#/, ''));
+    if (id === 'v-hector') { id = 'v-deep'; o = Object.assign({}, o0, { params: Object.assign({ pitcher: 'Montilla, H.' }, o0.params) }); }   // old links to his separate page
     if (!id) return false;
     const el = document.getElementById(id);
     if (!el || !root.contains(el)) return false;

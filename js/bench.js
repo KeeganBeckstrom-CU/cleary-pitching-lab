@@ -1,79 +1,47 @@
-// ---------- How a pitcher stacks up: NAIA average, Cleary staff, WHAC, rank among every NAIA pitcher
-// Data: data/bench.json (built by tools/build_bench.py from the NAIA stats feed, official 2026 lines)
+// ---------- What level he pitches at: his official 2026 line next to NAIA pitchers with 20+ innings, playoff teams and World Series teams
+// Data: data/bench.json (built by tools/build_bench.py from the NAIA stats site, official 2026 lines)
 (function () {
-  const TABS = [
-    ['naia', 'NAIA average'], ['team', 'Cleary staff'], ['whac', 'WHAC'], ['rank', 'All NAIA pitchers']
-  ];
-  const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = (v, f) => v === null || v === undefined || !isFinite(v) ? '—'
     : f === 'pct' ? (+v).toFixed(1) + '%' : f === 'avg' ? (+v).toFixed(3).replace(/^(-?)0\./, '$1.') : (+v).toFixed(2);
-  const ord = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)]);
+  const ord = (n) => n.toLocaleString() + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)]);
   const ipTxt = (ip) => { const w = Math.floor(ip), o = Math.round((ip - w) * 3); return w + (o ? '.' + o : ''); };
-  let tab = 'naia';
-  try { tab = localStorage.getItem('clearyLab.bench') || 'naia'; } catch (e) { /* storage blocked */ }
+  const LV = [['all', 'NAIA', 'NAIA average'], ['po', 'Playoff', 'Playoff teams'], ['ws', 'World Series', 'World Series teams']];
+  const TIER = ['Below NAIA average', 'Above NAIA average', 'Playoff level', 'World Series level'];
+  const NAME = { k_pct: 'strikeouts', bb_pct: 'walks', hbp_pct: 'hit batters', fp_pct: 'free passes', kbb_pct: 'strikeouts minus walks', kbb: 'strikeouts per walk', hr_pct: 'home runs', avg: 'hits allowed', babip: 'average on balls in play', whip: 'runners allowed', lob: 'stranding runners', era: 'runs allowed', fip: 'FIP' };
+  const HEAD = ['era', 'fip', 'k_pct', 'bb_pct', 'hr_pct', 'avg', 'whip'];      // one per idea, so the summary does not say the same thing twice
+  // tier: the highest average he meets, compared at the number of decimals shown
+  const DP = { pct: 10, avg: 1000, n2: 100 };
+  function levels(who) {
+    const d = dash.data('bench'); if (d.status !== 'ok') return null; const B = d.data, me = B.pitchers.find((p) => p.pitcher === who); if (!me || !B.lv) return null;
+    const rows = B.stats.map((s) => { const v = me.s[s.k].v, R = (x) => Math.round(x * DP[s.fmt]), ok = (a) => (s.hi ? R(v) >= R(a) : R(v) <= R(a)); let t = 0; LV.forEach(([k], i) => { if (t === i && ok(B.lv[k][s.k])) t = i + 1; }); return { k: s.k, label: s.label, fmt: s.fmt, hi: s.hi, v, t, r: me.s[s.k], lv: LV.map(([k]) => B.lv[k][s.k]), met: LV.map(([k]) => ok(B.lv[k][s.k])), gap: Math.abs(v - B.lv.all[s.k]) / Math.abs(B.lv.all[s.k] || 1) }; });
+    return { B, me, rows, by: Object.fromEntries(rows.map((r) => [r.k, r])) };
+  }
+  window.labLevels = levels;
+  const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
 
   dash.draw('bench', (el) => {
-    const d = dash.data('bench');
-    if (d.status !== 'ok') { el.textContent = '—'; return; }
-    const B = d.data, who = el.dataset.pitcher || window.hmPitcher();
-    const me = B.pitchers.find((p) => p.pitcher === who);
-    el.replaceChildren();
-    if (!me) { el.appendChild(mk('p', 'hm-sub', 'No official 2026 line for this pitcher.')); return; }
-
-    const bar = mk('div', 'bn-tabs'); bar.setAttribute('role', 'tablist');
-    TABS.forEach(([k, lab]) => {
-      const b = mk('button', '', lab); b.type = 'button'; b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', k === tab ? 'true' : 'false');
-      b.onclick = () => { tab = k; try { localStorage.setItem('clearyLab.bench', k); } catch (e) { /* storage blocked */ } document.querySelectorAll('[data-draw="bench"]').forEach((x) => dash.refresh()); };
-      bar.appendChild(b);
-    });
-    el.appendChild(bar);
-
-    const pool = { naia: ['NAIA average', 'all ' + B.n.naiaAll.toLocaleString() + ' NAIA pitchers added together, no minimum'],
-      team: ['Cleary staff', 'all ' + B.n.team + ' Cleary pitchers, added together'],
-      whac: ['WHAC average', 'all WHAC pitchers added together, no minimum; ranks use only the ' + B.n.whac + ' with ' + B.min_ip + '+ innings'],
-      rank: ['Rank', 'among the ' + B.n.naia.toLocaleString() + ' NAIA pitchers with ' + B.min_ip + '+ innings'] }[tab];
-    const vol = mk('p', 'bn-vol');
-    vol.append(mk('b', '', ipTxt(me.ip) + ' IP · ' + me.bf + ' batters'), document.createTextNode(' · compared with ' + pool[1] + '.'));
-    el.appendChild(vol);
-    const off = (dash.data('basis').data[0] || {}).ip_off;
-    if (tab !== 'team') {
-      const q = mk('p', 'bn-q');
-      q.append(mk('span', 'src-pill' + (me.qual ? ' on' : ''), (me.qual ? '✓ ' : '') + 'Lab minimum: ' + B.min_ip + ' IP'));
-      if (off && me.ip >= off) q.append(mk('span', 'src-pill on', '✓ Official qualifier: ' + off + ' IP'));
-      el.appendChild(q);
-    }
-    if (!me.qual) el.appendChild(mk('p', 'bn-small', 'Under ' + B.min_ip + ' innings: these numbers can swing a lot, so read the ranks as a first look.'));
-
-    const avg = tab === 'naia' ? B.avg.naia : tab === 'team' ? B.avg.team : tab === 'whac' ? B.avg.whac : null;
-    const N = tab === 'team' ? B.n.team : tab === 'whac' ? B.n.whac : B.n.naia;
-    const list = mk('div', 'bn-list');
-    const head = mk('div', 'bn-row bn-head');
-    head.append(mk('span', '', 'Stat'), mk('span', '', 'Him'), mk('span', '', tab === 'rank' ? 'NAIA rank' : pool[0]), mk('span', '', tab === 'rank' ? 'Percentile' : 'Difference'));
-    list.appendChild(head);
-    B.stats.forEach((s) => {
-      const r = me.s[s.k], v = r.v, row = mk('div', 'bn-row');
-      const lab = mk('span', 'bn-lab'), nm = mk('span', '', s.label); nm.dataset.term = s.k; lab.append(nm);
-      row.append(lab, mk('b', 'bn-me', fmt(v, s.f || s.fmt)));
-      if (tab === 'rank') {
-        const rk = r.naia_rank, p = Math.max(0, Math.round(100 * (1 - (rk - 1) / N)));
-        row.append(mk('span', 'bn-cmp', ord(rk) + ' of ' + N.toLocaleString()));
-        const m = mk('span', 'bn-meter ' + (p >= 67 ? 'good' : p <= 33 ? 'bad' : 'mid')); const tr = mk('i', 'tr'), f = mk('b'); f.style.width = p + '%'; tr.appendChild(f); m.appendChild(tr);
-        m.appendChild(mk('em', '', p >= 50 ? 'Top ' + Math.max(1, 100 - p) + '%' : 'Bottom ' + Math.max(1, p) + '%'));
-        row.appendChild(m);
-      } else {
-        const a = avg[s.k], dp = s.fmt === 'pct' ? 10 : s.fmt === 'avg' ? 1000 : 100, diff = (Math.round(v * dp) - Math.round(a * dp)) / dp, better = s.hi ? diff > 0 : diff < 0, same = Math.abs(diff) < (s.fmt === 'pct' ? 0.3 : s.fmt === 'avg' ? 0.004 : 0.03);
-        const cmp = mk('span', 'bn-cmp av', fmt(a, s.fmt));
-        if (tab !== 'naia') { const rk = tab === 'team' ? r.team_rank : r.whac_rank; cmp.appendChild(mk('small', '', ' · ' + ord(rk) + ' of ' + N)); }
-        row.append(cmp);
-        const t = mk('span', 'bn-diff ' + (same ? 'mid' : better ? 'good' : 'bad'));
-        const sign = diff > 0 ? '+' : diff < 0 ? '−' : '';
-        t.textContent = same ? 'About the same' : sign + fmt(Math.abs(diff), s.fmt) + (better ? ' better' : ' worse');
-        row.append(t);
-      }
-      list.appendChild(row);
-    });
-    el.appendChild(list);
-    el.appendChild(mk('p', 'bn-src src-more', 'Official 2026 lines from the NAIA stats site. FIP uses the NAIA constant (' + B.fip_const.toFixed(2) + '). Strand rate is (H + BB + HBP − R) / (H + BB + HBP − 1.4 × HR).'));
+    if (dash.data('bench').status !== 'ok') { el.textContent = '—'; return; }
+    const L = levels(el.dataset.pitcher || window.hmPitcher()); if (!L) { el.innerHTML = '<p class="hm-sub">No official 2026 line for this pitcher.</p>'; return; }
+    const { B, me, rows } = L, was = el.querySelector('details'), open = was ? was.open : false;
+    const say = [3, 2, 1, 0].map((t) => [t, rows.filter((r) => r.t === t && HEAD.includes(r.k)).map((r) => NAME[r.k])]).filter((x) => x[1].length);
+    el.innerHTML = '<div class="lv-say">' + say.map(([t, n]) => '<p class="t' + t + '"><b>' + TIER[t] + '</b> ' + list(n) + '</p>').join('') + '</div>' +
+      (me.qual ? '' : '<p class="bn-small">He threw ' + ipTxt(me.ip) + ' innings, under the ' + B.min_ip + ' it takes to be ranked, so these can swing a lot.</p>') +
+      '<details class="lv-all"' + (open ? ' open' : '') + '><summary>All ' + rows.length + ' stats, plus ranks</summary><div class="hm-tw"><table class="lv-t"><thead><tr><th>Stat</th><th>Him</th>' + LV.map((l) => '<th>' + l[2] + '</th>').join('') + '<th>WHAC avg</th><th>Our staff</th><th>NAIA rank</th><th>WHAC rank</th></tr></thead><tbody>' +
+      rows.map((r) => '<tr><th scope="row"><span data-term="' + r.k + '">' + esc(r.label) + '</span></th><td><b>' + fmt(r.v, r.fmt) + '</b></td>' + r.lv.map((a, i) => '<td class="' + (r.met[i] ? 'met' : 'not') + '">' + fmt(a, r.fmt) + '</td>').join('') + '<td>' + fmt(B.avg.whacQ[r.k] == null ? B.avg.whac[r.k] : B.avg.whacQ[r.k], r.fmt) + '</td><td>' + fmt(B.avg.team[r.k], r.fmt) + '</td><td>' + (me.qual ? ord(r.r.naia_rank) + ' of ' + B.n.naia.toLocaleString() : '—') + '</td><td>' + (me.qual ? ord(r.r.whac_rank) + ' of ' + B.n.whac : '—') + '</td></tr>').join('') +
+      '</tbody></table></div><p class="bn-src">Green means he meets that average. Every average counts only pitchers with ' + B.min_ip + '+ innings: ' + B.lv.all.n.toLocaleString() + ' in the NAIA, ' + B.lv.po.n + ' on the ' + B.lv_n.po + ' teams that made the 2026 national tournament and ' + B.lv.ws.n + ' on the ' + B.lv_n.ws + ' World Series teams. Official lines from the NAIA stats site.</p></details>';
   });
+
+  // the same three averages inside each stat tile on the Overview
+  const TILE = { era: 'era', fip: 'fip', k_pct: 'k_pct', bb_pct: 'bb_pct', kbb: 'kbb', avg: 'avg' };
+  function tiles() {
+    const v = document.querySelector('#v-staff .lab-panel[data-panel="overview"]'); if (!v || !window.hmPitcher) return; const L = levels(window.hmPitcher());
+    v.querySelectorAll('.hm-tile').forEach((t) => {
+      const l = t.querySelector('.lab'), r = L && l && L.by[TILE[l.dataset.term]]; let e = t.querySelector('.lv'); if (!r) { if (e) e.remove(); return; }
+      if (!e) { e = document.createElement('div'); e.className = 'lv'; t.appendChild(e); }
+      const h = '<p class="lv-tier t' + r.t + '">' + TIER[r.t] + '</p><dl>' + LV.map(([, s], i) => '<div class="' + (r.met[i] ? 'met' : 'not') + '"><dt>' + s + '</dt><dd>' + fmt(r.lv[i], r.fmt) + '</dd></div>').join('') + '</dl>' + (l.dataset.term === 'avg' ? '<p class="lv-n">Batting average only</p>' : '');
+      if (e._h !== h) { e.innerHTML = h; e._h = h; }
+    });
+  }
+  document.addEventListener('lab:rendered', tiles); dash.onData(() => setTimeout(tiles, 0));
 })();

@@ -42,15 +42,15 @@
       if (view === 'v-team') { const t = row0('h_team'); return t && Object.assign({}, t, { pa_off: 1969, pa_syn: t.pa }); }
       const h = find('h_hitters', (r) => r.hitter === window.hmPitcher()); return h || null;
     }
-    const who = view === 'v-hector' ? 'Montilla, H.' : window.hmPitcher();
+    const who = window.hmPitcher();
     const s = find('staff_pitchers', (r) => r.pitcher === who); if (!s) return null;
     const base = Object.assign({}, s);
     const z = find('adv_discipline', (r) => r.pitcher === who && /^all/i.test(r.grid)); if (z) base.located = z.located;
-    const over = view === 'v-hector' ? row0('season') : view === 'v-deep' && window.labDeep && window.labDeep[who] ? window.labDeep[who].season : null;
+    const over = view === 'v-deep' && window.labDeep && window.labDeep[who] ? window.labDeep[who].season : null;
     if (over) ['pitches', 'pa', 'ab', 'bip', 'located', 'two_strike'].forEach((k) => { if (over[k] !== undefined) base[k] = over[k]; });
     return base;
   }
-  const PLAYER = HITTING ? ['v-staff', 'v-deep'] : ['v-staff', 'v-deep', 'v-hector'];
+  const PLAYER = HITTING ? ['v-staff', 'v-deep'] : ['v-staff', 'v-deep'];
   function context(node) {
     const v = node.closest('.hm-view'), id = v ? v.id : '', bench = !!node.closest('[data-draw="bench"], [data-draw="hbench"]');
     const t = node.closest('table'), solo = (PLAYER.includes(id) || id === 'v-team') && !(t && /Staff/.test(t.dataset.only || ''));
@@ -78,7 +78,9 @@
     if (s) out.push(['Sample', s + (sp[3] ? '. Needs about ' + n0(sp[3]) + ': ' + t[0].toLowerCase() + '.' : '.') + (cx.table ? ' That is the season total; each row has its own count.' : '')]);
     else if (cx.table) out.push(['Sample', 'Each row has its own count.' + (sp[3] ? ' This stat needs about ' + n0(sp[3]) + ' ' + sp[2] + '.' : '')]);
     out.push(['Source', sp[0] === CALC ? 'Worked out by the Lab from the sources on the sources page' : LONG[sp[0]]]);
-    if (sp[4]) {
+    const lv = !HITTING && window.labLevels && cx.solo && window.labLevels(window.hmPitcher()), L = lv && lv.by[{ whiff: 0, avg: 'avg', free_pass_pct: 'fp_pct', k_minus_bb: 'kbb_pct', hr: 'hr_pct' }[term] || term];
+    if (L) { const f = (v) => window.hmFmt(v, L.fmt); out.push(['NAIA avg', f(L.lv[0]) + ', pitchers with ' + b.min_ip + '+ innings']); out.push(['Playoff teams', f(L.lv[1])]); out.push(['World Series', f(L.lv[2])]); }
+    else if (sp[4]) {
       out.push(['NAIA avg', window.hmFmt(b[sp[4]], sp[5]) + (HITTING ? ', all ' + n0(b.h_n) + ' hitters, no minimum' : sp[4] === 'woba' ? ', every NAIA team' : ', all ' + n0(b.n_naia) + ' pitchers, no minimum')]);
       if (!HITTING && sp[4] !== 'woba') out.push(['Qualified', cx.bench ? b.min_ip + ' IP to be ranked (Lab rule). Official-style minimum is ' + b.ip_off + '.' : 'Ranks need ' + b.min_ip + ' IP' + (c ? '; he has ' + c.ip : '') + '. Official-style minimum is ' + b.ip_off + '.']);
     }
@@ -102,7 +104,7 @@
     'v-team': txt('1,969 plate appearances · Official stats and Synergy', 'Synergy charted 1,905 of them. NAIA averages include every hitter, no minimum.'),
     'v-compare': txt('Everyone is listed, no minimum · Official stats and Synergy', 'Hitters under 60 PA are marked as small samples.'),
     'v-lost': txt('Official 2026 stats', 'Who is leaving goes by 2026 class year until the new roster is posted.'),
-    'v-opp27': txt('NAIA stats site (2026) and team roster pages', 'Rosters read Dec 24, 2026.'),
+    'v-opp27': txt('NAIA stats site (2026) and team roster pages', 'Rosters read Dec 26, 2026. Players who left also come from the WHAC 2027 page and from what coaches change on this page.'),
     'v-outlook': txt('Lab estimates from official 2026 stats', 'Small samples are pulled hard toward the average.'),
     'v-opp': txt('Synergy, Cleary games only', 'Most teams were faced a few times, so read these as first looks.')
   } : {
@@ -111,10 +113,9 @@
     's-counts': syn(), 'a-put': [(c) => n0(c.two_strike) + ' two-strike pitches · Synergy', EACH], 'a-11': syn(), 'a-pred': syn(), 's-platoon': syn(), 's-situations': syn(),
     'a-comp': txt('Opponents: NAIA stats site, full season · Results: Synergy', EACH), 's-games': [(c) => n0(c.app) + ' official games · Synergy', 'One game is never enough to judge a pitcher.'], 'a-stam': syn(), 'a-trend': syn('Early months are thin for most relievers.'),
     'v-deep': ['d-', (c) => n0(c.pa) + ' batters · ' + n0(c.pitches) + ' pitches · Synergy, Dec 22 export', 'Greyed numbers rest on fewer than 30.'],
-    'v-hector': ['', (c) => n0(c.pa) + ' batters · ' + n0(c.pitches) + ' pitches · Synergy, Nov 27', 'ERA, FIP and strand rate use his official line: ' + '37.2 IP, 174 batters.'],
     'v-compare': txt('Everyone is listed, no minimum · Official stats and Synergy', 'Pitchers under 60 batters are marked as small samples.'),
     'v-lost': txt('Official 2026 stats', 'Who is leaving goes by 2026 class year.'),
-    'v-opp27': txt('NAIA stats site (2026) and team roster pages', 'Rosters read Dec 24, 2026.'),
+    'v-opp27': txt('NAIA stats site (2026) and team roster pages', 'Rosters read Dec 26, 2026. Players who left also come from the WHAC 2027 page and from what coaches change on this page.'),
     'v-outlook': txt('Lab estimates from official 2026 stats', 'Small samples are pulled hard toward the NAIA average.'),
     'v-opp': txt('Opponent strength: NAIA stats site · Results vs Cleary: Synergy', 'UC Clermont has no season stats. Wright State-Lake and Rochester Christian are partly estimated.')
   };
@@ -141,7 +142,7 @@
     $$('.hm-tile .lab[data-term], .bn-lab [data-term]').forEach((node) => {
       const host = node.closest('.hm-tile, .bn-lab'); let tag = host.querySelector('.src-tag');
       if (!tag) { tag = document.createElement('small'); tag.className = 'src-tag'; host.appendChild(tag); }
-      const cx = context(node), sp = spec(node, window.hmTermOf(node), cx), c = cx.solo ? C(cx.bench && cx.id === 'v-hector' ? 'v-hector' : cx.id) : null, s = sampleText(c, sp), t = trust(c, sp);
+      const cx = context(node), sp = spec(node, window.hmTermOf(node), cx), c = cx.solo ? C(cx.id) : null, s = sampleText(c, sp), t = trust(c, sp);
       tag.replaceChildren(document.createTextNode(cx.bench ? s || '' : [s, sp[0]].filter(Boolean).join(' · ')));
       if (t) { const b = document.createElement('b'); b.className = t[1]; b.textContent = t[0]; tag.append(' ', b); }
     });

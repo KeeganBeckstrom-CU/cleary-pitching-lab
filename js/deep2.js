@@ -1,5 +1,5 @@
 // ---------- Deep dive for every pitcher (data/deep.json, built by tools/build_deep.py from the Synergy export)
-// Follows the same picked pitcher as the Pitchers page. Hector also keeps his hand-written page (#v-hector).
+// Follows the same picked pitcher as the Pitchers page. Rule (Keegan, Dec 26, 2026): only what the main report does not show, and the same layout for every pitcher.
 (function () {
   const view = document.getElementById('v-deep');
   if (!view) return;
@@ -20,13 +20,6 @@
     }).join('') + '</tr>').join('');
     return '<div class="hm-tw dp-tw' + (o.cls ? ' ' + o.cls : '') + '"><table><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>';
   }
-  const tile = (lab, big, note, term) => '<div class="hm-tile"><div class="lab"' + (term ? ' data-term="' + term + '"' : '') + '>' + esc(lab) + '</div><div class="big">' + big + '</div><div class="note">' + note + '</div></div>';
-  const bars = (rows, fmt, unit) => {
-    const max = Math.max(...rows.map((r) => +r.v || 0)) || 1;
-    return '<div class="dd-bars dp-bars">' + rows.map((r) => '<div class="dd-row' + (r.on ? ' on' : '') + '"><span>' + esc(r.lab) +
-      (r.n != null ? ' <small class="dd-n' + (r.n < 30 ? ' thin' : '') + '">' + r.n + ' ' + (r.unit || unit) + '</small>' : '') + '</span><b>' + F(r.v, fmt) +
-      '</b><i><i style="width:' + (100 * (+r.v || 0) / max) + '%"></i></i></div>').join('') + '</div>';
-  };
   const li = (it) => '<li><a href="#' + it.go + '"><b>' + esc(it.t) + '</b><span>' + it.s + '</span></a></li>';
   const vol = (n, u) => '<small class="dd-n' + (n < 30 ? ' thin' : '') + '">' + n + ' ' + u + '</small>';
 
@@ -37,36 +30,36 @@
     const pa = S.pa || 0;
     const kd = S.k_pct - NAIA.k_pct;
     if (pa >= 20) {
-      if (kd >= 3) add(good, kd / 4, 'Misses bats', F(S.k_pct, 'pct') + ' of batters struck out (NAIA ' + F(NAIA.k_pct, 'pct') + ') ' + vol(pa, 'batters'), 'd-summary');
-      if (kd <= -4) add(bad, -kd / 4, 'Not many strikeouts', F(S.k_pct, 'pct') + ' strikeout rate (NAIA ' + F(NAIA.k_pct, 'pct') + ') ' + vol(pa, 'batters'), 'd-summary');
+      if (kd >= 3) add(good, kd / 4, 'Misses bats', F(S.k_pct, 'pct') + ' of batters struck out (NAIA ' + F(NAIA.k_pct, 'pct') + ') ' + vol(pa, 'batters'), 's-bench');
+      if (kd <= -4) add(bad, -kd / 4, 'Not many strikeouts', F(S.k_pct, 'pct') + ' strikeout rate (NAIA ' + F(NAIA.k_pct, 'pct') + ') ' + vol(pa, 'batters'), 's-bench');
       const bd = S.bb_pct - NAIA.bb_pct;
-      if (bd <= -3) add(good, -bd / 3, 'Limits walks', F(S.bb_pct, 'pct') + ' walk rate (NAIA ' + F(NAIA.bb_pct, 'pct') + ') ' + vol(pa, 'batters'), 'd-freebases');
-      if (bd >= 2) add(bad, bd / 3, 'Too many walks', F(S.bb_pct, 'pct') + ' walk rate (NAIA ' + F(NAIA.bb_pct, 'pct') + ') ' + vol(pa, 'batters'), 'd-freebases');
+      if (bd <= -3) add(good, -bd / 3, 'Limits walks', F(S.bb_pct, 'pct') + ' walk rate (NAIA ' + F(NAIA.bb_pct, 'pct') + ') ' + vol(pa, 'batters'), 'd-situations');
+      if (bd >= 2) add(bad, bd / 3, 'Too many walks', F(S.bb_pct, 'pct') + ' walk rate (NAIA ' + F(NAIA.bb_pct, 'pct') + ') ' + vol(pa, 'batters'), 'd-situations');
       const hd = S.hbp_pct - NAIA.hbp_pct;
-      if (hd >= 1.5) add(bad, hd / 2, 'Hits too many batters', S.hbp + ' hit by pitch, ' + F(S.hbp_pct, 'pct') + ' (NAIA ' + F(NAIA.hbp_pct, 'pct') + ') ' + vol(pa, 'batters'), 'd-freebases');
-      if (S.hr === 0 && pa >= 50) add(good, 1.5, 'Keeps it in the park', 'No home runs in ' + pa + ' batters', 'd-summary');
-      else if (S.hr / pa * 100 >= 3.5) add(bad, 1.5, 'Home runs', S.hr + ' allowed in ' + pa + ' batters', 'd-summary');
+      if (hd >= 1.5) add(bad, hd / 2, 'Hits too many batters', S.hbp + ' hit by pitch, ' + F(S.hbp_pct, 'pct') + ' (NAIA ' + F(NAIA.hbp_pct, 'pct') + ') ' + vol(pa, 'batters'), 'd-situations');
+      if (S.hr === 0 && pa >= 50) add(good, 1.5, 'Keeps it in the park', 'No home runs in ' + pa + ' batters', 's-bench');
+      else if (S.hr / pa * 100 >= 3.5) add(bad, 1.5, 'Home runs', S.hr + ' allowed in ' + pa + ' batters', 's-bench');
     }
     if (S.bip >= 20) {
       const g = S.gb_pct - T.gb_pct;
-      if (g >= 6) add(good, g / 6, 'Keeps the ball on the ground', F(S.gb_pct, 'pct') + ' ground balls (staff ' + F(T.gb_pct, 'pct') + ') ' + vol(S.bip, 'balls in play'), 'd-summary');
-      if (g <= -8) add(bad, -g / 8, 'Balls in the air', F(S.gb_pct, 'pct') + ' ground balls (staff ' + F(T.gb_pct, 'pct') + ') ' + vol(S.bip, 'balls in play'), 'd-summary');
+      if (g >= 6) add(good, g / 6, 'Keeps the ball on the ground', F(S.gb_pct, 'pct') + ' ground balls (staff ' + F(T.gb_pct, 'pct') + ') ' + vol(S.bip, 'balls in play'), 's-bench');
+      if (g <= -8) add(bad, -g / 8, 'Balls in the air', F(S.gb_pct, 'pct') + ' ground balls (staff ' + F(T.gb_pct, 'pct') + ') ' + vol(S.bip, 'balls in play'), 's-bench');
     }
     if (S.swing >= 40) {
       const w = S.whiff_pct - T.whiff_pct;
-      if (w >= 4) add(good, w / 4, 'Swing-and-miss stuff', F(S.whiff_pct, 'pct') + ' of swings miss (staff ' + F(T.whiff_pct, 'pct') + ') ' + vol(S.swing, 'swings'), 'd-arsenal');
-      if (w <= -5) add(bad, -w / 5, 'Hitters make contact', F(S.whiff_pct, 'pct') + ' of swings miss (staff ' + F(T.whiff_pct, 'pct') + ') ' + vol(S.swing, 'swings'), 'd-arsenal');
+      if (w >= 4) add(good, w / 4, 'Swing-and-miss stuff', F(S.whiff_pct, 'pct') + ' of swings miss (staff ' + F(T.whiff_pct, 'pct') + ') ' + vol(S.swing, 'swings'), 's-arsenal');
+      if (w <= -5) add(bad, -w / 5, 'Hitters make contact', F(S.whiff_pct, 'pct') + ' of swings miss (staff ' + F(T.whiff_pct, 'pct') + ') ' + vol(S.swing, 'swings'), 's-arsenal');
     }
     if (S.oz >= 40) {
       const c = S.chase_pct - T.chase_pct;
-      if (c >= 4) add(good, c / 4, 'Gets chases', F(S.chase_pct, 'pct') + ' of pitches off the plate swung at (staff ' + F(T.chase_pct, 'pct') + ') ' + vol(S.oz, 'pitches'), 'd-location');
-      if (c <= -5) add(bad, -c / 5, 'Hitters lay off', F(S.chase_pct, 'pct') + ' chase rate (staff ' + F(T.chase_pct, 'pct') + ') ' + vol(S.oz, 'pitches'), 'd-location');
+      if (c >= 4) add(good, c / 4, 'Gets chases', F(S.chase_pct, 'pct') + ' of pitches off the plate swung at (staff ' + F(T.chase_pct, 'pct') + ') ' + vol(S.oz, 'pitches'), 's-location');
+      if (c <= -5) add(bad, -c / 5, 'Hitters lay off', F(S.chase_pct, 'pct') + ' chase rate (staff ' + F(T.chase_pct, 'pct') + ') ' + vol(S.oz, 'pitches'), 's-location');
     }
     const L = (i) => d.leverage[i];
     if (L(0).den >= 15) {
       const f = L(0).value - L(0).benchmark;
-      if (f >= 4) add(good, f / 4, 'Gets strike one', F(L(0).value, 'pct') + ' first-pitch strikes (target ' + L(0).benchmark + '%) ' + vol(L(0).den, 'batters'), 'd-counts');
-      if (f <= -5) add(bad, -f / 4, 'Falls behind 1-0', F(L(0).value, 'pct') + ' first-pitch strikes (target ' + L(0).benchmark + '%) ' + vol(L(0).den, 'batters'), 'd-counts');
+      if (f >= 4) add(good, f / 4, 'Gets strike one', F(L(0).value, 'pct') + ' first-pitch strikes (target ' + L(0).benchmark + '%) ' + vol(L(0).den, 'batters'), 's-counts');
+      if (f <= -5) add(bad, -f / 4, 'Falls behind 1-0', F(L(0).value, 'pct') + ' first-pitch strikes (target ' + L(0).benchmark + '%) ' + vol(L(0).den, 'batters'), 's-counts');
     }
     if (L(8).den >= 15) {
       const f = L(8).value - L(8).benchmark;
@@ -75,36 +68,36 @@
     }
     if (S.pitches >= 60) {
       const s = S.strike_pct - 63;
-      if (s >= 3) add(good, s / 3, 'Pounds the zone', F(S.strike_pct, 'pct') + ' strikes (target 63%) ' + vol(S.pitches, 'pitches'), 'd-counts');
-      if (s <= -4) add(bad, -s / 3, 'Strike throwing', F(S.strike_pct, 'pct') + ' strikes (target 63%) ' + vol(S.pitches, 'pitches'), 'd-counts');
+      if (s >= 3) add(good, s / 3, 'Pounds the zone', F(S.strike_pct, 'pct') + ' strikes (target 63%) ' + vol(S.pitches, 'pitches'), 's-counts');
+      if (s <= -4) add(bad, -s / 3, 'Strike throwing', F(S.strike_pct, 'pct') + ' strikes (target 63%) ' + vol(S.pitches, 'pitches'), 's-counts');
     }
     // best and worst pitch
     const ars = d.arsenal.filter((a) => a.swing >= 30 && a.pitch !== 'Fastball');
     const best = ars.slice().sort((a, b) => b.whiff_pct - a.whiff_pct)[0];
-    if (best && best.whiff_pct >= 33) add(good, (best.whiff_pct - T.whiff_pct) / 6, best.pitch + ' gets misses', F(best.whiff_pct, 'pct') + ' of swings miss ' + vol(best.swing, 'swings'), 'd-arsenal');
-    d.arsenal.filter((a) => a.n >= 40 && a.strike_pct < 54).forEach((a) => add(bad, (58 - a.strike_pct) / 3, a.pitch + ' strikes', 'Only ' + F(a.strike_pct, 'pct') + ' strikes ' + vol(a.n, 'pitches'), 'd-arsenal'));
+    if (best && best.whiff_pct >= 33) add(good, (best.whiff_pct - T.whiff_pct) / 6, best.pitch + ' gets misses', F(best.whiff_pct, 'pct') + ' of swings miss ' + vol(best.swing, 'swings'), 's-arsenal');
+    d.arsenal.filter((a) => a.n >= 40 && a.strike_pct < 54).forEach((a) => add(bad, (58 - a.strike_pct) / 3, a.pitch + ' strikes', 'Only ' + F(a.strike_pct, 'pct') + ' strikes ' + vol(a.n, 'pitches'), 's-arsenal'));
     // platoon gap
     const [l, r] = d.platoon;
     if (l.ab >= 15 && r.ab >= 15 && l.avg != null && r.avg != null) {
       const gap = l.avg - r.avg;
       if (Math.abs(gap) >= 0.07) {
         const [hi, lo, hs, ls] = gap > 0 ? [l, r, 'Lefties', 'righties'] : [r, l, 'Righties', 'lefties'];
-        add(bad, Math.abs(gap) * 20, hs + ' hit him', hs + ' ' + F(hi.avg, 'avg') + ', ' + ls + ' ' + F(lo.avg, 'avg') + ' ' + vol(hi.ab, 'at-bats'), 'd-platoon');
-        if (lo.avg <= 0.22) add(good, 1.2, 'Shuts down ' + ls, ls[0].toUpperCase() + ls.slice(1) + ' hit ' + F(lo.avg, 'avg') + ' ' + vol(lo.ab, 'at-bats'), 'd-platoon');
+        add(bad, Math.abs(gap) * 20, hs + ' hit him', hs + ' ' + F(hi.avg, 'avg') + ', ' + ls + ' ' + F(lo.avg, 'avg') + ' ' + vol(hi.ab, 'at-bats'), 's-platoon');
+        if (lo.avg <= 0.22) add(good, 1.2, 'Shuts down ' + ls, ls[0].toUpperCase() + ls.slice(1) + ' hit ' + F(lo.avg, 'avg') + ' ' + vol(lo.ab, 'at-bats'), 's-platoon');
       }
     }
     // fade
     const e = d.situations[6], m = d.situations[7];
-    if (e.pa >= 25 && m.pa >= 20 && e.k_pct - m.k_pct >= 8) add(bad, (e.k_pct - m.k_pct) / 8, 'Fades later in games', 'Strikeouts ' + F(e.k_pct, 'pct') + ' in innings 1-3, ' + F(m.k_pct, 'pct') + ' in 4-6 ' + vol(m.pa, 'batters'), 'd-situations');
+    if (e.pa >= 25 && m.pa >= 20 && e.k_pct - m.k_pct >= 8) add(bad, (e.k_pct - m.k_pct) / 8, 'Fades later in games', 'Strikeouts ' + F(e.k_pct, 'pct') + ' in innings 1-3, ' + F(m.k_pct, 'pct') + ' in 4-6 ' + vol(m.pa, 'batters'), 's-situations');
     // predictable when behind
-    if (L(10).den >= 15 && L(10).value >= 88) add(bad, 0.8, 'Predictable when behind', F(L(10).value, 'pct') + " fastballs in 2-0, 2-1, 3-0 and 3-1 " + vol(L(10).den, 'pitches'), 'd-counts');
+    if (L(10).den >= 15 && L(10).value >= 88) add(bad, 0.8, 'Predictable when behind', F(L(10).value, 'pct') + " fastballs in 2-0, 2-1, 3-0 and 3-1 " + vol(L(10).den, 'pitches'), 'a-pred');
     if (!good.length && pa >= 15) {
       // nothing clearly above average: name the part of his game closest to it
-      const opts = [['Strikeouts', S.k_pct - NAIA.k_pct, F(S.k_pct, 'pct') + ' strikeout rate (NAIA ' + F(NAIA.k_pct, 'pct') + ')', 'd-summary'],
-        ['Walks', NAIA.bb_pct - S.bb_pct, F(S.bb_pct, 'pct') + ' walk rate (NAIA ' + F(NAIA.bb_pct, 'pct') + ')', 'd-freebases'],
-        ['Ground balls', S.gb_pct - T.gb_pct, F(S.gb_pct, 'pct') + ' ground balls (staff ' + F(T.gb_pct, 'pct') + ')', 'd-summary'],
-        ['Swing and miss', S.whiff_pct - T.whiff_pct, F(S.whiff_pct, 'pct') + ' whiffs (staff ' + F(T.whiff_pct, 'pct') + ')', 'd-arsenal'],
-        ['Chases', S.chase_pct - T.chase_pct, F(S.chase_pct, 'pct') + ' chase rate (staff ' + F(T.chase_pct, 'pct') + ')', 'd-location']].filter((o) => o[1] != null && !isNaN(o[1]));
+      const opts = [['Strikeouts', S.k_pct - NAIA.k_pct, F(S.k_pct, 'pct') + ' strikeout rate (NAIA ' + F(NAIA.k_pct, 'pct') + ')', 's-bench'],
+        ['Walks', NAIA.bb_pct - S.bb_pct, F(S.bb_pct, 'pct') + ' walk rate (NAIA ' + F(NAIA.bb_pct, 'pct') + ')', 'd-situations'],
+        ['Ground balls', S.gb_pct - T.gb_pct, F(S.gb_pct, 'pct') + ' ground balls (staff ' + F(T.gb_pct, 'pct') + ')', 's-bench'],
+        ['Swing and miss', S.whiff_pct - T.whiff_pct, F(S.whiff_pct, 'pct') + ' whiffs (staff ' + F(T.whiff_pct, 'pct') + ')', 's-arsenal'],
+        ['Chases', S.chase_pct - T.chase_pct, F(S.chase_pct, 'pct') + ' chase rate (staff ' + F(T.chase_pct, 'pct') + ')', 's-location']].filter((o) => o[1] != null && !isNaN(o[1]));
       const b = opts.sort((x, y) => y[1] - x[1])[0];
       if (b) add(good, 0, 'Best part of his game: ' + b[0].toLowerCase(), b[2] + ' ' + vol(pa, 'batters'), b[3]);
     }
@@ -112,21 +105,12 @@
     return { good: by(good), bad: by(bad) };
   }
 
-  function say(d, fx) {
-    const S = d.season, g = fx.good[0], b = fx.bad[0];
-    let t = '';
-    if (g) t += g.t.replace(/^./, (c) => c) + '. ';
-    if (b) t += 'What holds him back: ' + b.t.toLowerCase() + '. ';
-    t += S.pa + ' batters, ' + S.pitches + ' pitches charted in ' + S.g + ' games.';
-    return t;
-  }
-
   function render() {
     const bz = dash.data('basis');
     if (!D || view.hidden || bz.status !== 'ok') return;
     NAIA = Object.assign({ k_minus_bb: bz.data[0].kbb_pct }, bz.data[0]);
     const who = window.hmPitcher(), d = D[who], st = D._staff;
-    if (!d) { $('.dp-say').textContent = 'No Synergy pitches for this pitcher.'; return; }
+    $('.dp-body').hidden = !d; $('.dp-none').hidden = !!d; if (!d) return;
     const bio = d.bio || {}, S = d.season;
     $('.dp-name').textContent = (bio.num ? '#' + bio.num + ' ' : '') + (bio.name || who);
     $('.dp-meta').textContent = 'Deep dive · ' + [bio.throws, bio.year, bio.group === 'Returning' ? 'returning' : 'left after 2026'].filter(Boolean).join(' · ');
@@ -139,102 +123,71 @@
       sel.innerHTML = rows.map((r) => '<option value="' + esc(r.pitcher) + '">' + esc(r.label) + '</option>').join('');
       sel.value = who;
     }
-    $('.dp-hector').hidden = who !== 'Montilla, H.';
 
     // summary
     const fx = findings(d, st);
-    $('.dp-say').textContent = say(d, fx);
     const thin = $('.dp-thin');
     thin.hidden = S.pa >= 60;
     thin.className = 'dp-thin hm-note';
     thin.textContent = S.pa < 60 ? 'Small sample: ' + S.pa + ' batters. Read these as early signs, not settled numbers.' : '';
     $('.dp-good').innerHTML = fx.good.length ? fx.good.map(li).join('') : '<li class="none">Nothing clearly above average yet.</li>';
     $('.dp-bad').innerHTML = fx.bad.length ? fx.bad.map(li).join('') : '<li class="none">Nothing clearly below average.</li>';
-    const E = d.estimators || [];
-    $('.dp-season').innerHTML = '<div class="hm-tiles">' +
-      tile('Opponent AVG / OBP / SLG', F(S.avg, 'avg') + ' / ' + F(S.obp, 'avg') + ' / ' + F(S.slg, 'avg'), S.hr + ' HR · BABIP ' + F(S.babip, 'avg'), 'avg') +
-      tile('Strikeout rate', F(S.k_pct, 'pct'), S.k + ' K · NAIA ' + F(NAIA.k_pct, 'pct'), 'k_pct') +
-      tile('Walk rate', F(S.bb_pct, 'pct'), S.bb + ' BB · NAIA ' + F(NAIA.bb_pct, 'pct'), 'bb_pct') +
-      tile('Hit-by-pitch rate', F(S.hbp_pct, 'pct'), S.hbp + ' HBP · NAIA ' + F(NAIA.hbp_pct, 'pct'), 'hbp_pct') +
-      tile('Strikeout-to-walk ratio', F(S.k_bb, 'n2'), S.k + ' K, ' + S.bb + ' BB', 'kbb') +
-      tile('Strike %', F(S.strike_pct, 'pct'), 'First-pitch strike ' + F(S.fps_pct, 'pct'), 'strike_pct') +
-      tile('Whiff %', F(S.whiff_pct, 'pct'), 'CSW ' + F(S.csw_pct, 'pct'), 'whiff') +
-      tile('Chase %', F(S.chase_pct, 'pct'), 'Zone ' + F(S.zone_pct, 'pct'), 'chase') +
-      tile('Ground-ball %', F(S.gb_pct, 'pct'), 'Line drives ' + F(S.ld_pct, 'pct'), 'gb') +
-      E.map((e) => tile(e.stat, F(e.value, 'n2'), e.stat + '+ ' + F(e.plus, 'int') + ' · NAIA ' + F(e.naia, 'n2'), e.stat.toLowerCase())).join('') +
-      '</div>' + (d.official ? '<p class="hm-sub">Official line: ' + esc(d.official.ip) + ' IP, ' + d.official.k_off + ' K, ' + d.official.bb_off + ' BB, ' + d.official.hbp_off + ' HBP, ' + F(d.official.era, 'n2') + ' ERA. Synergy charted ' + S.pa + ' of his ' + (d.official.bf || '?') + ' batters.</p>' : '');
+    const run = (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1)), pc = (v) => F(v, 'pct'), av3 = (v) => F(v, 'avg'), low = (x) => x.toLowerCase();
+    const take = (sel, t) => { const el = $(sel); el.textContent = t || ''; el.hidden = !t; };      // one plain line on top of each part, only when the sample can carry it
+    const A = d.arsenal, MP = d.money_pitch, PR = d.pitch_results.filter((r) => r.pa), stP = (n) => (st.pitch_results || []).find((r) => r.pitch === n) || {};
 
-    // arsenal
-    const A = d.arsenal;
-    $('.dp-arsenal').innerHTML = table(A, [['pitch', 'Pitch'], ['n', 'Pitches', 'int'], ['usage_pct', 'Use', 'pct'], [(r) => r.velo, 'Velo', 'n1'], ['vmax', 'Max', 'n1'],
-      ['strike_pct', 'Strike %', 'pct', 'n'], ['zone_pct', 'Zone %', 'pct', 'located'], ['whiff_pct', 'Whiff %', 'pct', 'swing'], ['chase_pct', 'Chase %', 'pct'], ['csw_pct', 'CSW %', 'pct', 'n'],
-      ['gb_pct', 'GB %', 'pct', 'bip'], ['iz_avg', 'AVG in zone', 'avg']]) +
-      '<div class="hm-grid2"><div class="hm-card"><h4>Whiff % by pitch</h4>' + bars(A.map((a) => ({ lab: a.pitch, v: a.whiff_pct, n: a.swing })), 'pct', 'swings') +
-      '</div><div class="hm-card"><h4>Strike % by pitch</h4>' + bars(A.map((a) => ({ lab: a.pitch, v: a.strike_pct, n: a.n })), 'pct', 'pitches') + '</div></div>' +
-      '<h3 class="dd-foldh">Results when the at-bat ended on it</h3>' +
-      table(d.pitch_results, [['pitch', 'Pitch'], ['pa', 'Batters', 'int'], ['k', 'K', 'int'], ['bb', 'BB', 'int'], ['hbp', 'HBP', 'int'], ['h', 'H', 'int'], ['avg', 'AVG', 'avg', 'ab'], ['slg', 'SLG', 'avg', 'ab'], ['woba', 'wOBA', 'avg', 'pa'], ['two_strike', '2-strike pitches', 'int'], ['putaway_pct', 'Put-away %', 'pct', 'two_strike']]) +
-      (d.money_pitch.length ? '<h3 class="dd-foldh">Money-pitch check</h3><p class="hm-sub">A pitch passes a test for each of: chase 25%+, in the zone 40%+, swinging strike 11%+.</p>' +
-      table(d.money_pitch, [['pitch', 'Pitch'], ['n', 'Pitches', 'int'], ['chase_pct', 'Chase %', 'pct'], ['zone_pct', 'Zone %', 'pct'], ['swstr_pct', 'Swinging strike %', 'pct'], ['grade', 'Passes']]) : '') +
-      (d.velo_bands.length ? '<h3 class="dd-foldh">Fastball velocity bands</h3><p class="hm-sub">His fastballs split at his own middle velocity.</p>' +
-      table(d.velo_bands, [['label', 'Band'], ['pitches', 'Pitches', 'int'], ['velo', 'Avg', 'n1'], ['strike_pct', 'Strike %', 'pct', 'pitches'], ['whiff_pct', 'Whiff %', 'pct'], ['avg', 'AVG', 'avg']]) : '');
+    // ---- pitches
+    const big = PR.filter((r) => r.pa >= 25).sort((x, y) => x.woba - y.woba);
+    take('.dp-t-end', big.length > 1 ? 'Best way to end an at-bat: his ' + low(big[0].pitch) + ' (' + av3(big[0].woba) + ' wOBA). Toughest: his ' + low(big[big.length - 1].pitch) + ' (' + av3(big[big.length - 1].woba) + ').' : '');
+    $('.dp-end').innerHTML = table(PR.map((r) => Object.assign({ _s: stP(r.pitch).woba }, r)), [['pitch', 'Pitch'], ['pa', 'Batters', 'int'], ['woba', 'wOBA', 'avg', 'pa'], ['_s', 'Staff wOBA', 'avg'], ['free_pass_pct', 'Walked or hit', 'pct', 'pa']]);
+    const MISS = (r) => [['chase', (r.chase_pct || 0) >= 25], ['zone', (r.zone_pct || 0) >= 40], ['swinging strike', (r.swstr_pct || 0) >= 11]].filter((x) => !x[1]).map((x) => x[0]).join(', ') || 'Nothing';
+    const mb = MP.filter((r) => r.n >= 40).sort((x, y) => y.passes - x.passes || y.swstr_pct - x.swstr_pct)[0];
+    take('.dp-t-money', mb ? (mb.passes === 3 ? 'His ' + low(mb.pitch) + ' passes all three.' : 'No pitch passes all three.' + (mb.passes === 2 ? ' His ' + low(mb.pitch) + ' is closest, with 2.' : '')) : '');
+    $('.dp-money').innerHTML = MP.length ? table(MP, [['pitch', 'Pitch'], ['swstr_pct', 'Swinging strikes', 'pct', 'n'], [(r) => r.grade + (r.passes === 3 ? '' : ', short on ' + MISS(r)), 'Passes']]) : '<p class="hm-sub">Not enough pitches to grade.</p>';
+    const HP = A.map((x) => x.pitch).filter((q) => d.heights.filter((r) => r.pitch === q).reduce((o, r) => o + r.pitches, 0) >= 15), drawH = (q) => {
+      const R = d.heights.filter((r) => r.pitch === q).map((r) => Object.assign({ _s: ((st.heights || []).find((x) => x.pitch === q && x.label === r.label) || {}).whiff_pct }, r));
+      $('.dp-high').innerHTML = seg('Pitch', HP.map((x) => [x, x]), q) + table(R, [['label', 'How high'], ['pitches', 'Pitches', 'int'], ['swing_pct', 'Swing %', 'pct', 'pitches'], ['whiff_pct', 'Whiff %', 'pct', 'swing'], ['_s', 'Staff whiff %', 'pct'], ['k', 'K', 'int'], ['h', 'H', 'int'], ['avg', 'AVG', 'avg', 'ab']]);
+      const g = R.filter((r) => r.swing >= 20).sort((x, y) => y.whiff_pct - x.whiff_pct), lo = g[g.length - 1];
+      take('.dp-t-high', g.length > 1 && g[0].whiff_pct - lo.whiff_pct >= 8 ? q + ': most misses ' + WHERE[g[0].label] + ' (' + pc(g[0].whiff_pct) + '), fewest ' + WHERE[lo.label] + ' (' + pc(lo.whiff_pct) + ').' : '');
+    };
+    const WHERE = { 'Above the zone': 'above the zone', 'Top third': 'in the top third', 'Middle third': 'in the middle third', 'Bottom third': 'in the bottom third', 'Below the zone': 'below the zone' };
+    const seg = (lab, L, cur) => '<div class="pm-seg" role="group" aria-label="' + lab + '">' + L.map(([v, t]) => '<button type="button" data-v="' + esc(v) + '" aria-pressed="' + (v === cur) + '">' + esc(t) + '</button>').join('') + '</div>';
+    if (HP.length) drawH(HP[0]); else { $('.dp-high').innerHTML = '<p class="hm-sub">Not enough pitches with a location.</p>'; take('.dp-t-high', ''); }
+    $('.dp-high').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) { drawH(b.dataset.v); $('.dp-high [aria-pressed="true"]').focus({ preventScroll: true }); } };
+    const SD = d.pitch_side.filter((r) => r.L_n + r.R_n >= 8), gp = SD.filter((r) => r.L_n >= 30 && r.R_n >= 30).map((r) => [r, r.L_strike - r.R_strike]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]))[0];
+    take('.dp-t-side', gp && Math.abs(gp[1]) >= 6 ? 'His ' + low(gp[0].pitch) + ' is a strike more often to ' + (gp[1] > 0 ? 'lefties' : 'righties') + ': ' + pc(gp[1] > 0 ? gp[0].L_strike : gp[0].R_strike) + ' against ' + pc(gp[1] > 0 ? gp[0].R_strike : gp[0].L_strike) + ' to ' + (gp[1] > 0 ? 'righties' : 'lefties') + '.' : '');
+    $('.dp-side').innerHTML = table(SD, [['pitch', 'Pitch'], ['L_strike', 'Strikes, L', 'pct', 'L_n'], ['R_strike', 'Strikes, R', 'pct', 'R_n'], ['L_avg', 'AVG, L', 'avg', 'L_ab'], ['R_avg', 'AVG, R', 'avg', 'R_ab']]);
+    const V = d.velo_bands, vg = V.length === 2 && V[0].whiff_pct != null && V[1].whiff_pct != null ? V[0].whiff_pct - V[1].whiff_pct : null;
+    take('.dp-t-velo', vg == null || Math.min(V[0].pitches, V[1].pitches) < 80 ? '' : Math.abs(vg) < 7 ? 'Throwing harder did not change his misses much.' : 'His ' + (vg > 0 ? 'harder' : 'slower') + ' fastballs got more misses: ' + pc(Math.max(V[0].whiff_pct, V[1].whiff_pct)) + ' against ' + pc(Math.min(V[0].whiff_pct, V[1].whiff_pct)) + '.');
+    $('.dp-speed').innerHTML = V.length ? table(V, [['label', 'Fastballs'], ['pitches', 'Pitches', 'int'], ['strike_pct', 'Strike %', 'pct', 'pitches'], ['whiff_pct', 'Whiff %', 'pct'], ['pa', 'Batters', 'int'], ['k', 'K', 'int'], ['avg', 'AVG', 'avg']]) : '<p class="hm-sub">Fewer than 30 fastballs with a speed.</p>';
+    const G = d.gamelog.filter((g) => g.pitches >= 8), hasC = G.some((g) => g.ch_pct);
+    $('.dp-mix').innerHTML = table(G.slice().reverse(), [[(g) => (+g.date.slice(5, 7)) + '/' + (+g.date.slice(8)) + ' ' + g.opp, 'Game'], ['fb_pct', 'Fastball', 'pct', 'pitches'], ['brk_pct', 'Breaking', 'pct', 'pitches']].concat(hasC ? [['ch_pct', 'Change / cut', 'pct', 'pitches']] : []));
 
-    // location
-    const az = d.attack_zones;
-    $('.dp-location').innerHTML = '<h3 class="dd-foldh">Attack zones</h3><p class="hm-sub">Heart = middle-middle. Shadow = the edges, in or just out of the zone. Chase/waste = well off the plate.</p>' +
-      table(az, [['grid', 'Pitches'], ['located', 'Located', 'int'], ['heart_pct', 'Heart', 'pct', 'located'], ['shadow_pct', 'Shadow', 'pct', 'located'], ['chase_waste_pct', 'Chase / waste', 'pct', 'located']]) +
-      '<h3 class="dd-foldh">Up, down, in and out</h3>' +
-      table(d.locations, [['label', 'Where'], ['pitches', 'Pitches', 'int'], ['swing_pct', 'Swing %', 'pct', 'pitches'], ['whiff_pct', 'Whiff %', 'pct', 'swing'], ['k', 'K', 'int'], ['h', 'H', 'int'], ['avg', 'AVG', 'avg']]);
+    // ---- counts
+    const GO = [[1, 'One of the first two pitches is a strike'], [2, '0-1 becomes 0-2'], [8, 'Two strikes becomes an out'], [11, 'Walks that came on a full count']];
+    const off = GO.slice(0, 3).map(([i, t]) => [t, d.leverage[i]]).filter((x) => x[1].den >= 15).sort((x, y) => (x[1].value - x[1].benchmark) - (y[1].value - y[1].benchmark));
+    take('.dp-t-goal', off.length && S.pa >= 60 ? (off[0][1].value >= off[0][1].benchmark ? 'He met every goal.' : 'Furthest from the goal: ' + low(off[0][0]) + ', ' + pc(off[0][1].value) + ' against a goal of ' + off[0][1].benchmark + '%.') : '');
+    $('.dp-goals').innerHTML = '<div class="hm-tw dp-tw"><table><thead><tr><th>Count</th><th class="n">Him</th><th class="n">Goal</th><th class="n">Staff</th></tr></thead><tbody>' + GO.map(([i, t]) => { const x = d.leverage[i], ok = x.benchmark != null && x.den >= 15 ? (x.value >= x.benchmark ? ' up' : ' dn') : ''; return '<tr><td>' + esc(t) + ' ' + vol(x.den, i === 11 ? 'walks' : 'times') + '</td><td class="n dp-tr' + ok + '"><b>' + pc(x.value) + '</b></td><td class="n">' + (x.benchmark != null ? x.benchmark + '%' : '—') + '</td><td class="n">' + pc(st.leverage[i].value) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    const CR = d.count_runs, cr = CR.filter((r) => S.pa >= 60 && r.pitches >= 15).sort((x, y) => y.runs - x.runs), mx = Math.max(...CR.map((r) => Math.abs(r.runs)), 0.1);
+    take('.dp-t-runs', cr.length > 1 && cr[cr.length - 1].runs < 0 ? 'Costliest count: ' + cr[cr.length - 1].count + ' (' + run(cr[cr.length - 1].runs) + ' runs).' + (cr[0].runs > 0 ? ' Best: ' + cr[0].count + ' (' + run(cr[0].runs) + ').' : '') : cr.length > 1 ? 'Best count: ' + cr[0].count + ' (' + run(cr[0].runs) + ' runs).' : '');
+    $('.dp-runs').innerHTML = '<div class="hm-card dv">' + CR.map((r) => { const s2 = ((st.count_runs || []).find((x) => x.count === r.count) || {}).per100; return '<div class="dv-r"><b>' + r.count + '</b><span class="dv-b"><i class="' + (r.runs < 0 ? 'neg' : 'pos') + '" style="width:' + (50 * Math.abs(r.runs) / mx).toFixed(1) + '%"></i></span><em class="' + (r.pitches < 30 ? 'thin' : '') + '">' + run(r.runs) + '</em><small>' + r.pitches + ' pitches</small></div>'; }).join('') + '</div>';
+    const drawM = (sd) => { const R = d.count_mix.filter((r) => r.side === sd), C = [['fastball_pct', 'Fastball'], ['slider_pct', 'Slider'], ['curveball_pct', 'Curveball'], ['changeup_pct', 'Changeup'], ['cutter_pct', 'Cutter']].filter(([k]) => d.count_mix.some((r) => r[k])); $('.dp-cmix').innerHTML = seg('Hitter side', [['LHH', 'To lefties'], ['RHH', 'To righties']], sd) + table(R, [['count', 'Count'], ['pitches', 'Pitches', 'int']].concat(C.map(([k, l]) => [k, l, 'pct', 'pitches']))); };
+    drawM('RHH'); $('.dp-cmix').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) { drawM(b.dataset.v); $('.dp-cmix [aria-pressed="true"]').focus({ preventScroll: true }); } };
 
-    // counts
-    const lev = d.leverage.map((x) => Object.assign({}, x, { _on: x.benchmark != null }));
-    $('.dp-counts').innerHTML = '<div class="hm-tw dp-tw"><table><thead><tr><th>Measure</th><th class="n">Him</th><th class="n">Out of</th><th class="n">Target</th><th class="n">Staff</th></tr></thead><tbody>' +
-      lev.map((x, i) => '<tr><td>' + esc(x.metric) + '</td><td class="n' + (x.den < 30 ? ' thin' : '') + '"><b>' + F(x.value, 'pct') + '</b></td><td class="n">' + x.den + '</td><td class="n">' + (x.benchmark != null ? x.benchmark + '%' : '—') + '</td><td class="n">' + F(st.leverage[i].value, 'pct') + '</td></tr>').join('') +
-      '</tbody></table></div>' +
-      '<h3 class="dd-foldh">Every count</h3>' +
-      table(d.counts, [['count', 'Count'], ['pitches', 'Pitches', 'int'], ['strike_pct', 'Strike %', 'pct', 'pitches'], ['whiff_pct', 'Whiff %', 'pct'], ['fb_pct', 'Fastball %', 'pct', 'pitches'], ['brk_pct', 'Breaking %', 'pct', 'pitches'], ['ch_pct', 'Change/cut %', 'pct', 'pitches'], ['pa', 'Ended here', 'int'], ['k', 'K', 'int'], ['bb', 'BB', 'int'], ['avg', 'AVG', 'avg', 'ab']]) +
-      '<h3 class="dd-foldh">Pitch mix by count and hitter side</h3>' +
-      table(d.count_mix, [['side', 'Hitter'], ['count', 'Count'], ['pitches', 'Pitches', 'int'], ['fastball_pct', 'FB', 'pct', 'pitches'], ['slider_pct', 'SL', 'pct', 'pitches'], ['curveball_pct', 'CB', 'pct', 'pitches'], ['changeup_pct', 'CH', 'pct', 'pitches'], ['cutter_pct', 'CT', 'pct', 'pitches']], { cls: 'tall' });
-
-    // platoon
-    const P = d.platoon;
-    $('.dp-platoon').innerHTML = '<div class="hm-grid2"><div class="hm-card"><h4>Batting average against</h4>' + bars(P.map((p) => ({ lab: p.side, v: p.avg, n: p.ab })), 'avg', 'at-bats') +
-      '</div><div class="hm-card"><h4>Walked or hit</h4>' + bars(P.map((p) => ({ lab: p.side, v: p.free_pass_pct, n: p.pa })), 'pct', 'batters') + '</div></div>' +
-      table(P, [['side', 'Hitters'], ['pa', 'Batters', 'int'], ['pitches', 'Pitches', 'int'], ['avg', 'AVG', 'avg', 'ab'], ['obp', 'OBP', 'avg', 'pa'], ['slg', 'SLG', 'avg', 'ab'], ['woba', 'wOBA', 'avg', 'pa'], ['k_pct', 'K %', 'pct', 'pa'], ['bb_pct', 'BB %', 'pct', 'pa'], ['strike_pct', 'Strike %', 'pct', 'pitches'], ['whiff_pct', 'Whiff %', 'pct'], ['fb_pct', 'FB use', 'pct', 'pitches'], ['brk_pct', 'Breaking use', 'pct', 'pitches'], ['ch_pct', 'Change/cut use', 'pct', 'pitches']]);
-
-    // free bases
-    const cnt = (c) => d.counts.find((x) => x.count === c) || { bb: 0, hbp: 0 };
-    const fbRows = [{ lab: 'Full count (3-2)', v: cnt('3-2').bb }, { lab: '3-0 or 3-1', v: cnt('3-0').bb + cnt('3-1').bb }];
-    $('.dp-free').innerHTML = '<div class="hm-tiles">' + tile('Walks', S.bb, F(S.bb_pct, 'pct') + ' of batters · NAIA ' + F(NAIA.bb_pct, 'pct')) + tile('Hit by pitch', S.hbp, F(S.hbp_pct, 'pct') + ' of batters · NAIA ' + F(NAIA.hbp_pct, 'pct')) + tile('Free passes', S.bb + S.hbp, F(S.free_pass_pct, 'pct') + ' of batters') + '</div>' +
-      '<div class="hm-grid2"><div class="hm-card"><h4>Walks by count</h4>' + bars(fbRows, 'int', '') +
-      '</div><div class="hm-card"><h4>Walked or hit, by outs</h4>' + bars(d.situations.slice(3, 6).map((x) => ({ lab: x.label, v: x.free_pass_pct, n: x.pa })), 'pct', 'batters') + '</div></div>' +
-      table(d.pitch_results, [['pitch', 'Pitch that ended it'], ['bb', 'Walks', 'int'], ['hbp', 'HBP', 'int'], ['free_pass_pct', 'Free pass %', 'pct', 'pa'], ['pa', 'Batters', 'int']]);
-
-    // situations
-    $('.dp-sit').innerHTML = table(d.situations, [['group', 'Group'], ['label', 'Situation'], ['pa', 'Batters', 'int'], ['pitches', 'Pitches', 'int'], ['avg', 'AVG', 'avg', 'ab'], ['obp', 'OBP', 'avg', 'pa'], ['k_pct', 'K %', 'pct', 'pa'], ['bb_pct', 'BB %', 'pct', 'pa'], ['strike_pct', 'Strike %', 'pct', 'pitches'], ['whiff_pct', 'Whiff %', 'pct'], ['fb_velo', 'FB velo', 'n1']]) +
-      '<div class="hm-grid2"><div class="hm-card"><h4>Strikeout rate by innings</h4>' + bars(d.situations.slice(6, 9).filter((x) => x.pa).map((x) => ({ lab: x.label, v: x.k_pct, n: x.pa })), 'pct', 'batters') +
-      '</div><div class="hm-card"><h4>Whiff % by base state</h4>' + bars(d.situations.slice(0, 3).map((x) => ({ lab: x.label, v: x.whiff_pct, n: x.pitches })), 'pct', 'pitches') + '</div></div>';
-
-    // windup vs stretch
-    const DL = d.delivery || [], de = $('.dp-deliv');
-    if (!DL.length) de.innerHTML = '<p class="hm-note">No delivery tags for him.</p>';
-    else {
-      const only = DL.length === 1 || DL.some((x) => x.pitches < 15);
-      const main = DL.slice().sort((a, b) => b.pitches - a.pitches)[0];
-      de.innerHTML = (only ? '<p class="hm-note">He threw ' + F(100 * main.pitches / S.pitches, 'int') + '% of his pitches from the ' + main.label.toLowerCase() + (DL.length > 1 ? ' (' + DL.filter((x) => x !== main).map((x) => x.pitches + ' from the ' + x.label.toLowerCase()).join('') + ', too few to compare)' : '') + '.</p>' : '') +
-        (DL.length > 1 && !only ? '<div class="hm-grid2"><div class="hm-card"><h4>Strike %</h4>' + bars(DL.map((x) => ({ lab: x.label, v: x.strike_pct, n: x.pitches })), 'pct', 'pitches') +
-        '</div><div class="hm-card"><h4>Whiff %</h4>' + bars(DL.map((x) => ({ lab: x.label, v: x.whiff_pct, n: x.pitches })), 'pct', 'pitches') +
-        '</div><div class="hm-card"><h4>Ground-ball %</h4>' + bars(DL.map((x) => ({ lab: x.label, v: x.gb_pct, n: x.bip, unit: 'balls in play' })), 'pct', '') +
-        '</div><div class="hm-card"><h4>Breaking-ball use</h4>' + bars(DL.map((x) => ({ lab: x.label, v: x.brk_usage_pct, n: x.pitches })), 'pct', 'pitches') + '</div></div>' : '') +
-        table(DL, [['label', 'Delivery'], ['pitches', 'Pitches', 'int'], ['pa', 'Batters', 'int'], ['strike_pct', 'Strike %', 'pct', 'pitches'], ['fps_pct', 'First-pitch strike %', 'pct', 'pa'], ['whiff_pct', 'Whiff %', 'pct'], ['chase_pct', 'Chase %', 'pct'],
-          ['brk_usage_pct', 'Breaking use', 'pct', 'pitches'], ['fb_velo', 'FB velo', 'n1'], ['gb_pct', 'GB %', 'pct', 'bip'], ['air_pct', 'Air %', 'pct', 'bip'], ['avg', 'AVG', 'avg', 'ab'], ['k', 'K', 'int'], ['bb', 'BB', 'int'], ['hbp', 'HBP', 'int']]);
-    }
-    // 2027 plan
+    // ---- situations
+    const DL = d.delivery || [], cmp = DL.length === 2 && DL.every((x) => x.pitches >= 15), one = DL.slice().sort((x, y) => y.pitches - x.pitches)[0];
+    if (cmp) {
+      const [w, z] = DL, DS = [['Strike %', 'strike_pct', 'pct', 1], ['First-pitch strike %', 'fps_pct', 'pct', 1], ['Whiff %', 'whiff_pct', 'pct', 1], ['Chase %', 'chase_pct', 'pct', 1], ['Ground-ball %', 'gb_pct', 'pct', 1], ['Average against', 'avg', 'avg', -1], ['Strikeout rate', 'k_pct', 'pct', 1], ['Walk rate', 'bb_pct', 'pct', -1], ['Hit batters', 'hbp', 'int', 0], ['Breaking-ball use', 'brk_usage_pct', 'pct', 0], ['Fastball speed', 'fb_velo', 'n1', 0]];
+      const df = Math.min(w.pitches, z.pitches) >= 100 ? [['strikes', 'strike_pct', 4], ['misses', 'whiff_pct', 6], ['ground balls', 'gb_pct', 12]].map(([t, k, n]) => [t, w[k] - z[k], n, k]).filter((x) => Math.abs(x[1]) >= x[2]) : [];
+      take('.dp-t-del', df.length ? df.map((x, i) => (i ? '' : '') + 'More ' + x[0] + ' from the ' + (x[1] > 0 ? 'windup' : 'stretch') + ' (' + pc(x[1] > 0 ? w[x[3]] : z[x[3]]) + ' against ' + pc(x[1] > 0 ? z[x[3]] : w[x[3]]) + ').').join(' ') : Math.min(w.pitches, z.pitches) < 100 ? 'Small sample from the ' + (w.pitches < z.pitches ? 'windup' : 'stretch') + ', so treat this as a first look.' : 'Close to the same pitcher from both.');
+      $('.dp-deliv').innerHTML = '<div class="hm-tw dp-tw"><table><thead><tr><th>Stat</th><th class="n">Windup</th><th class="n">Stretch</th></tr></thead><tbody><tr><td>Pitches</td><td class="n">' + w.pitches + '</td><td class="n">' + z.pitches + '</td></tr>' + DS.map(([t, k, f, g]) => { const o = g && w[k] != null && z[k] != null ? (w[k] - z[k]) * g : 0; return '<tr><td>' + t + '</td><td class="n">' + (o > 0 ? '<b class="dp-win">' : '') + F(w[k], f) + (o > 0 ? '</b>' : '') + '</td><td class="n">' + (o < 0 ? '<b class="dp-win">' : '') + F(z[k], f) + (o < 0 ? '</b>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div><p class="hm-sub">Green is the better side.</p>';
+    } else { take('.dp-t-del', ''); $('.dp-deliv').innerHTML = '<p class="hm-note">' + (one ? 'He threw ' + (DL.length > 1 ? 'all but ' + (S.pitches - one.pitches) + ' of his' : 'all of his') + ' pitches from the ' + low(one.label) + ', so there is nothing to compare.' : 'No delivery tags for him.') + '</p>'; }
+    const SI = d.situations.filter((r) => r.pitches >= 1), v1 = SI.find((r) => /1-3/.test(r.label)) || {}, v2 = SI.find((r) => /4-6/.test(r.label)) || {};
+    take('.dp-t-sit', v1.fb_velo && v2.fb_velo && v2.pitches >= 80 && v1.pitches >= 80 ? (v1.fb_velo - v2.fb_velo >= 0.7 ? 'His fastball lost ' + (v1.fb_velo - v2.fb_velo).toFixed(1) + ' mph from innings 1-3 to innings 4-6.' : 'His fastball held its speed into innings 4-6.') : '');
+    $('.dp-sit').innerHTML = table(SI, [['label', 'Situation'], ['pitches', 'Pitches', 'int'], ['fb_velo', 'FB speed', 'n1'], ['chase_pct', 'Chase %', 'pct']]);
+    const HW = d.hbp_when;
+    $('.dp-hbp').innerHTML = S.hbp ? '<p class="dp-take">' + pc(S.hbp_pct) + ' of batters, against ' + pc(NAIA.hbp_pct) + ' for the NAIA. ' + d.hbp_side.R + (d.hbp_side.R === 1 ? ' righty, ' : ' righties, ') + d.hbp_side.L + (d.hbp_side.L === 1 ? ' lefty.' : ' lefties.') + '</p>' + table(HW, [['label', 'When he was'], ['hbp', 'Hit batters', 'int'], ['pitches', 'Pitches thrown', 'int']]) : '<p class="hm-sub">He did not hit a batter.</p>';
     plan(d, fx);
-    // games
-    const G = d.gamelog, fv = G.filter((g) => g.fb_velo);
-    const lo = Math.min(...fv.map((g) => g.fb_velo)) - 1, hi = Math.max(...fv.map((g) => g.fb_velo)) + 0.5;
-    $('.dp-games').innerHTML = (fv.length > 1 ? '<div class="hm-card"><h4>Fastball velocity by game</h4><div class="dp-velo">' + fv.map((g) => '<div title="' + esc(g.date + ' ' + g.opp) + '"><i style="height:' + (100 * (g.fb_velo - lo) / (hi - lo)) + '%"></i><b>' + F(g.fb_velo, 'n1') + '</b><small>' + esc(g.date.slice(5).replace('-', '/')) + '</small></div>').join('') + '</div></div>' : '') +
-      table(G.slice().reverse(), [['date', 'Date'], ['opp', 'Opponent'], ['pitches', 'Pitches', 'int'], ['pa', 'Batters', 'int'], ['h', 'H', 'int'], ['k', 'K', 'int'], ['bb', 'BB', 'int'], ['hbp', 'HBP', 'int'], ['strike_pct', 'Strike %', 'pct', 'pitches'], ['whiff_pct', 'Whiff %', 'pct'], ['fb_velo', 'FB velo', 'n1']]);
   }
 
   function plan(d, fx) {
@@ -249,7 +202,7 @@
     const M = {
       strike: ['Strike %', S.strike_pct, fp('strike_pct'), 63, 'pct', true],
       fps: ['First-pitch strike %', L[0].value, fp('fps_pct'), 59, 'pct', true],
-      csw: ['CSW % (called + swinging strikes)', csw, fp('csw_pct'), 30, 'pct', true],
+      csw: ['CSW %', csw, fp('csw_pct'), 30, 'pct', true],
       kbb: ['K / BB', S.k_bb, fa('k_bb'), 2.0, 'n2', true],
       lhh: ['AVG by lefties', l.avg, fa('lh_baa'), 0.291, 'avg', false],
       rhh: ['AVG by righties', r.avg, fa('rh_baa'), 0.291, 'avg', false],
@@ -282,11 +235,14 @@
     const gone = bio.group && bio.group !== 'Returning';
     el.innerHTML = (gone ? '<p class="hm-note">He left after 2026. This is kept for reference.</p>' : '') +
       (f ? '' : '<p class="hm-note">No fall 2026 outings for him, so only the 2026 season is shown.</p>') +
-      '<div class="hm-tw dp-tw"><table><thead><tr><th>Measure</th><th class="n">2026 season</th><th class="n">Fall 2026</th><th class="n">Spring target</th><th>Trend</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="hm-tw dp-tw"><table><thead><tr><th>Measure</th><th class="n">2026</th><th class="n">Fall</th><th class="n">Target</th><th>Trend</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<p class="hm-sub">Bold rows are the things the Summary flagged as costing him. Fall K/BB and AVG come from fall live outings, which are fewer batters than a season; treat them as a direction, not a final number.</p>' +
-      (fx.bad.length ? '<h3 class="dd-foldh">Focus list</h3><ol class="dp-focus">' + fx.bad.map((b) => '<li><b>' + esc(b.t) + '.</b> ' + b.s + '</li>').join('') + '</ol>' : '') +
       (f ? '<p><a class="hm-btn sm" href="#v-fall" data-fallpick="' + esc(bio.name) + '">His full fall 2026 page ›</a></p>' : '');
   }
+  [...view.querySelectorAll('.lab-secs button')].forEach((b, i, all) => {   // next-section buttons
+    const n = all[i + 1], go = document.createElement('button'); go.type = 'button'; go.className = 'dd-next'; go.textContent = n ? 'Next: ' + n.textContent + ' ›' : '‹ Back to Summary'; go.onclick = () => (n || all[0]).click();
+    view.querySelector('.hm-sec[data-panel="' + b.dataset.p + '"]').appendChild(go);
+  });
   view.addEventListener('click', (e) => { const a = e.target.closest('[data-fallpick]'); if (a && window.labFall) window.labFall.show(a.dataset.fallpick); });
   view.addEventListener('change', (e) => { if (e.target.classList.contains('dp-pick')) dash.setParams({ pitcher: e.target.value }); });
   fetch('data/deep.json').then((r) => r.json()).then((j) => { D = j; window.labDeep = j; render(); if (window.labSrc) window.labSrc.decorate(); });

@@ -1,0 +1,33 @@
+html.mx[data-mxteam=lab]{--mxtop:#0c3d74;--mxbg:#040d1f;--mxbeam:90,190,255;--hl:#35d6ee}
+html.mx{--font-sans:var(--mxf)!important;--font-display:var(--mxf)!important;--panel:rgba(150,190,255,.10)!important;--panel2:rgba(150,190,255,.15)!important;--line:var(--ln)!important}
+html.mx .hm{--font-sans:var(--mxf);--font-display:var(--mxf);--mono:var(--mxf);--line:var(--ln);--panel:rgba(150,190,255,.10);--panel2:rgba(150,190,255,.15);background:none!important;position:relative;z-index:1;font-family:var(--mxf)}
+html.mx .hm:before,html.mx .hm:after{display:none!important}html.mx .lab-splash{display:none!important}
+html.mx .hm :is(h1,h2,h3,b,.kick,.lab,button,th,small,.hm-h2,.hm-h3,.hm-tab span){text-transform:none!important;letter-spacing:-.01em!important;font-family:var(--mxf)!important}
+html.mx .hm :is(.hm-h2,.hm-h3){font-weight:800!important;font-size:24px!important;letter-spacing:-.03em!important}
+html.mx .hm-bar{background:color-mix(in srgb,var(--mxbg) 62%,transparent)!important;border:0!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important}
+html.mx .hm-brand b{font-size:18px!important}html.mx .hm-brand span{font-size:14px!important;font-family:var(--mxf)!important;letter-spacing:0!important;text-transform:none!important}
+html.mx .hm-banner.slim{display:none!important}
+html.mx .hm :is(.hm-card,.hm-tile,.lab-panel>.hm-card){background:linear-gradient(150deg,var(--gl2),var(--gl))!important;border:1px solid var(--ln)!important;border-radius:22px!important;box-shadow:none!important;clip-path:none!important}
+html.mx .hm-card:before,html.mx .hm-card:after,html.mx .hm-tile:before,html.mx .hm-tile:after{display:none!important}
+html.mx .hm-btn,html.mx .lab-roster button,html.mx .lab-switch a,html.mx .lab-season button,html.mx .bn-tabs button{border-radius:99px!important;clip-path:none!important;font-family:var(--mxf)!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important}
+html.mx .lab-switch,html.mx .lab-season,html.mx .lab-roster{border-radius:99px!important}html.mx .hm-btn.dd-open{background:var(--act)!important;border-color:transparent!important;color:#fff!important}
+html.mx .hm-pchips{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;grid-column:1/-1;flex-basis:100%;max-width:100%}
+html.mx .hm-pchip{flex:none;min-height:44px;padding:0 16px!important;border-radius:99px!important;border:1px solid var(--ln)!important;background:var(--gl)!important;color:var(--ink)!important;font:600 16px var(--mxf)!important;clip-path:none!important}html.mx .hm-pchip.on{background:var(--ink)!important;color:#0a1430!important}html.mx .hm-pchip em{font-style:normal;opacity:.65;margin-right:7px}
+.mx-gone{position:absolute!important;opacity:0!important;pointer-events:none!important;height:1px!important;overflow:hidden!important;min-height:0!important;padding:0!important;margin:0!important}
+.mx-hero{position:relative;display:flow-root;padding:22px 2px 20px;min-height:200px;overflow:visible}.mx-hero>*:not(.mx-lg){position:relative}
+html.mx .hm .mx-hero h1{font:800 min(13.500vw,58px,calc((100vw - 196px)/var(--w,8)*1.72))/.98 var(--mxf)!important;letter-spacing:-.05em!important;margin:6px 0 0;color:var(--ink)}
+.mx-date{margin:0;color:var(--hl);font:600 15px/1.35 var(--mxf)}.mx-sub{font:600 20px/1.3 var(--mxf);margin:12px 0 0}.mx-fix{color:var(--mute);font:500 17px/1.4 var(--mxf);margin:8px 0 0}
+.mx-lg{position:absolute;right:-40px;top:-20px;width:300px;height:270px;object-fit:contain;opacity:.30;-webkit-mask-image:linear-gradient(100deg,transparent,#000 60%);mask-image:linear-gradient(100deg,transparent,#000 60%)}
+.mx-face{position:relative;float:right;margin:8px 2px 14px 18px;width:112px;height:140px;object-fit:cover;border-radius:22px;border:1px solid var(--ln)}
+html.mx .hm-tile{padding:16px!important}.mx-pl{font:700 16px/1.25 var(--mxf);margin:0 0 2px;color:var(--ink)}html.mx .hm-tile .lab{font-size:14px!important;color:var(--mute)!important;opacity:1!important}html.mx .hm-tile .big{font:800 32px/1.15 var(--mxf)!important;letter-spacing:-.04em!important}html.mx .hm-tile .note{font-size:14px!important;color:var(--mute)!important}
+.mx-tag{margin:2px 0 4px;font:700 15px/1.3 var(--mxf);color:var(--mute)}.mx-tag.ok{color:#5fe3a1}.mx-tag.bad{color:#ff9aa5}
+html.mx .hm-sample{border-radius:18px!important;font:600 16px/1.4 var(--mxf)!important;background:var(--gl)!important;border:1px solid var(--ln)!important;color:var(--ink)!important}
+html.mx .hm{font-size:16px}html.mx .hm-sub{font-size:16px!important}
+@media(max-width:899px){html.mx .hm-tabs{left:10px!important;right:10px!important;width:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;border-radius:24px!important;border:1px solid var(--ln)!important;background:color-mix(in srgb,var(--mxbg) 80%,transparent)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;padding:6px!important}html.mx .hm-tabs .hm-tab,html.mx .lab-morebtn{border-radius:18px!important}html.mx .hm-tabs .hm-tab span{font-size:13px!important}}
+@media(min-width:900px){html.mx .hm .mx-hero h1{font-size:min(120px,calc((100vw - 420px)/var(--w,8)*1.75))!important;max-width:none}.mx-hero{min-height:340px;padding-top:36px}.mx-lg{width:560px;height:480px;top:-40px;right:0;opacity:.34}.mx-face{width:210px;height:262px;margin:10px 30px 18px 32px;border-radius:28px}.mx-sub{font-size:28px}.mx-date{font-size:18px;max-width:none}.mx-fix{font-size:19px}}
+@media(max-width:899px){html.mx .hm-bar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--mxbg) 97%,transparent)!important}}
+
+html.mx .lab-back{position:relative;z-index:2}html.mx .lab-back button{background:var(--gl)!important;border:1px solid var(--ln)!important;color:var(--ink)!important;font-family:var(--mxf)!important}
+html.mx .hm-pop.pop-dock{background:#0c2247!important;border:1px solid var(--ln)!important;border-radius:20px!important}
+html.mx .hm-tile:has(.lv) .mx-tag{display:none!important}
+@media(max-width:899px){html.mx .hm-bar{background:var(--mxbg)!important}}

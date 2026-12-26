@@ -20,63 +20,30 @@ window.hmTermOf = function (node) {
   return map[f] || f;
 };
 
+// Tap a stat's name to see what it means. Nothing opens on hover. It sits in the corner (bottom of the screen on a phone), one sentence first.
 dash.draw('gloss', {
   mount(el) {
-    el.replaceChildren();
-    const h = document.createElement('div'); h.className = 'pop-h';
-    const what = document.createElement('div'); what.className = 'pop-what';
-    const lab = document.createElement('div'); lab.className = 'pop-lab'; lab.textContent = 'What it means ▾';
-    const means = document.createElement('div'); means.className = 'pop-means';
-    const link = document.createElement('a'); link.className = 'pop-link'; link.textContent = 'Open in the key →';
-    const rec = document.createElement('dl'); rec.className = 'pop-rec';
-    el.append(h, what, lab, means, rec, link);
-    let pinned = null, timer = null, current = null;
+    el.classList.add('pop-dock'); el.setAttribute('role', 'status'); document.querySelector('.hm').appendChild(el);
+    el.innerHTML = '<div class="pop-top"><b class="pop-h"></b><button type="button" class="pop-x" aria-label="Close">Close</button></div><p class="pop-what"></p><div class="pop-more" hidden><p class="pop-means"></p><dl class="pop-rec"></dl><a class="pop-link">Open the stat guide</a></div><button type="button" class="pop-btn">More about this</button>';
+    const $ = (s) => el.querySelector(s), more = $('.pop-more'), btn = $('.pop-btn'); let from = null;
+    const hide = () => { el.style.display = 'none'; if (from) from.classList.remove('pop-on'); from = null; };
     const show = (node) => {
-      const term = window.hmTermOf(node);
-      const item = term && document.getElementById('key-' + term);
-      if (!item) return false;
+      const term = window.hmTermOf(node), item = term && document.getElementById('key-' + term); if (!item) return false;
       const dt = item.querySelector('dt'), w = item.querySelector('.what'), m = item.querySelector('.means');
-      h.textContent = dt ? dt.textContent : term;
-      what.textContent = w ? w.textContent : '';
-      means.textContent = m ? m.textContent : '';
-      lab.style.display = m ? '' : 'none';
-      const rows = window.labSrc ? window.labSrc.receipt(node, term) : [];
-      rec.replaceChildren(...rows.flatMap(([k, v]) => { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = v; return [a, b]; }));
-      rec.hidden = !rows.length;
-      link.href = '#key-' + term;
-      el.style.display = 'block';
-      const host = el.offsetParent || el.parentElement;
-      const hr = host.getBoundingClientRect();
-      const r = node.getBoundingClientRect();
-      const W = Math.min(320, hr.width - 16);
-      el.style.width = W + 'px';
-      const x = Math.min(Math.max(8, r.left - hr.left + r.width / 2 - W / 2), hr.width - W - 8);
-      let y = r.bottom - hr.top + 8;
-      if (r.bottom + el.offsetHeight + 8 > window.innerHeight && r.top - el.offsetHeight - 8 > 0) y = r.top - hr.top - el.offsetHeight - 8;
-      el.style.left = x + 'px'; el.style.top = y + 'px';
-      return true;
+      if (from) from.classList.remove('pop-on'); from = node; node.classList.add('pop-on');
+      $('.pop-h').textContent = dt ? (dt.firstChild && dt.firstChild.nodeType === 3 ? dt.firstChild.textContent : dt.textContent) : term; $('.pop-what').textContent = w ? w.textContent : ''; $('.pop-means').textContent = m ? m.textContent : '';
+      const rows = window.labSrc ? window.labSrc.receipt(node, term) : [], rec = $('.pop-rec');
+      rec.replaceChildren(...rows.flatMap(([a, b]) => { const x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; return [x, y]; })); rec.hidden = !rows.length;
+      $('.pop-link').href = '#key-' + term; more.hidden = true; btn.hidden = false; el.style.display = 'block'; return true;
     };
-    const hide = () => { clearTimeout(timer); el.style.display = 'none'; current = null; };
-    const later = () => { clearTimeout(timer); timer = setTimeout(() => { if (!pinned && !el.matches(':hover')) hide(); }, 450); };
-    const target = (ev) => ev.target.closest && ev.target.closest('.hm th[data-field], .hm [data-term]');
-    document.addEventListener('mouseover', (ev) => {
-      if (pinned || el.contains(ev.target)) { clearTimeout(timer); return; }
-      const t = target(ev);
-      if (t) { clearTimeout(timer); if (t !== current && show(t)) current = t; }
-    });
-    document.addEventListener('mouseout', (ev) => {
-      if (pinned) return;
-      if (el.contains(ev.target) && !el.contains(ev.relatedTarget)) { later(); return; }
-      const t = target(ev);
-      if (t && !t.contains(ev.relatedTarget) && !el.contains(ev.relatedTarget)) later();
-    });
+    btn.onclick = () => { more.hidden = false; btn.hidden = true; }; $('.pop-x').onclick = hide; $('.pop-link').addEventListener('click', hide);
     document.addEventListener('click', (ev) => {
-      if (el.contains(ev.target)) { if (ev.target === link) { pinned = null; hide(); } return; }
-      const t = target(ev);
-      if (t && !t.closest('.hm-ctable') && pinned !== t && show(t)) { pinned = t; return; }
-      pinned = null; hide();
+      if (el.contains(ev.target)) return;
+      const t = ev.target.closest && ev.target.closest('.hm th[data-field], .hm [data-term]');
+      if (t && !t.closest('.hm-ctable') && t !== from && show(t)) return;
+      hide();
     });
-    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { pinned = null; hide(); } });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hide(); });
     hide();
     return {};
   },

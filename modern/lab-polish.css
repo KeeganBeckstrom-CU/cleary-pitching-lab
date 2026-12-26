@@ -1,0 +1,46 @@
+/* Polish layer (Dec 2026): type, spacing, touch sizes and motion. Looks only. Loaded last.
+   Barlow and Barlow Condensed match the PDP app, the lifting app and the Hub. */
+:root {
+  --font-sans: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --mono: var(--font-sans);
+  --ease-out: cubic-bezier(.23,1,.32,1);
+}
+.hm { font-size: 16px; font-variant-numeric: tabular-nums; }
+
+/* headings: bigger step from section to section, no counter badges */
+.hm .hm-h2::before { display: none; }
+.hm .hm-h2 { letter-spacing: .01em; text-wrap: balance; }
+.hm .hm-h3 { font: 700 18px/1.2 var(--font-display); letter-spacing: .04em; margin-top: 34px; }
+.hm .hm-h3:first-child { margin-top: 6px; }
+
+/* labels: 12px and up, normal letter spacing */
+.hm .hm-tile .lab, .hm .hm-h2h-row .lab, .hm .hm-h2h-grp, .hm .hm-dcard-s h5, .hm .lab-switch a, .hm-banner .stats span, .hm .hm-legend span { font-size: 12.5px; letter-spacing: .04em; }
+.hm .hm-tw th, .hm .hm-table th, .hm th { font-size: 12.5px; letter-spacing: .03em; }
+.hm .hm-cchip, .hm .hm-cgrp button { font-size: 13.5px; letter-spacing: .01em; text-transform: none; }
+.hm .hm-team, .hm .hm-gone, .hm .hm-hgroup, .hm .hm-pchip em { font-size: 12px; letter-spacing: .02em; }
+.hm .hm-tile { padding: 14px 16px; }
+.hm .hm-tile .big { font-family: var(--font-display); font-size: 34px; line-height: 1.05; letter-spacing: 0; }
+.hm .hm-tile .big + * { margin-top: 4px; }
+.hm .hm-pchip { font-size: 14px; }
+.hm td { font-size: 15px; }
+
+/* touch sizes */
+@media (max-width: 980px) {
+  .hm .lab-switch a, .hm .lab-season button { min-height: 42px; display: inline-flex; align-items: center; }
+  .hm .hm-brand { min-height: 44px; }
+  .hm .hm-cchip, .hm .hm-cgrp button, .hm .hm-btn, .hm .hm-btn.sm, .hm .dash-select { min-height: 42px; }
+  .hm .hm-btn.sm { min-width: 42px; }
+}
+@media (max-width: 420px) { .hm .lab-switch a { padding: 0 9px; } .hm .hm-tile .big { font-size: 30px; } }
+
+/* motion: short, on press and open only */
+.hm button, .hm .hm-btn, .hm .lab-switch a, .hm select, .hm .s27-card { transition: transform .14s var(--ease-out), background-color .16s ease, border-color .16s ease, color .16s ease; }
+.hm button:active:not(:disabled), .hm .hm-btn:active, .hm .dd-open:active { transform: scale(.97); }
+.hm .hm-tabs > .hm-tab:active, .hm .lab-secs button:active { transform: none; }
+.lab-menu { transform-origin: top right; transition: opacity .15s var(--ease-out), transform .15s var(--ease-out); }
+.lab-dlg[open] { transition: opacity .18s var(--ease-out), transform .18s var(--ease-out); }
+@starting-style { .lab-menu:not([hidden]) { opacity: 0; transform: scale(.97); } .lab-dlg[open] { opacity: 0; transform: scale(.98); } }
+@media (max-width: 980px) { .lab-menu { transform-origin: bottom right; } }
+@media (prefers-reduced-motion: reduce) { .hm button:active, .hm .hm-btn:active { transform: none !important; } .lab-menu, .lab-dlg[open] { transition: opacity .15s ease; transform: none; } .hm-banner .badge, .lab-splash img, .lab-splash .ball { animation: none; } }
+@media screen { .hm { --dim: #93a8cc; } .hm .hm-team { color: #d3e0f6; } }

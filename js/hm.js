@@ -89,8 +89,13 @@ dash.draw('heat', (el) => {
   if (!cells.length || !d3.sum(cells, (c) => c.n)) { el.replaceChildren(); el.textContent = 'Not enough located pitches of this type.'; return; }
   let lefty = false;
   if (byP) { const sp = dash.data('staff_pitchers'); const pr = sp.status === 'ok' ? sp.data.find((r) => r.pitcher === who) : null; lefty = !!(pr && /^L/.test(pr.throws)); }
+  window.hmHeat(el, cells, name, lefty, 320);
+});
+
+// one location map: share of pitches in each spot, with the count under it. Also used by the filtered map on the pitcher report.
+window.hmHeat = function (el, cells, name, lefty, most) {
   const GL = lefty ? 'arm side' : 'glove side', AR = lefty ? 'glove side' : 'arm side';
-  const W = Math.min(el.clientWidth || 260, 320), H = W;
+  const W = Math.min(el.clientWidth || 260, most), H = W;
   const m = W * 0.24, e = W * 0.06, zx = m + e, zw = W - 2 * m - 2 * e, cw = zw / 3;
   const max = d3.max(cells, (c) => c.n) || 1;
   const color = d3.scaleSequential(d3.interpolateRgb('#123a73', '#e8335f')).domain([0, max]);
@@ -118,15 +123,15 @@ dash.draw('heat', (el) => {
     .attr('rx', 3).style('fill', (c) => c.n ? color(c.n) : '#0c1d38').style('stroke', '#020817')
     .on('mousemove', (ev, c) => tip.show(ev, [c.n + ' pitches', nameOf(c), (100 * c.n / total).toFixed(1) + '% of located ' + name.toLowerCase()]))
     .on('mouseleave', () => tip.hide());
-  g.filter((c) => c.n > 0 && c.ring !== 'edge').append('text')
-    .attr('x', (c) => rect[c.cell][0] + rect[c.cell][2] / 2).attr('y', (c) => rect[c.cell][1] + rect[c.cell][3] / 2 + 4)
-    .attr('text-anchor', 'middle').style('fill', (c) => c.n > max * 0.55 ? '#0b1220' : '#e8eef7')
-    .style('font-size', (c) => c.ring === 'zone' ? '12px' : '13px').style('font-weight', 600).style('pointer-events', 'none')
-    .text((c) => c.n);
+  const big = W >= 360, tx = g.filter((c) => c.n > 0 && c.ring !== 'edge').append('text')
+    .attr('text-anchor', 'middle').style('fill', (c) => c.n > max * 0.55 ? '#0b1220' : '#e8eef7').style('pointer-events', 'none');
+  const cx = (c) => rect[c.cell][0] + rect[c.cell][2] / 2, cy = (c) => rect[c.cell][1] + rect[c.cell][3] / 2, sh = (c) => { const p = 100 * c.n / total; return (p < 1 ? '<1' : Math.round(p)) + '%'; };
+  tx.append('tspan').attr('x', cx).attr('y', (c) => cy(c) - (big ? 1 : 0)).style('font-size', big ? '18px' : '14px').style('font-weight', 800).text(sh);
+  tx.append('tspan').attr('x', cx).attr('y', (c) => cy(c) + (big ? 16 : 13)).style('font-size', big ? '13px' : '11.5px').style('font-weight', 600).style('opacity', .82).text((c) => c.n);
   svg.append('rect').attr('x', zx).attr('y', zx).attr('width', zw).attr('height', zw).style('fill', 'none').style('stroke', '#e8eef7').style('stroke-width', 1.5).style('pointer-events', 'none');
   svg.append('text').attr('x', 2).attr('y', H + 16).style('fill', '#9fb1c9').style('font-size', '11px').text('◀ ' + GL);
   svg.append('text').attr('x', W - 2).attr('y', H + 16).attr('text-anchor', 'end').style('fill', '#9fb1c9').style('font-size', '11px').text(AR + ' ▶');
-});
+};
 
 // pitch mix + strike % by count
 dash.draw('countmix', (el) => {

@@ -344,7 +344,7 @@
   dash.draw('hh2hsel', (sel) => {
     const d = dash.data('h_hitters'); const slot = sel.dataset.slot;
     const rows = ok(d) ? d.data.filter((r) => (r.pa_off || 0) > 0) : [];
-    const og = (lab, rs) => { const g = document.createElement('optgroup'); g.label = lab; rs.forEach((r) => g.appendChild(new Option(r.label + ' · ' + r.pa_off + ' PA', r.hitter))); return g; };
+    const og = (lab, rs) => { const g = document.createElement('optgroup'); g.label = lab; rs.forEach((r) => g.appendChild(new Option(r.label + ' · ' + r.ab_off + ' AB', r.hitter))); return g; };
     sel.replaceChildren(og('Coming back', rows.filter((r) => r.group === 'Returning')), og('Leaving after 2026', rows.filter((r) => r.group !== 'Returning')));
     sel.value = prm()[slot] || (slot === 'hA' ? 'Wesley, B.' : 'Seman, B.');
     sel.onchange = () => dash.setParams({ [slot]: sel.value });
@@ -357,10 +357,10 @@
     if (!A || !B) { el.textContent = 'Pick two hitters.'; return; }
     const chipName = {}; document.querySelectorAll('.hm-cchip[data-hcat]').forEach((b) => { chipName[b.dataset.hcat] = b.textContent; });
     const groups = [];
-    heads().filter((th) => th.dataset.cat).forEach((th) => { let g = groups.find((x) => x.cat === th.dataset.cat); if (!g) { g = { cat: th.dataset.cat, ths: [] }; groups.push(g); } g.ths.push(th); });
+    heads().filter((th) => th.dataset.cat || th.dataset.field === 'ab_off').forEach((th) => { const cat = th.dataset.cat || 'vol'; let g = groups.find((x) => x.cat === cat); if (!g) { g = { cat, ths: [] }; groups.push(g); } g.ths.push(th); });
     let wa = 0, wb = 0; const frag = [];
     const head = mk('div', 'hm-h2h-head'), score = mk('div', 'score');
-    head.append(mk('div', 'a', A.label), score, mk('div', 'b', B.label)); frag.push(head);
+    const who = (c, r) => { const x = mk('div', c, r.label); x.append(mk('small', 'hm-ab', r.ab_off + ' at-bats')); return x; }; head.append(who('a', A), score, who('b', B)); frag.push(head);
     groups.forEach((g) => {
       frag.push(mk('div', 'hm-h2h-grp', chipName[g.cat] || g.cat));
       g.ths.forEach((th) => {
@@ -379,7 +379,7 @@
       });
     });
     score.textContent = wa + ' – ' + wb;
-    frag.push(mk('div', 'hm-h2h-note', 'Stats won: ' + A.name + ' ' + wa + ', ' + B.name + ' ' + wb + '. Volume stats (PA, games) have no winner.' +
+    frag.push(mk('div', 'hm-h2h-note', 'Stats won: ' + A.name + ' ' + wa + ', ' + B.name + ' ' + wb + '. Volume stats (AB, PA, games) have no winner.' +
       (((A.pa_off || 0) < SMALL || (B.pa_off || 0) < SMALL) ? ' One of these hitters had fewer than ' + SMALL + ' plate appearances, so most rates are noise.' : '')));
     el.replaceChildren(...frag);
   });

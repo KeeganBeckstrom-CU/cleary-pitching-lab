@@ -9,7 +9,7 @@
   window.labFlash = (el) => { el.classList.remove('lab-flash'); void el.offsetWidth; el.classList.add('lab-flash'); };
 
   // ---- sections of a report: one open at a time, kept in the address (?sec=location)
-  const navs = $$('.lab-secs');
+  const bar = $('#bar'), navs = $$('.lab-secs');
   const scope = (nav) => nav.closest('.hm-view');
   const keyOf = (nav) => {
     const keys = $$('button', nav).map((b) => b.dataset.p), k = dash.params()[nav.dataset.param];
@@ -43,7 +43,6 @@
   }));
 
   // ---- heights the sticky pieces need
-  const bar = $('#bar');
   function measure() {
     root.style.setProperty('--barh', bar.offsetHeight + 'px');
     const st = $$('.lab-stick, .hm-nav').find((e) => e.offsetParent);
@@ -51,6 +50,20 @@
   }
   new ResizeObserver(measure).observe(bar);
   window.addEventListener('resize', measure);
+
+  const sel = $('.lab-who select');
+  // ---- one tap back to the main screen, from any page or section
+  const back = document.createElement('nav'); back.className = 'lab-back'; back.setAttribute('aria-label', 'Back'); back.hidden = true; bar.after(back);
+  const LAB = window.LAB_NAME !== undefined ? 'My 2026' : HIT ? 'Hitting' : 'Pitching';
+  function drawBack() {
+    const v = $$('.hm-view').find((x) => !x.hidden), id = v && v.id, nav = v && $('.lab-secs', v), on = nav && $('button[aria-pressed="true"]', nav), first = nav && $('button', nav);
+    const y27 = /^v-(fall|2027|outlook|war|opp27)$/.test(id || ''), who = (sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : '').replace(/^#\d+ /, '').split(' · ')[0].trim();
+    const b = id === 'v-deep' ? [] : id === 'v-staff' ? (on && on !== first ? [['top', who ? who + ' overview' : 'Overview']] : []) : [['main', LAB]].concat(y27 && document.getElementById('v-s27') ? [['27', '2027 overview']] : []);
+    const h = b.map(([k, t]) => '<button type="button" data-back="' + k + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' + t.replace(/[<&]/g, '') + '</button>').join('');
+    if (back._h !== h) { back.innerHTML = h; back._h = h; back.hidden = !b.length; measure(); }
+  }
+  back.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const k = b.dataset.back, p = { sec: null }; if (k === '27') window.labGo('#v-s27', { push: true }); else window.labGo('#v-staff', { push: true, params: p }); window.scrollTo({ top: 0, behavior: 'instant' }); });
+  new MutationObserver(() => drawBack()).observe(root, { attributes: true, subtree: true, attributeFilter: ['hidden', 'aria-pressed'] });
 
   // ---- More menu
   const more = $('.lab-morebtn'), menu = $('#lab-menu');
@@ -61,7 +74,6 @@
   const mark = () => more.classList.toggle('on', !!$$('.hm-tab[aria-current]').length && !$$('.hm-tabs > .hm-tab[aria-current]').some((t) => t.offsetParent));
 
   // ---- previous / next player
-  const sel = $('.lab-who select');
   // returners only, or everyone from 2026
   const seg = document.createElement('div'); seg.className = 'lab-roster'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Which players');
   [['', 'Returners'], ['all', 'All players']].forEach(([v, t]) => {
@@ -86,21 +98,23 @@
   }));
 
   // ---- come back to the same player next time
-  if (!dash.params()[WHO]) {
+  let linked = !!dash.params()[WHO];      // opened from a link to one player
+  if (!linked) {
     let last = null; try { last = localStorage.getItem(SAVED); } catch (e) { /* storage blocked */ }
     if (last) dash.setParams({ [WHO]: last });
   }
   let shown = null;
   dash.onData(() => {
     const cur = window.hmPitcher();
-    if (sel.options.length && sel.selectedIndex < 0) { dash.setParams({ [WHO]: null }); return; }
+    if (sel.options.length && sel.selectedIndex < 0) { const l = linked && !window.labAll(); linked = false; dash.setParams(l ? { roster: 'all' } : { [WHO]: null }); return; }
+    if (sel.options.length) linked = false;
     if (dash.params()[WHO]) { try { localStorage.setItem(SAVED, cur); } catch (e) { /* storage blocked */ } }
     if (cur !== shown) {
       shown = cur;
       const chips = $('.lab-who .hm-pchips'), on = $('.hm-pchip.on', chips);
       if (on) chips.scrollLeft = on.offsetLeft - chips.offsetLeft - (chips.clientWidth - on.offsetWidth) / 2;
     }
-    mark(); markSeg(); drawHead(); measure(); edges();
+    mark(); markSeg(); drawHead(); drawBack(); measure(); edges();
     const f = $('[data-go="fall"]'), o = sel.selectedOptions[0];
     if (f && window.labFall && o) f.hidden = !window.labFall.names.some((n) => o.textContent.includes(n));
   });

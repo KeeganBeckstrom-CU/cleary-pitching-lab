@@ -21,12 +21,12 @@ button,a.b{display:flex;align-items:center;justify-content:center;width:100%;min
 <main>
   <img src="img/cu-logo.png" alt="Cleary University">
   <div id="wait"><h1>Opening the Lab</h1><p style="margin:0">One second.</p></div>
-  <form id="in" hidden><h1>Cleary Lab</h1><p>Coaches only. Use your Cleary PDP app sign-in.</p>
+  <form id="in" hidden><h1>Cleary Lab</h1><p>Use your Cleary PDP app sign-in. Coaches see everyone. Players see their own numbers and our opponents.</p>
     <label>Email<input type="email" id="em" autocomplete="username" required></label><label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
     <button id="go">Sign in</button><p id="err" role="alert"></p></form>
   <div id="no" hidden><h1 id="noT"></h1><p id="noP"></p><a class="b" id="noA" href="/Cleary-PDP-s/">Open the PDP app</a><button type="button" class="q" id="out">Sign in as someone else</button></div>
 </main>
-<script src="js/vault.js?v=20261225221705"></script>
+<script src="js/vault.js?v=20261226145753"></script>
 <script>
 (function () {
   const PAGE = 'index', $ = (i) => document.getElementById(i), show = (k) => ['wait', 'in', 'no'].forEach((x) => { $(x).hidden = x !== k; });
@@ -35,14 +35,15 @@ button,a.b{display:flex;align-items:center;justify-content:center;width:100%;min
     show('wait');
     try {
       const s = await LabVault.unlock();
-      if (s.who !== 'coach') throw new Error('nokey');
-      const html = await LabVault.page(PAGE);
+      if (s.who !== 'coach' && PAGE !== 'mine') { location.replace('mine.html'); return; }      // a player goes to his own page
+      if (s.who === 'coach' && PAGE === 'mine') { location.replace('index.html'); return; }
+      const html = PAGE === 'mine' ? s.bundle['page.mine'].replace('<head>', '<head><script src="js/vault.js?v=20261226145753"><\/script>') : await LabVault.page(PAGE);
       document.open(); document.write(html); document.close();
     } catch (e) {
       if (e.message === 'signin') { show('in'); return; }
       const off = e.message !== 'nokey';
-      $('noT').textContent = off ? 'The Lab did not load' : 'The Lab is for coaches';
-      $('noP').textContent = off ? 'Check your internet connection, then try again.' : 'Your own numbers are in the PDP app, under Pitching Lab. If you coach here, ask Beck to switch your account to coach.';
+      $('noT').textContent = off ? 'The Lab did not load' : 'Pick your name first';
+      $('noP').textContent = off ? 'Check your internet connection, then try again.' : 'Open the PDP app once and claim your name, then come back. If you coach here, ask Beck to switch your account to coach.';
       $('noA').textContent = off ? 'Try again' : 'Open the PDP app'; if (off) $('noA').href = location.href, $('noA').onclick = (ev) => { ev.preventDefault(); location.reload(); };
       show('no');
     }

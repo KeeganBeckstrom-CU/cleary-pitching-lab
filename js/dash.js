@@ -6,7 +6,7 @@
     'adv_sequences', 'adv_tto', 'arsenal', 'attack_zones', 'count_mix', 'count_values', 'counts', 'delivery',
     'estimators', 'gamelog', 'leverage', 'locations', 'money_pitch', 'official', 'pitch_results', 'platoon', 'season',
     'signal_noise', 'situations', 'staff_arsenal', 'staff_attack', 'staff_compare', 'staff_counts', 'staff_games',
-    'staff_loc_gaps', 'staff_locations', 'staff_lost', 'staff_pitchers', 'staff_platoon', 'staff_situations',
+    'staff_loc_gaps', 'staff_locations', 'staff_map', 'staff_lost', 'staff_pitchers', 'staff_platoon', 'staff_situations',
     'staff_zones', 'velo_bands', 'vs_naia', 'woba_hand', 'zones'];
   const DATA = {}, DRAWS = {}, LISTENERS = [];
   const NOTES_KEY = window.LAB_NOTES_KEY || 'clearyPitchingLab.notes';
