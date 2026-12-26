@@ -76,3 +76,4 @@
 @media (min-width: 1200px) { .rk-cols.five { grid-template-columns: repeat(6, minmax(0, 1fr)); } .rk-cols.five .rk-col { grid-column: span 2; } .rk-cols.five .rk-col:nth-child(n+4), .rk-cols.five .rk-col:last-child { grid-column: span 3; } }
 @media (min-width: 1800px) { .rk-cols.five { grid-template-columns: repeat(5, minmax(0, 1fr)); } .rk-cols.five .rk-col, .rk-cols.five .rk-col:nth-child(n+4), .rk-cols.five .rk-col:last-child { grid-column: auto; } .rk-cols.five .rk-col ol { max-height: 68vh; } }
 @media (max-width: 960px) { .rk-tabs:has(> :nth-child(5)) button { padding: 0 6px; font-size: 13px; } }
+.rk-col[data-col="cu"] li small { white-space: normal; overflow: visible; }
