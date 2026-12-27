@@ -20,3 +20,25 @@
     el.onclick = (e) => { const b = e.target.closest('.pm-seg button'); if (!b) return; const k = b.dataset.pitch !== undefined ? 'pitch' : 'side'; st[k] = b.dataset[k]; dash.refresh(); };
   });
 })();
+
+// ---------- What he throws ahead, even and behind (data/adv_ahead.json, tools/build_approach.py)
+(function () {
+  const COL = { Fastball: 'var(--fb)', Slider: 'var(--sl)', Curveball: 'var(--cb)', Changeup: 'var(--ch)', Cutter: '#7af0ff' }, WHEN = { Ahead: '0-1, 0-2, 1-2', Even: '0-0, 1-1, 2-2', Behind: '1-0, 2-0, 2-1, 3-0, 3-1, 3-2' }, G = Object.keys(WHEN);
+  let side = '';
+  dash.draw('ahead', (el) => {
+    const d = dash.data('adv_ahead'); if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const me = d.data.filter((r) => r.pitcher === window.hmPitcher()), R = G.map((g) => me.find((r) => r.group === g && r.side === side)), base = me.filter((r) => !r.side), tot = {};
+    base.forEach((r) => Object.keys(r.mix).forEach((t) => { tot[t] = (tot[t] || 0) + r.mix[t]; }));
+    const T = Object.keys(COL).filter((t) => tot[t]), sh = (r, t) => (r ? 100 * (r.mix[t] || 0) / r.n : null), who = side ? (side === 'L' ? ' to lefties' : ' to righties') : '', lead = side ? 'To ' + (side === 'L' ? 'lefties' : 'righties') + ', his ' : 'Biggest change: his ';
+    const seg = '<div class="pm-seg" role="group" aria-label="Hitter side">' + [['', 'Everyone'], ['L', 'vs lefties'], ['R', 'vs righties']].map(([v, t]) => '<button type="button" data-ahead="' + v + '" aria-pressed="' + (v === side) + '">' + t + '</button>').join('') + '</div>';
+    // the pitch whose share moves the most from behind to ahead
+    let say = ''; const a = R[0], b = R[2];
+    if (a && b && a.n >= 20 && b.n >= 20) {
+      const mv = T.map((t) => [t, sh(a, t), sh(b, t)]).sort((x, y) => Math.abs(y[1] - y[2]) - Math.abs(x[1] - x[2]))[0];
+      say = Math.abs(mv[1] - mv[2]) >= 5 ? '<p class="ah-say">' + lead + mv[0].toLowerCase() + ' goes from <b>' + Math.round(mv[2]) + '%</b> when he is behind to <b>' + Math.round(mv[1]) + '%</b> when he is ahead.</p>' : '<p class="ah-say">His mix' + who + ' stays about the same ahead or behind.</p>';
+    }
+    el.innerHTML = seg + say + '<div class="ah-rows">' + R.map((r, i) => '<div class="ah-row"><div class="ah-l"><b>' + G[i] + '</b><small>' + WHEN[G[i]] + '</small></div>' + (r ? '<div class="ah-bar" role="img" aria-label="' + G[i] + ': ' + T.map((t) => t + ' ' + Math.round(sh(r, t)) + '%').join(', ') + '">' + T.filter((t) => r.mix[t]).map((t) => '<i style="flex-grow:' + r.mix[t] + ';background:' + COL[t] + '">' + (sh(r, t) >= 9 ? Math.round(sh(r, t)) + '%' : '') + '</i>').join('') + '</div><div class="ah-n"><b>' + r.n + '</b><small>pitches' + (r.n < 20 ? ', small sample' : '') + '</small></div>' : '<div class="ah-none">No pitches' + who + '</div>') + '</div>').join('') + '</div>' +
+      '<div class="hm-tw"><table class="pm-t"><thead><tr><th>Pitch</th>' + G.map((g) => '<th>' + g + '</th>').join('') + '</tr></thead><tbody>' + T.map((t) => '<tr><th scope="row"><span class="hm-dot" style="background:' + COL[t] + '"></span>' + t + '</th>' + R.map((r) => '<td>' + (r ? '<b>' + sh(r, t).toFixed(1) + '%</b> <small>' + (r.mix[t] || 0) + '</small>' : '—') + '</td>').join('') + '</tr>').join('') + '<tr><th scope="row">Strike %</th>' + R.map((r) => '<td>' + (r && r.strike_pct != null ? r.strike_pct.toFixed(1) + '%' : '—') + '</td>').join('') + '</tr></tbody></table></div>';
+    el.onclick = (e) => { const q = e.target.closest('[data-ahead]'); if (!q) return; side = q.dataset.ahead; dash.refresh(); const n = el.querySelector('[data-ahead="' + side + '"]'); if (n) n.focus({ preventScroll: true }); };
+  });
+})();

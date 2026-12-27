@@ -110,7 +110,7 @@
   } : {
     's-overview': [(c) => c.ip + ' innings, ' + n0(c.bf) + ' batters official · ' + n0(c.pitches) + ' pitches from Synergy', 'ERA, FIP and K / BB are official. The rest is Synergy, so rates can differ by a few tenths.'],
     's-arsenal': syn(), 'a-rv': syn('Synergy counts times MLB run values.'), 'a-seq': syn(), 's-location': loc('The rest were never tagged with a location.'),
-    's-counts': syn(), 'a-put': [(c) => n0(c.two_strike) + ' two-strike pitches · Synergy', EACH], 'a-11': syn(), 'a-pred': syn(), 's-platoon': syn(), 's-situations': syn(),
+    's-counts': syn(), 'a-put': [(c) => n0(c.two_strike) + ' two-strike pitches · Synergy', EACH], 'a-11': syn(), 'a-pred': syn(), 'a-ahead': syn(), 's-platoon': syn(), 's-situations': syn(),
     'a-comp': txt('Opponents: NAIA stats site, full season · Results: Synergy', EACH), 's-games': [(c) => n0(c.app) + ' official games · Synergy', 'One game is never enough to judge a pitcher.'], 'a-stam': syn(), 'a-trend': syn('Early months are thin for most relievers.'),
     'v-deep': ['d-', (c) => n0(c.pa) + ' batters · ' + n0(c.pitches) + ' pitches · Synergy, Dec 22 export', 'Greyed numbers rest on fewer than 30.'],
     'v-compare': txt('Everyone is listed, no minimum · Official stats and Synergy', 'Pitchers under 60 batters are marked as small samples.'),
