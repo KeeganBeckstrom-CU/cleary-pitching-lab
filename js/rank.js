@@ -129,19 +129,19 @@
   const s = (side, g, k, label, fmt, hi, what, u, opp) => SY.push({ id: 's' + side + '.' + k, side, k, g: g, label, fmt, hi, what, u, syn: 1, opp });
   G = 'Synergy: stuff and strikes';
   [['fb_velo', 'Fastball velo', 'mph', 1, 'Average fastball in games.', '', 'op'], ['fb_max', 'Fastball max', 'mph', 1, 'Hardest fastball in a game.', ''], ['strike_pct', 'Strike %', 'pct', 1, 'Strikes per pitch.'], ['fps_pct', 'First-pitch strike %', 'pct', 1, 'First pitches that were strikes.', 'first pitches'],
-    ['won11_pct', '1-1 pitch won', 'pct', 1, '1-1 pitches that became a strike or an out.', '1-1 counts'], ['whiff_pct', 'Whiff %', 'pct', 1, 'Swings that missed.', 'swings', 'op'], ['csw_pct', 'CSW %', 'pct', 1, 'Called strikes plus whiffs per pitch.'], ['swstr_pct', 'Swinging strike %', 'pct', 1, 'Whiffs per pitch.'],
+    ['won11_pct', '1-1 pitch won', 'pct', 1, '1-1 pitches that became a strike or an out.', '1-1 counts'], ['won01_pct', '0-1 to 0-2 %', 'pct', 1, '0-1 pitches that made it 0-2. A strike not put in play.', '0-1 pitches'], ['whiff_pct', 'Whiff %', 'pct', 1, 'Swings that missed.', 'swings', 'op'], ['csw_pct', 'CSW %', 'pct', 1, 'Called strikes plus whiffs per pitch.'], ['swstr_pct', 'Swinging strike %', 'pct', 1, 'Whiffs per pitch.'],
     ['putaway_pct', 'Putaway %', 'pct', 1, 'Two-strike pitches that finished a strikeout.', 'two-strike pitches'], ['zone_pct', 'Zone %', 'pct', 1, 'Pitches in the strike zone.', '', 'op'], ['heart_pct', 'Heart of the zone %', 'pct', 0, 'Pitches right down the middle.'],
     ['o_swing_pct', 'Chase %', 'pct', 1, 'Pitches off the plate that hitters swung at.', '', 'op'], ['z_contact_pct', 'Zone contact %', 'pct', 0, 'Swings in the zone that made contact.'], ['guess_pct', 'Predictability', 'pct', 0, 'How often a hitter could guess the pitch type from the count.']]
     .forEach(([k, l, f, hi, w, u, o]) => s('p', G, k, l, f, hi, w, u || 'pitches', o));
   G = 'Synergy: contact and value';
   [['gb_pct', 'Ground-ball %', 'pct', 1, 'Balls in play on the ground, bunts left out.', 'balls in play'], ['ld_pct', 'Line-drive %', 'pct', 0, 'Balls in play hit on a line.', 'balls in play'], ['air_pct', 'Fly-ball %', 'pct', 0, 'Balls in play in the air.', 'balls in play'],
     ['rv100', 'Runs saved / 100 pitches', 'sgn', 1, 'Runs saved per 100 pitches from counts and results.', 'pitches'], ['opp_index', 'Strength of hitters faced', 'int', 1, 'Average opponent index of the lineups he faced. 100 is an average NAIA lineup.', 'batters'], ['woba_adj', 'wOBA allowed, adjusted for opponents', 'avg', 0, 'wOBA allowed after adjusting for the lineups he faced.', 'batters'],
-    ['woba_high', 'High-pressure wOBA', 'avg', 0, 'wOBA allowed when the game was close and late.', 'batters'], ['tto_pen', 'Second-look penalty', 'sg3', 0, 'How much better hitters got the second time they saw him that day.', 'batters'], ['fip_proj', '2027 projected FIP', 'n2', 0, 'Projection from 2026, pulled toward average for small samples.', 'batters']]
+    ['woba_high', 'High-pressure wOBA', 'avg', 0, 'wOBA allowed when the game was close and late.', 'batters'], ['tto_pen', 'Second-look penalty', 'sg3', 0, 'How much better hitters got the second time they saw him that day.', 'second looks'], ['fip_proj', '2027 projected FIP', 'n2', 0, 'Projection from 2026, pulled toward average for small samples.', 'batters']]
     .forEach(([k, l, f, hi, w, u]) => s('p', G, k, l, f, hi, w, u));
   ['Fastball', 'Slider', 'Curveball', 'Changeup', 'Cutter'].forEach((pt) => [['velo', 'velo', 'mph', 1, 'Average speed.'], ['vmax', 'max velo', 'mph', 1, 'Hardest one.'], ['usage_pct', 'usage', 'pct', 1, 'Share of his pitches.'], ['strike_pct', 'strike %', 'pct', 1, 'Strikes per pitch.'], ['whiff_pct', 'whiff %', 'pct', 1, 'Swings that missed.'], ['csw_pct', 'CSW %', 'pct', 1, 'Called strikes plus whiffs per pitch.'], ['avg', 'opponent AVG', 'avg', 0, 'Batting average when the at-bat ended on it.']]
     .forEach(([k, l, f, hi, w]) => s('p', 'Synergy: ' + pt.toLowerCase(), pt + '.' + k, pt + ' ' + l, f, hi, w + ' Pitch types are Synergy’s tags.', pt.toLowerCase() + 's')));
   G = 'Synergy: swing decisions';
-  [['chase_pct', 'Chase %', 0, 'Pitches off the plate he swung at.', 'located pitches', 'oh'], ['z_swing_pct', 'Zone swing %', 1, 'Strikes he swung at.', 'located pitches', 'oh'], ['swing_pct', 'Swing %', 1, 'Pitches he swung at.', 'pitches'], ['fp_swing_pct', 'First-pitch swing %', 1, 'First pitches he swung at.', 'at-bats'], ['zone_pct', 'Zone % seen', 1, 'Pitches he saw in the zone.', 'located pitches'], ['called_pct', 'Called strike %', 0, 'Pitches taken for a strike.', 'pitches'], ['two_k_pct', 'Strikeout % with two strikes', 0, 'At-bats that reached two strikes and ended in a strikeout.', 'at-bats']]
+  [['chase_pct', 'Chase %', 0, 'Pitches off the plate he swung at.', 'located pitches', 'oh'], ['z_swing_pct', 'Zone swing %', 1, 'Strikes he swung at.', 'located pitches', 'oh'], ['swing_pct', 'Swing %', 1, 'Pitches he swung at.', 'pitches'], ['fp_swing_pct', 'First-pitch swing %', 1, 'First pitches he swung at.', 'at-bats'], ['zone_pct', 'Zone % seen', 1, 'Pitches he saw in the zone.', 'located pitches'], ['called_pct', 'Called strike %', 0, 'Pitches taken for a strike.', 'pitches'], ['two_k_pct', 'Strikeout % with two strikes', 0, 'At-bats that reached two strikes and ended in a strikeout.', 'two-strike at-bats']]
     .forEach(([k, l, hi, w, u, o]) => s('h', G, k, l, 'pct', hi, w, u, o));
   s('h', G, 'p_per_pa', 'Pitches / plate appearance', 'n2', 1, 'How many pitches he makes them throw.', 'at-bats');
   G = 'Synergy: bat to ball';
@@ -204,32 +204,44 @@
   const reportLink = (S, id) => (S.side === 'h' ? 'hitting.html?hitter=' : 'index.html?pitcher=') + encodeURIComponent(id) + '&roster=all#v-staff';
   const synId = (side, n) => { const last = n.split(' ').slice(-1)[0], r = R.syn[side].find((x) => x.n === n) || R.syn[side].find((x) => x.n.split(' ').slice(-1)[0] === last && x.n[0] === n[0]); return r && r.id; };
 
-  const teamCsw = () => { const L = R.syn.p.filter((x) => x.v.csw_pct); return L.reduce((a, x) => a + x.v.csw_pct[0] * x.v.csw_pct[1], 0) / L.reduce((a, x) => a + x.v.csw_pct[1], 0); };
   function draw() {
     use(st.season); const S = cur(), yr = st.season; st.stat = S.id;
     document.querySelectorAll('[data-season]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.season === yr)));
     $('#rkPickName').textContent = S.label;
+    const PB = S.syn && R.pbp && R.pbp.s[S.id] ? R.pbp : null, more = PB && !PB.s[S.id].part && PB.on.length > 1;      // more: lists past the WHAC are in
     const teamMode = !S.syn && !S.fall && (S.teamOnly || (st.mode === 'teams' && !S.noTeam));
     let tiles = '', cols = '', ctl = '', note = '', tabs = [];
     const LV = [{ k: 'po', name: 'Playoff teams', tab: 'Playoffs', txt: 'made the NAIA tournament' }, { k: 'ws', name: 'World Series teams', tab: 'World Series', txt: 'made it to Lewiston' }].filter((l) => teams.some((x) => x[l.k]));
     const lvNote = LV.length ? ' Playoff teams are the ' + teams.filter((x) => x.po).length + ' that made the ' + yr + ' NAIA tournament, and World Series teams are the last ' + teams.filter((x) => x.ws).length + '. We are mixed into both lists to show where we would land.' : '';
     if (S.fall || S.syn) {
-      const src = S.fall ? F.fall : R.syn[S.side], rows = rank(src.filter((x) => x.v[S.k]).map((x) => ({ n: x.n, v: x.v[S.k][0], cu: 1, sub: (S.u && x.v[S.k][1] ? Math.round(x.v[S.k][1]).toLocaleString() + ' ' + S.u : '') + (S.fall ? '' : (x.g === 'Returning' ? ' · back in 2027' : '')), jump: S.fall ? null : reportLink(S, x.id) })), S);
+      const src = S.fall ? F.fall : R.syn[S.side], least = PB ? PB.s[S.id].need : 0, rows = rank(src.filter((x) => x.v[S.k] && x.v[S.k][1] >= least).map((x) => ({ n: x.n, v: x.v[S.k][0], cu: 1, sub: (S.u && x.v[S.k][1] ? Math.round(x.v[S.k][1]).toLocaleString() + ' ' + S.u : '') + (S.fall ? '' : (x.g === 'Returning' ? ' · back in 2027' : '')), jump: S.fall ? null : reportLink(S, x.id) })), S);
       const vals = rows.map((r) => r.v).sort((a, b) => a - b), med = vals.length ? vals[vals.length >> 1] : null;
       tiles = tile('Best', rows[0] ? FM[S.fmt](rows[0].v) : '—', rows[0] ? esc(rows[0].n) : '') + tile('Middle of the ' + (S.side === 'h' ? 'lineup' : 'staff'), med == null ? '—' : FM[S.fmt](med), rows.length + ' ranked');
       cols = col('cu', S.fall ? 'Fall staff' : S.side === 'h' ? 'Cleary hitters' : 'Cleary pitchers', 'Ranked against each other', rows, S, { wide: !S.opp });
       if (S.opp) { const o = rank(R.syn[S.opp].filter((x) => x.v[S.k]).map((x) => ({ n: x.n, v: x.v[S.k][0], sub: 'against us' })), S); cols += col('opp', '2026 opponents', S.opp === 'oh' ? 'Their hitters, in games against us' : 'Their pitchers, in games against us', o, S); tabs = ['Cleary', 'Opponents']; }
-      const CW = S.id === 'sp.csw_pct' && R.csw;      // the one Synergy stat we can also work out for the rest of the WHAC
-      if (CW) {
-        const W = rank(CW.players.map((x) => ({ n: x.n, v: x.v, cu: x.cu, sub: x.t + ' · ' + x.p.toLocaleString() + ' pitches', jump: x.cu && synId('p', x.n) ? reportLink(S, synId('p', x.n)) : null })), S), wr = new Map(W.map((r) => [r.n, r.rk]));
-        rows.forEach((r) => { if (wr.has(r.n)) r.sub2 = 'WHAC ' + ord(wr.get(r.n)); });
-        const TW = rank(CW.teams.map((x) => ({ n: x.t, v: x.t === 'Cleary' ? teamCsw() : x.v, cu: x.t === 'Cleary' ? 1 : 0, sub: (x.t === 'Cleary' ? 'every game, Synergy' : x.g + ' games') })), S);
-        tiles += tile('WHAC average', FM.pct(CW.avg), CW.pitches.toLocaleString() + ' pitches');
-        cols = col('cu', 'Cleary pitchers', 'Ranked against each other', rows, S, {}) + col('wh', 'WHAC', W.length + ' pitchers with ' + CW.min + '+ pitches', W, S, { jump: 1 }) + col('na', 'WHAC teams', 'Whole staffs', TW, S, {});
-        tabs = ['Cleary', 'WHAC', 'WHAC teams'];
+      if (PB) {      // Synergy only covers our games; the NAIA play-by-play has the same stat for other teams
+        const X = PB.s[S.id], ki = 2 + 2 * PB.k[S.side].indexOf(S.id), on = X.part ? ['wh'] : PB.on, TM = R.teams, fm = FM[S.fmt];
+        const NM = { wh: ['WHAC', 'WHAC'], na: ['NAIA', 'NAIA'], po: ['Playoff teams', 'Playoffs'], ws: ['World Series teams', 'World Series'] }, IN = { wh: (t) => t.w, na: () => 1, po: (t) => t.po, ws: (t) => t.ws }, KS = ['wh', 'na', 'po', 'ws'].filter((k) => on.includes(k));
+        const ours = src.filter((x) => x.v[S.k] && x.v[S.k][1] >= X.need).map((x) => ({ n: x.n, v: x.v[S.k][0], cu: 1, wh: 1, sub: 'Cleary · ' + x.v[S.k][1].toLocaleString() + ' ' + X.unit, jump: reportLink(S, x.id) }));
+        const them = PB[S.side].filter((a) => a[ki] != null).map((a) => ({ n: a[0], v: a[ki], tm: TM[a[1]], wh: TM[a[1]].w, sub: TM[a[1]].n + ' · ' + a[ki + 1].toLocaleString() + ' ' + X.unit }));
+        const PL = KS.map((k) => rank(them.filter((r) => IN[k](r.tm)).concat(ours).map((r) => ({ ...r })), S)), RK = PL.map((L) => new Map(L.filter((r) => r.cu).map((r) => [r.n, r.rk])));
+        const TL = KS.map((k) => rank(X.t.filter((t) => IN[k](TM[t[0]]) && t[2] >= 8 && !TM[t[0]].u).map((t) => ({ n: TM[t[0]].n, v: t[1], wh: TM[t[0]].w, sub: t[2] + ' games' })).concat([{ n: 'Cleary', v: X.cu, cu: 1, wh: 1, sub: 'every game, Synergy' }]), S));
+        const under = src.filter((x) => x.v[S.k] && x.v[S.k][1] < X.need).map((x) => ({ n: x.n, v: x.v[S.k][0], cu: 1, sub: x.v[S.k][1].toLocaleString() + ' ' + X.unit, jump: reportLink(S, x.id) })).sort((a, b) => (S.hi ? b.v - a.v : a.v - b.v));
+        const wT = TL[0].find((r) => r.cu);
+        rows.forEach((r) => { const p = KS.map((k, i) => (RK[i].has(r.n) ? NM[k][1] + ' ' + ord(RK[i].get(r.n)) : '')).filter(Boolean); if (p.length) r.sub2 = p.join(' · '); });
+        tiles = tile('Cleary as a team', fm(X.cu), ord(wT.rk) + ' of ' + TL[0].length + ' in the WHAC', 'cu') + KS.map((k) => tile(NM[k][0].replace(' teams', '') + ' average', fm(X.avg[k][0]), X.avg[k][1].toLocaleString() + ' ' + X.unit)).join('') + tile('Our best', rows[0] ? fm(rows[0].v) : '—', rows[0] ? esc(rows[0].n) : '');
+        const cuCol = col('cu', S.side === 'h' ? 'Cleary hitters' : 'Cleary pitchers', rows.length + ' ranked, ' + X.need + '+ ' + X.unit, rows, S, { rest: under, restTxt: 'Under the minimum, not ranked' }), word = S.side === 'h' ? ' hitters' : ' pitchers';
+        const opp = S.opp ? col('opp', '2026 opponents', S.opp === 'oh' ? 'Their hitters, in games against us' : 'Their pitchers, in games against us', rank(R.syn[S.opp].filter((x) => x.v[S.k]).map((x) => ({ n: x.n, v: x.v[S.k][0], sub: 'against us' })), S), S) : '';
+        const pc = (k, i) => col(k, NM[k][0], PL[i].length.toLocaleString() + word + ', ' + X.need + '+ ' + X.unit, PL[i], S, { jump: 1, wh: k !== 'wh' }), tc = (k, i) => col(more ? k : 'na', more ? NM[k][0] : 'WHAC teams', more ? TL[i].length + ' teams' : S.side === 'h' ? 'Whole lineups' : 'Whole staffs', TL[i], S, { jump: more, wh: more && k !== 'wh' });
+        if (more && st.mode === 'teams') { cols = opp + KS.map(tc).join(''); tabs = (opp ? ['Opponents'] : []).concat(KS.map((k) => NM[k][1])); }
+        else { cols = cuCol + KS.map(pc).join('') + (more ? '' : tc('wh', 0) + opp); tabs = ['Cleary', ...KS.map((k) => NM[k][1])].concat(more ? [] : ['WHAC teams', ...(opp ? ['Opponents'] : [])]); }
+        if (more) ctl = seg('Players or teams', [['players', 'Players'], ['teams', 'Teams']], st.mode, 'mode');
       }
       note = S.fall ? 'Game charts, bullpen charts and every Rapsodo pitch from the fall (3,120). The small number is how many pitches the stat rests on. ' + (LIVE ? 'For official 2027 stats, pick one from the Pitching, Hitting or Team lists.' : 'The WHAC and NAIA lists show up here once 2027 games are on the NAIA stats site.') : 'This comes from Synergy video, which we only have for Cleary games, so there is no WHAC or NAIA ranking for it. Small samples swing a lot, so check the count under each name.';
-      if (S.id === 'sp.csw_pct' && R.csw) note = 'Our numbers come from Synergy. The rest of the WHAC comes from the NAIA play-by-play, where scorers mark called and swinging strikes. ' + R.csw.games + ' games had every pitch marked, so most pitchers are missing some outings. Checked on our own staff over ' + R.csw.check[2].toLocaleString() + ' pitches: scorers ' + R.csw.check[0] + '%, Synergy ' + R.csw.check[1] + '%. One pitcher can be off by a point or so.';
+      if (PB) {
+        const X = PB.s[S.id], c = X.chk, fm = FM[S.fmt], at = /woba|tto|pull|cent|oppo/.test(S.id);
+        note = 'Our numbers come from Synergy. Other teams come from the NAIA play-by-play, ' + (at ? 'in the ' + PB.games.pa.toLocaleString() + ' games where the plays match the box score' : 'in the ' + PB.games.pitch.toLocaleString() + ' games where the scorer marked every pitch, so most players are missing some games') + '. Checked on our own ' + (S.side === 'h' ? 'lineup' : 'staff') + ' over ' + c.n.toLocaleString() + ' ' + X.unit + ': scorers ' + fm(c.a) + ', Synergy ' + fm(c.b) + '.' + (c.off != null ? ' One player is usually within ' + (S.fmt === 'pct' ? c.off + ' point' + (c.off === 1 ? '' : 's') : FM[S.fmt === 'sg3' ? 'avg' : S.fmt](c.off)) + '.' : '') + (X.part ? ' Only WHAC hitters whose batting side is on their roster page.' : '') + (/tto|woba_high/.test(S.id) ? ' These are small samples, so treat the order loosely.' : '');
+      }
     } else if (teamMode) {
       const val = (x) => (S.side === 't' ? S.f(x) : S.f(x[S.side])), vol = (x) => (S.vol && S.side === 't' ? S.vol(x) : (S.side === 'p' ? x.p.gp : x.h.gp) + ' games');
       const mkT = (L) => L.map((x) => ({ n: x.n, v: val(x), cu: x.u, wh: x.w, o: x.o, sub: vol(x) }));
@@ -269,7 +281,7 @@
     if (st.col >= tabs.length) st.col = 0;
     $('#rkTabs').innerHTML = tabs.map((x, i) => '<button type="button" data-c="' + i + '" aria-pressed="' + (i === st.col) + '">' + x + '</button>').join(''); $('#rkTabs').hidden = tabs.length < 2;
     showCol(); list();
-    const u = new URLSearchParams(); u.set('stat', S.id); if (yr === 2027) u.set('season', '2027'); if (teamMode && !S.teamOnly) u.set('mode', 'teams'); if (st.min && st.min !== defs()[S.side]) u.set('min', st.min);
+    const u = new URLSearchParams(); u.set('stat', S.id); if (yr === 2027) u.set('season', '2027'); if ((teamMode && !S.teamOnly) || (more && st.mode === 'teams')) u.set('mode', 'teams'); if (st.min && st.min !== defs()[S.side]) u.set('min', st.min);
     history.replaceState(null, '', location.pathname + '?' + u); document.title = S.label + ' ranks · Cleary Lab';
   }
   function showCol() { [...document.querySelectorAll('.rk-col')].forEach((c, i) => c.classList.toggle('on', i === st.col)); }
