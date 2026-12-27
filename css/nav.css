@@ -436,3 +436,7 @@ body.src-on .bn-lab .src-tag { margin-top: 1px; }
 .ah-bar i { min-width: 3px; flex-basis: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #06142c; font: 700 15px/1 var(--font-sans); font-style: normal; }
 .ah-none { color: var(--muted); font: 400 14px/1.4 var(--font-sans); }
 @media (max-width: 640px) { .ah-row { grid-template-columns: 1fr auto; gap: 6px 10px; } .ah-l b, .ah-l small { display: inline; } .ah-l small { margin-left: 8px; } .ah-n { text-align: right; } .ah-n b { display: inline; font-size: 14px; } .ah-n small { margin-left: 4px; } .ah-bar { grid-column: 1 / -1; grid-row: 2; } .ah-none { grid-column: 1 / -1; } }
+
+/* season row at the bottom of the game logs */
+.hm .hm-tw tfoot td { border-top: 2px solid rgba(122,190,255,.45); border-bottom: 0; background: #0a2350; color: #fff; font-weight: 700; }
+.hm .hm-tw tfoot td:first-child { position: sticky; left: 0; z-index: 2; background: #0a2350; }

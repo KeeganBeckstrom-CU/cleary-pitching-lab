@@ -77,6 +77,18 @@ dash.draw('tbl', (tb) => {
     return tr;
   });
   tb.replaceChildren(...rows);
+  // season row: counts add up the games above; rates are the season figure, since averaging the games would be wrong
+  if (table.dataset.total) {
+    let ft = table.tFoot; if (ft) ft.remove();
+    const sd = dash.data(table.dataset.total), f = table.dataset.filter, me = sd.status === 'ok' && sd.data.find((r) => r[f] === window.hmPitcher());
+    if (me && data.length) {
+      ft = table.createTFoot(); const tr = ft.insertRow();
+      cols.forEach((c, i) => {
+        const td = tr.insertCell(); if (c.cls) td.classList.add(c.cls);
+        td.textContent = i === 0 ? 'Season' : c.f === 'opp' ? data.length + (data.length === 1 ? ' game charted' : ' games charted') : window.hmFmt(c.fmt === 'int' ? data.reduce((a, r) => a + (+r[c.f] || 0), 0) : me[c.f], c.fmt);
+      });
+    }
+  }
 });
 
 // location heat grid
