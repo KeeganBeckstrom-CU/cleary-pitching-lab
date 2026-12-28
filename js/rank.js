@@ -204,13 +204,14 @@
   const reportLink = (S, id) => (S.side === 'h' ? 'hitting.html?hitter=' : 'index.html?pitcher=') + encodeURIComponent(id) + '&roster=all#v-staff';
   const synId = (side, n) => { const last = n.split(' ').slice(-1)[0], r = R.syn[side].find((x) => x.n === n) || R.syn[side].find((x) => x.n.split(' ').slice(-1)[0] === last && x.n[0] === n[0]); return r && r.id; };
 
+  let covOpen = false;
   function draw() {
     use(st.season); const S = cur(), yr = st.season; st.stat = S.id;
     document.querySelectorAll('[data-season]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.season === yr)));
     $('#rkPickName').textContent = S.label;
     const PB = S.syn && R.pbp && R.pbp.s[S.id] ? R.pbp : null, more = PB && !PB.s[S.id].part && PB.on.length > 1;      // more: lists past the WHAC are in
     const teamMode = !S.syn && !S.fall && (S.teamOnly || (st.mode === 'teams' && !S.noTeam));
-    let tiles = '', cols = '', ctl = '', note = '', tabs = [];
+    let tiles = '', cols = '', ctl = '', note = '', cov = '', tabs = [];
     const LV = [{ k: 'po', name: 'Playoff teams', tab: 'Playoffs', txt: 'made the NAIA tournament' }, { k: 'ws', name: 'World Series teams', tab: 'World Series', txt: 'made it to Lewiston' }].filter((l) => teams.some((x) => x[l.k]));
     const lvNote = LV.length ? ' Playoff teams are the ' + teams.filter((x) => x.po).length + ' that made the ' + yr + ' NAIA tournament, and World Series teams are the last ' + teams.filter((x) => x.ws).length + '. We are mixed into both lists to show where we would land.' : '';
     if (S.fall || S.syn) {
@@ -221,11 +222,11 @@
       if (S.opp) { const o = rank(R.syn[S.opp].filter((x) => x.v[S.k]).map((x) => ({ n: x.n, v: x.v[S.k][0], sub: 'against us' })), S); cols += col('opp', '2026 opponents', S.opp === 'oh' ? 'Their hitters, in games against us' : 'Their pitchers, in games against us', o, S); tabs = ['Cleary', 'Opponents']; }
       if (PB) {      // Synergy only covers our games; the NAIA play-by-play has the same stat for other teams
         const X = PB.s[S.id], ki = 2 + 2 * PB.k[S.side].indexOf(S.id), on = X.part ? ['wh'] : PB.on, TM = R.teams, fm = FM[S.fmt];
-        const NM = { wh: ['WHAC', 'WHAC'], na: ['NAIA', 'NAIA'], po: ['Playoff teams', 'Playoffs'], ws: ['World Series teams', 'World Series'] }, IN = { wh: (t) => t.w, na: () => 1, po: (t) => t.po, ws: (t) => t.ws }, KS = ['wh', 'na', 'po', 'ws'].filter((k) => on.includes(k));
+        const NM = { wh: ['WHAC', 'WHAC'], na: ['NAIA', 'NAIA'], po: ['Playoff teams', 'Playoffs'], ws: ['World Series teams', 'World Series'] }, IN = { wh: (t) => t.w, na: () => 1, po: (t) => t.po, ws: (t) => t.ws }, KS = ['wh', 'na', 'po', 'ws'].filter((k) => on.includes(k)), atBat = /woba|tto|pull|cent|oppo/.test(S.id);
         const ours = src.filter((x) => x.v[S.k] && x.v[S.k][1] >= X.need).map((x) => ({ n: x.n, v: x.v[S.k][0], cu: 1, wh: 1, sub: 'Cleary · ' + x.v[S.k][1].toLocaleString() + ' ' + X.unit, jump: reportLink(S, x.id) }));
         const them = PB[S.side].filter((a) => a[ki] != null).map((a) => ({ n: a[0], v: a[ki], tm: TM[a[1]], wh: TM[a[1]].w, sub: TM[a[1]].n + ' · ' + a[ki + 1].toLocaleString() + ' ' + X.unit }));
         const PL = KS.map((k) => rank(them.filter((r) => IN[k](r.tm)).concat(ours).map((r) => ({ ...r })), S)), RK = PL.map((L) => new Map(L.filter((r) => r.cu).map((r) => [r.n, r.rk])));
-        const TL = KS.map((k) => rank(X.t.filter((t) => IN[k](TM[t[0]]) && t[2] >= 8 && !TM[t[0]].u).map((t) => ({ n: TM[t[0]].n, v: t[1], wh: TM[t[0]].w, sub: t[2] + ' games' })).concat([{ n: 'Cleary', v: X.cu, cu: 1, wh: 1, sub: 'every game, Synergy' }]), S));
+        const TL = KS.map((k) => rank(X.t.filter((t) => IN[k](TM[t[0]]) && t[2] >= 8 && !TM[t[0]].u).map((t) => ({ n: TM[t[0]].n, v: t[1], wh: TM[t[0]].w, sub: t[2] + ' of ' + PB.tg[t[0]][0] + (atBat ? ' games' : ' games with pitches') })).concat([{ n: 'Cleary', v: X.cu, cu: 1, wh: 1, sub: 'every game, Synergy' }]), S));
         const under = src.filter((x) => x.v[S.k] && x.v[S.k][1] < X.need).map((x) => ({ n: x.n, v: x.v[S.k][0], cu: 1, sub: x.v[S.k][1].toLocaleString() + ' ' + X.unit, jump: reportLink(S, x.id) })).sort((a, b) => (S.hi ? b.v - a.v : a.v - b.v));
         const wT = TL[0].find((r) => r.cu);
         rows.forEach((r) => { const p = KS.map((k, i) => (RK[i].has(r.n) ? NM[k][1] + ' ' + ord(RK[i].get(r.n)) : '')).filter(Boolean); if (p.length) r.sub2 = p.join(' · '); });
@@ -235,12 +236,18 @@
         const pc = (k, i) => col(k, NM[k][0], PL[i].length.toLocaleString() + word + ', ' + X.need + '+ ' + X.unit, PL[i], S, { jump: 1, wh: k !== 'wh' }), tc = (k, i) => col(more ? k : 'na', more ? NM[k][0] : 'WHAC teams', more ? TL[i].length + ' teams' : S.side === 'h' ? 'Whole lineups' : 'Whole staffs', TL[i], S, { jump: more, wh: more && k !== 'wh' });
         if (more && st.mode === 'teams') { cols = opp + KS.map(tc).join(''); tabs = (opp ? ['Opponents'] : []).concat(KS.map((k) => NM[k][1])); }
         else { cols = cuCol + KS.map(pc).join('') + (more ? '' : tc('wh', 0) + opp); tabs = ['Cleary', ...KS.map((k) => NM[k][1])].concat(more ? [] : ['WHAC teams', ...(opp ? ['Opponents'] : [])]); }
+        // how much of the play-by-play this stat could use, always in view
+        const wy = PB.why, tot = PB.total, sh = (n) => (100 * n / tot < 1 ? '<1' : Math.round(100 * n / tot)) + '%', gi = atBat ? 2 : 1;
+        const parts = atBat ? [['a', 'Plays match the box score (used here)', wy.pa_full], ['b', 'Plays do not add up to the box score', wy.pa_off || 0], ['d', 'Few or no plays posted', wy.pa_none || 0]] : [['a', 'Every pitch marked (used here)', wy.full], ['b', 'Plays, but no pitches', wy.plays], ['c', 'Pitches marked partway, or not reliably', wy.part || 0], ['d', 'Few or no plays posted', wy.none || 0]];
+        const grp = KS.map((k) => { let a = 0, b = 0; TM.forEach((t, i) => { if (IN[k](t)) { a += PB.tg[i][gi]; b += PB.tg[i][0]; } }); return '<span>' + NM[k][1] + ' <b>' + Math.round(100 * a / b) + '%</b></span>'; }).join('');
+        const out = X.t.filter((t) => KS.some((k) => IN[k](TM[t[0]])) && t[2] < 8 && !TM[t[0]].u).map((t) => TM[t[0]].n + ' (' + t[2] + ' of ' + PB.tg[t[0]][0] + ')');
+        cov = '<section class="rk-cov" aria-label="How much data is behind this"><h2>' + parts[0][2].toLocaleString() + ' of ' + tot.toLocaleString() + ' games ' + (atBat ? 'have usable plays' : 'have every pitch marked') + '</h2><div class="rk-covbar" aria-hidden="true">' + parts.map((q) => '<i class="' + q[0] + '" style="flex-grow:' + q[2] + '"></i>').join('') + '</div><ul>' + parts.map((q) => '<li><i class="' + q[0] + '"></i><span>' + q[1] + '</span><b>' + q[2].toLocaleString() + '</b><em>' + sh(q[2]) + '</em></li>').join('') + '</ul><p class="rk-covg">Share of games used: ' + grp + '<span>Cleary: Synergy</span></p><details' + (covOpen ? ' open' : '') + '><summary>Why not every game?</summary><p>' + (atBat ? 'This stat only needs the result of each at-bat. A game is left out when its plays are missing or do not match its own box score.' : 'Nearly every game has play-by-play, but marking each pitch is up to the scorer, usually the home team\'s. Some write "singled (1-2 KFB)", where the letters are the pitches. Others only write "singled".') + ' Most teams have a mix, so most players are missing some games.</p>' + (out.length ? '<p>Not in the team ranks, fewer than 8 usable games: ' + esc(out.join(', ')) + '.</p>' : '') + '</details></section>';
         if (more) ctl = seg('Players or teams', [['players', 'Players'], ['teams', 'Teams']], st.mode, 'mode');
       }
       note = S.fall ? 'Game charts, bullpen charts and every Rapsodo pitch from the fall (3,120). The small number is how many pitches the stat rests on. ' + (LIVE ? 'For official 2027 stats, pick one from the Pitching, Hitting or Team lists.' : 'The WHAC and NAIA lists show up here once 2027 games are on the NAIA stats site.') : 'This comes from Synergy video, which we only have for Cleary games, so there is no WHAC or NAIA ranking for it. Small samples swing a lot, so check the count under each name.';
       if (PB) {
         const X = PB.s[S.id], c = X.chk, fm = FM[S.fmt], at = /woba|tto|pull|cent|oppo/.test(S.id);
-        note = 'Our numbers come from Synergy. Other teams come from the NAIA play-by-play, ' + (at ? 'in the ' + PB.games.pa.toLocaleString() + ' games where the plays match the box score' : 'in the ' + PB.games.pitch.toLocaleString() + ' games where the scorer marked every pitch, so most players are missing some games') + '. Checked on our own ' + (S.side === 'h' ? 'lineup' : 'staff') + ' over ' + c.n.toLocaleString() + ' ' + X.unit + ': scorers ' + fm(c.a) + ', Synergy ' + fm(c.b) + '.' + (c.off != null ? ' One player is usually within ' + (S.fmt === 'pct' ? c.off + ' point' + (c.off === 1 ? '' : 's') : FM[S.fmt === 'sg3' ? 'avg' : S.fmt](c.off)) + '.' : '') + (X.part ? ' Only WHAC hitters whose batting side is on their roster page.' : '') + (/tto|woba_high/.test(S.id) ? ' These are small samples, so treat the order loosely.' : '');
+        note = 'Our numbers come from Synergy. Other teams come from the NAIA play-by-play, ' + 'using the games counted above. Checked on our own ' + (S.side === 'h' ? 'lineup' : 'staff') + ' over ' + c.n.toLocaleString() + ' ' + X.unit + ': scorers ' + fm(c.a) + ', Synergy ' + fm(c.b) + '.' + (c.off != null ? ' One player is usually within ' + (S.fmt === 'pct' ? c.off + ' point' + (c.off === 1 ? '' : 's') : FM[S.fmt === 'sg3' ? 'avg' : S.fmt](c.off)) + '.' : '') + (X.part ? ' Only WHAC hitters whose batting side is on their roster page.' : '') + (/tto|woba_high/.test(S.id) ? ' These are small samples, so treat the order loosely.' : '');
       }
     } else if (teamMode) {
       const val = (x) => (S.side === 't' ? S.f(x) : S.f(x[S.side])), vol = (x) => (S.vol && S.side === 't' ? S.vol(x) : (S.side === 'p' ? x.p.gp : x.h.gp) + ' games');
@@ -276,6 +283,7 @@
     }
     if (!S.syn && !S.fall && !S.teamOnly && !S.noTeam) ctl = seg('Players or teams', [['players', 'Players'], ['teams', 'Teams']], teamMode ? 'teams' : 'players', 'mode') + ctl;
     $('#rkHead').innerHTML = '<p class="rk-kick">' + yr + ' · ' + (S.fall ? 'Fall staff' : SIDE[S.side]) + ' · ' + esc(S.g) + '</p><h1>' + esc(S.label) + '</h1><p class="rk-what">' + esc(S.what) + ' <b>' + (/usage|break|release|Swing %|Zone % seen|Pull|middle|Opposite|swing %/.test(S.label) && (S.syn || S.fall) && !/Swinging/.test(S.label) ? 'Highest number first. Not good or bad by itself.' : S.hi ? 'Higher is better.' : 'Lower is better.') + '</b></p><div class="rk-tiles">' + tiles + '</div>';
+    $('#rkCov').innerHTML = cov; { const q = $('#rkCov details'); if (q) q.ontoggle = () => { covOpen = q.open; }; }
     $('#rkCtl').innerHTML = ctl; $('#rkCtl').hidden = !ctl;
     $('#rkCols').innerHTML = cols; $('#rkCols').classList.toggle('five', tabs.length === 5); $('#rkNote').textContent = note;
     if (st.col >= tabs.length) st.col = 0;
