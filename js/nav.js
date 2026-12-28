@@ -42,6 +42,11 @@
     if (scrollY > y) window.scrollTo({ top: y, behavior: 'instant' });
   }));
 
+  // ---- phones: the page bar sits outside the sticky header, so nothing up there can pull it off the bottom of the screen
+  const tabs = $('.hm-tabs', bar), small = window.matchMedia('(max-width: 980px)');
+  const dock = () => { if (small.matches) root.appendChild(tabs); else bar.appendChild(tabs); };
+  if (tabs) { dock(); small.addEventListener('change', dock); }
+
   // ---- heights the sticky pieces need
   function measure() {
     root.style.setProperty('--barh', bar.offsetHeight + 'px');
