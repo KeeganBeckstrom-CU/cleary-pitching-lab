@@ -26,7 +26,7 @@ button,a.b{display:flex;align-items:center;justify-content:center;width:100%;min
     <button id="go">Sign in</button><p id="err" role="alert"></p></form>
   <div id="no" hidden><h1 id="noT"></h1><p id="noP"></p><a class="b" id="noA" href="/Cleary-PDP-s/">Open the PDP app</a><button type="button" class="q" id="out">Sign in as someone else</button></div>
 </main>
-<script src="js/vault.js?v=20261231160216"></script>
+<script src="js/vault.js?v=20261231163523"></script>
 <script>
 (function () {
   const PAGE = 'index', $ = (i) => document.getElementById(i), show = (k) => ['wait', 'in', 'no'].forEach((x) => { $(x).hidden = x !== k; });
@@ -37,7 +37,7 @@ button,a.b{display:flex;align-items:center;justify-content:center;width:100%;min
       const s = await LabVault.unlock();
       if (s.who !== 'coach' && PAGE !== 'mine') { location.replace('mine.html'); return; }      // a player goes to his own page
       if (s.who === 'coach' && PAGE === 'mine') { location.replace('index.html'); return; }
-      const html = PAGE === 'mine' ? s.bundle['page.mine'].replace('<head>', '<head><script src="js/vault.js?v=20261231160216"><\/script>') : await LabVault.page(PAGE);
+      const html = PAGE === 'mine' ? s.bundle['page.mine'].replace('<head>', '<head><script src="js/vault.js?v=20261231163523"><\/script>') : await LabVault.page(PAGE);
       document.open(); document.write(html); document.close();
     } catch (e) {
       if (e.message === 'signin') { show('in'); return; }
