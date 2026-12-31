@@ -21,7 +21,7 @@
     try { if (!window.LabVault) return; const c = await LabVault.sb(); if (!c) return; const { data, error } = await c.from('team_data').select('data').eq('id', ROW).maybeSingle(); if (!error && data && data.data) ED = data.data; } catch (e) { /* offline: keep this device's copy */ }
   }
   // only the fields that changed are written, onto the newest copy, so two coaches working on one opponent do not wipe out each other
-  const FIELDS = ['gone', 'b', 't', 'num', 'path', 'type', 'note', 'spot', 'skip', 'add', 'pos'];
+  const FIELDS = ['gone', 'b', 't', 'num', 'path', 'type', 'note', 'spot', 'skip', 'add', 'pos', 'pnote'];
   function put(all, tm, name, patch) { const t = all[tm] = Object.assign({}, all[tm]), k = kn(name), v = Object.assign({ n: name }, t[k]); Object.keys(patch).forEach((f) => { if (patch[f]) v[f] = patch[f]; else delete v[f]; }); if (FIELDS.some((f) => v[f])) t[k] = v; else delete t[k]; }
   let line_ = Promise.resolve(), left = 0;
   function saveEdits(tm, name, patch) { left++; edMsg = 'Saving…'; say(); line_ = line_.then(() => push(tm, name, patch)).then((ok) => { left--; if (left && ok) return; edMsg = ok ? 'Saved for every coach.' : 'Saved on this device only. It could not reach the team database.'; say(); }); }
