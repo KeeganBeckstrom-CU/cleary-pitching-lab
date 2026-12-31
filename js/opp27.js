@@ -20,13 +20,22 @@
     try { ED = JSON.parse(localStorage.getItem(LOCAL) || '{}'); } catch (e) { ED = {}; }
     try { if (!window.LabVault) return; const c = await LabVault.sb(); if (!c) return; const { data, error } = await c.from('team_data').select('data').eq('id', ROW).maybeSingle(); if (!error && data && data.data) ED = data.data; } catch (e) { /* offline: keep this device's copy */ }
   }
-  async function saveEdits() {
+  // only the fields that changed are written, onto the newest copy, so two coaches working on one opponent do not wipe out each other
+  const FIELDS = ['gone', 'b', 't', 'num', 'path', 'type', 'note', 'spot', 'skip', 'add', 'pos'];
+  function put(all, tm, name, patch) { const t = all[tm] = Object.assign({}, all[tm]), k = kn(name), v = Object.assign({ n: name }, t[k]); Object.keys(patch).forEach((f) => { if (patch[f]) v[f] = patch[f]; else delete v[f]; }); if (FIELDS.some((f) => v[f])) t[k] = v; else delete t[k]; }
+  let line_ = Promise.resolve(), left = 0;
+  function saveEdits(tm, name, patch) { left++; edMsg = 'Saving…'; say(); line_ = line_.then(() => push(tm, name, patch)).then((ok) => { left--; if (left && ok) return; edMsg = ok ? 'Saved for every coach.' : 'Saved on this device only. It could not reach the team database.'; say(); }); }
+  const say = () => host.querySelectorAll('.o27-msg').forEach((m) => { m.textContent = edMsg; });
+  async function push(tm, name, patch) {
     try { localStorage.setItem(LOCAL, JSON.stringify(ED)); } catch (e) { /* storage blocked */ }
-    edMsg = 'Saving…'; let ok = false;
-    try { if (window.LabVault) { const c = await LabVault.sb(); if (c) { const { error } = await c.from('team_data').upsert({ id: ROW, data: ED, updated_at: new Date().toISOString() }); ok = !error; } } } catch (e) { /* offline */ }
-    edMsg = ok ? 'Saved for every coach.' : 'Saved on this device only. It could not reach the team database.'; const m = host.querySelector('.o27-msg'); if (m) m.textContent = edMsg;
+    try {
+      if (!window.LabVault) return false; const c = await LabVault.sb(); if (!c) return false;
+      const r = await c.from('team_data').select('data').eq('id', ROW).maybeSingle(); if (r.error) return false;
+      const now = (r.data && r.data.data) || {}; put(now, tm, name, patch);
+      const { error } = await c.from('team_data').upsert({ id: ROW, data: now, updated_at: new Date().toISOString() }); return !error;
+    } catch (e) { return false; }
   }
-  function change(T, name, f) { const t = ED[T.team] = Object.assign({}, ED[T.team]), k = kn(name), v = Object.assign({ n: name }, t[k]); f(v); if (v.gone || v.b || v.t) t[k] = v; else delete t[k]; edMsg = 'Saving…'; draw(); saveEdits(); }
+  function change(T, name, patch, quiet) { put(ED, T.team, name, patch); saveEdits(T.team, name, patch); if (!quiet) draw(); }
   // the team as it stands: their data with the coaches' changes on top
   function live(T0) {
     const m = mineOf(T0), T = Object.assign({}, T0), out = [];
@@ -56,6 +65,27 @@
         (s === 'h' && open === x.name && spr(T, x) ? '<tr class="o27-x"><td colspan="' + (C.length + (both ? 1 : 0)) + '"><div class="o27-xin">' + ScoutCard.hitter(x.name, spr(T, x), SCT.lg) + '</div></td></tr>' : ''); };
     return '<div class="hm-tw"><table class="hm-ctable o27-t' + (edit ? ' ed' : '') + (both ? ' both' : '') + '"><thead><tr>' + A.map(th).join('') + (both ? '<th>Season</th>' : '') + B.map(th).join('') + '</tr></thead><tbody>' + rows.map(row).join('') + '</tbody></table></div>' +
       (hidden && (all || big.length) ? '<button type="button" class="hm-btn sm o27-more">' + (all ? 'Show regulars only' : 'Show ' + hidden + ' more with a small sample') + '</button>' : '');
+  }
+  // ---- the coaches' scouting sheet (js/oppsheet.js)
+  const SHEET = canEdit && !!window.OppSheet, bat = (x) => /(^|\/)\s*(IF|INF|OF|C|1B|2B|3B|SS|LF|CF|RF|UT|UTL|UTIL|DH)\b/i.test(x.pos || '');
+  let addNew = false; const small = window.matchMedia('(max-width: 760px)');
+  const newBats = (T) => T.new.filter(bat);
+  function sheetRows(T) {
+    const sn = season(T), of = (x) => (sn === 'both' ? x.hc || x.h7 || x.h : x['h' + sfx[sn]]), min = 30 * (sn === '27' ? Math.min(1, (T.g7 || 1) / 25) : 1), wantNew = addNew || !T.players.length;
+    const mk = (x, o) => { const e = edOf(T, x), q = spr(T, x); return { x, o: o || {}, s: q || {}, e, num: e.num || x.num || '', tag: tag(x), spray: q ? () => ScoutCard.hitter(x.name, q, SCT.lg) : null }; };
+    const have = T.players.filter((x) => of(x) && of(x).pa > 0).map((x) => mk(x, of(x))), big = have.filter((r) => r.o.pa >= min || r.e.spot), rows = all || !big.length ? have : big;
+    newBats(T).forEach((x) => { if (wantNew || edOf(T, x).spot) rows.push(mk(x)); });
+    const known = new Set(T.players.concat(T.new).map((x) => kn(x.name))), m = mineOf(T); Object.keys(m).forEach((q) => { if (m[q].add && !known.has(q)) rows.push(mk({ name: m[q].n, pos: m[q].pos || '', b: m[q].b, yr: '', st: 'maybe', hand: 1 })); });      // typed in by a coach
+    const k = sort && sort[0], d = sort && sort[1], by = (a, b) => { const u = OppSheet.val(a, k), v = OppSheet.val(b, k); return u == null ? (v == null ? 0 : 1) : v == null ? -1 : (typeof u === 'string' ? u.localeCompare(v) : u - v) * d; };
+    rows.sort(sort ? by : (a, b) => (+a.e.spot || 99) - (+b.e.spot || 99) || (b.o.pa || 0) - (a.o.pa || 0)); return { rows, hidden: have.length - big.length, some: big.length };
+  }
+  const when = (T) => ({ 26: '2026 season', 27: '2027 season', both: '2026 and 2027 added together' }[season(T)]);
+  function sheet(T) {
+    const { rows, hidden, some } = sheetRows(T), nb = newBats(T).length, c = { edit, open, sort };
+    const adder = '<form class="osr-form"><label>Add a hitter<input type="text" name="n" placeholder="Name" autocomplete="off" required></label><label>Pos<input type="text" name="p" maxlength="7" autocomplete="off"></label><button type="submit" class="hm-btn sm">Add</button></form>';
+    if (!rows.length) return '<p class="hm-note">' + (season(T) === '27' ? 'No 2027 games yet. Pick 2026 to see last season.' : 'No player list for this team yet. Type in their hitters here and the sheet builds as you go.') + '</p>' + adder;
+    return OppSheet.lists + '<div class="osr-bar"><button type="button" class="hm-btn osr-go">Print scouting report</button>' + (sort ? '<button type="button" class="hm-btn sm osr-line">Back to lineup order</button>' : '') + (nb && T.players.length ? '<button type="button" class="hm-btn sm osr-add" aria-pressed="' + addNew + '">' + (addNew ? 'Hide' : 'Add') + ' ' + nb + ' new hitters</button>' : '') + '<span class="o27-msg" role="status">' + esc(edMsg) + '</span></div>' + (small.matches ? OppSheet.cards(rows, c) : '<div class="hm-tw">' + OppSheet.grid(rows, c) + '</div>') +
+      '<p class="hm-note">' + OppSheet.KEY + ' 1st P and S/M come from the play-by-play, not Synergy.' + (T.numyr && T.numyr < 2027 ? ' Jersey numbers are from 2026 until their new roster is posted.' : '') + '</p>' + (hidden && (all || some) ? '<button type="button" class="hm-btn sm o27-more">' + (all ? 'Show regulars only' : 'Show ' + hidden + ' more with a small sample') + '</button>' : '') + adder;
   }
   // names only, on purpose: once a player is off the team his 2026 numbers do not matter to us
   function leaving(T) {
@@ -99,7 +129,7 @@
     const nw = T.new.filter((x) => x.yr !== 'Fr'), fr = T.new.filter((x) => x.yr === 'Fr'), li = (x) => juco(T, x) || '<li><b>' + esc(x.name) + '</b> ' + esc([x.pos, x.yr, x.from].filter(Boolean).join(', ')) + '</li>', noOld = !L;
     const newer = T.new.length ? '<h3 class="hm-h3">' + (noOld ? '2027 roster' : 'New names') + '</h3><p class="hm-sub">' + (noOld ? 'No 2026 numbers for these players.' : 'None of them has 2026 NAIA stats. ' + (jcAny(T) ? 'Where they played junior college ball, those numbers are shown with what players with that line have gone on to do in the NAIA.' : 'They are transfers, redshirts and freshmen.')) + '</p>' + (nw.length ? '<ul class="o27-new">' + nw.map(li).join('') + '</ul>' : '') + (fr.length ? '<details class="o27-fr"><summary>' + fr.length + ' freshmen</summary><ul class="o27-new">' + fr.map(li).join('') + '</ul></details>' : '') : '';
     return '<div class="o27-head"><h3>' + esc(T.team) + '</h3><p>' + esc(T.dates) + ', ' + (T.where === 'home' ? 'home' : 'away') + '</p></div>' + (st ? '<p class="hm-sub">' + st + '</p>' : '') + (T.note ? '<p class="hm-sub">' + esc(T.note) + '</p>' : '') + tiles + park(T) + notes(T) +
-      (T.players.length ? '<div class="hm-seg o27-side" role="group" aria-label="Hitters or pitchers"><button type="button" data-s="h" aria-pressed="' + (side === 'h') + '">Their hitters</button><button type="button" data-s="p" aria-pressed="' + (side === 'p') + '">Their pitchers</button>' + (sct(T) ? '<button type="button" data-s="u" aria-pressed="' + (side === 'u') + '">How they use pitchers</button>' : '') + '</div>' + (side !== 'u' ? '<div class="o27-bar"><div class="hm-seg o27-side o27-yr" role="group" aria-label="Season">' + [['26', '2026'], ['27', '2027'], ['both', 'Side by side']].map(([k, l]) => '<button type="button" data-yr="' + k + '" aria-pressed="' + (season(T) === k) + '">' + l + '</button>').join('') + '</div>' + (canEdit ? '<button type="button" class="hm-btn sm o27-ed" aria-pressed="' + edit + '">' + (edit ? 'Done editing' : 'Edit roster') + '</button>' : '') + '</div>' + (edit ? '<p class="hm-note">Take off anyone you know is gone, or fix a side. <span class="o27-msg" role="status">' + esc(edMsg) + '</span></p>' : '') : '') + (side === 'u' && sct(T) ? '<p class="hm-sub">From the play-by-play of ' + sct(T).games + ' games' + (sct(T).g27 ? ', ' + sct(T).g27 + ' of them this season.' : ' in 2026.') + '</p>' + usage(T) : '<p class="hm-sub">' + (side === 'h' && sct(T) ? 'Tap a hitter for his spray chart. ' : '') + (season(T) === '27' ? (has7(T) ? '2027 numbers through ' + T.g7 + ' games.' : '') : season(T) === 'both' ? '2026, 2027 and the two added together' + (has7(T) ? '.' : '. The 2027 line fills in once games are played.') : '2026 season numbers.') + ' The percentile ranks him in the whole NAIA (100th is best' + (side === 'h' ? ', 60+ PA' : ', by FIP, 20+ innings') + '). Splits need 15 at-bats.</p>' + table(T, side === 'u' ? 'p' : side)) : '') + newer + leaving(T);
+      (T.players.length || SHEET ? '<div class="hm-seg o27-side" role="group" aria-label="Hitters or pitchers"><button type="button" data-s="h" aria-pressed="' + (side === 'h') + '">Their hitters</button><button type="button" data-s="p" aria-pressed="' + (side === 'p') + '">Their pitchers</button>' + (sct(T) ? '<button type="button" data-s="u" aria-pressed="' + (side === 'u') + '">How they use pitchers</button>' : '') + '</div>' + (side !== 'u' ? '<div class="o27-bar"><div class="hm-seg o27-side o27-yr" role="group" aria-label="Season">' + [['26', '2026'], ['27', '2027'], ['both', SHEET && side === 'h' ? 'Added together' : 'Side by side']].map(([k, l]) => '<button type="button" data-yr="' + k + '" aria-pressed="' + (season(T) === k) + '">' + l + '</button>').join('') + '</div>' + (canEdit ? '<button type="button" class="hm-btn sm o27-ed" aria-pressed="' + edit + '">' + (edit ? 'Done editing' : 'Edit roster') + '</button>' : '') + '</div>' + (edit ? '<p class="hm-note">Take off anyone you know is gone, or fix a side' + (SHEET && side === 'h' ? ' or number' : '') + '. <span class="o27-msg" role="status">' + esc(edMsg) + '</span></p>' : '') : '') + (side === 'u' && sct(T) ? '<p class="hm-sub">From the play-by-play of ' + sct(T).games + ' games' + (sct(T).g27 ? ', ' + sct(T).g27 + ' of them this season.' : ' in 2026.') + '</p>' + usage(T) : SHEET && side === 'h' ? '<p class="hm-sub">' + (sct(T) ? 'Tap a hitter for his spray chart. ' : '') + 'Type in bat path, hitter type and notes, and give each hitter a lineup spot to set the order. It saves for every coach and prints the way you see it.</p>' + sheet(T) : '<p class="hm-sub">' + (side === 'h' && sct(T) ? 'Tap a hitter for his spray chart. ' : '') + (season(T) === '27' ? (has7(T) ? '2027 numbers through ' + T.g7 + ' games.' : '') : season(T) === 'both' ? '2026, 2027 and the two added together' + (has7(T) ? '.' : '. The 2027 line fills in once games are played.') : '2026 season numbers.') + ' The percentile ranks him in the whole NAIA (100th is best' + (side === 'h' ? ', 60+ PA' : ', by FIP, 20+ innings') + '). Splits need 15 at-bats.</p>' + table(T, side === 'u' ? 'p' : side)) : '') + newer + leaving(T);
   }
   function wx() {
     if (!PRK || !PRK.bands) return ''; const t = PRK.wx_runs, h = PRK.wx_hr;
@@ -112,22 +142,34 @@
     const T = D.teams.find((x) => x.team === team);
     host.innerHTML = '<label class="o27-pick"><span>Opponent</span><select><option value="">All opponents</option>' + D.teams.map((x) => '<option' + (x === T ? ' selected' : '') + ' value="' + esc(x.team) + '">' + esc(x.dates + ': ' + x.team) + '</option>').join('') + '</select></label>' + (T ? detail(live(T)) : overview());
   }
-  function pick(t) { team = t; sort = null; all = false; open = null; edit = false; try { sessionStorage.setItem(KEY, t || ''); } catch (e) { /* storage blocked */ } draw(); }
-  host.addEventListener('change', (e) => { if (e.target.matches('select')) pick(e.target.value); });
+  function pick(t) { team = t; sort = null; all = false; open = null; edit = false; addNew = false; edMsg = ''; try { sessionStorage.setItem(KEY, t || ''); } catch (e) { /* storage blocked */ } draw(); }
+  host.addEventListener('change', (e) => {
+    if (e.target.matches('select')) { pick(e.target.value); return; }
+    const T = D && D.teams.find((x) => x.team === team), i = e.target; if (!T) return;
+    if (i.dataset.print) { change(T, i.dataset.print, { skip: i.checked ? null : 1 }, true); const b = i.closest('tbody, .osr-card'); if (b) b.classList.toggle('osr-skip', !i.checked); return; }
+    if (i.dataset.f) { const f = i.dataset.f, v = f === 'spot' ? i.value.replace(/\D/g, '') : i.value.trim(); change(T, i.dataset.n, { [f]: v || null }, f !== 'spot'); }
+  });
+  host.addEventListener('submit', (e) => { e.preventDefault(); const T = D && D.teams.find((x) => x.team === team), f = e.target, n = f.n.value.trim(); if (!T || !kn(n)) return; change(T, n, { add: 1, pos: f.p.value.trim().toUpperCase() || null, gone: null }); const i = host.querySelector('.osr-form input'); if (i) i.focus(); });
+  small.addEventListener('change', () => { if (D && SHEET) draw(); });
   function sorter(e) { const th = e.target.closest('.o27-t th'); if (!th) return; const k = th.dataset.k; sort = sort && sort[0] === k ? [k, -sort[1]] : [k, k === 'name' || k === 'pos' || k === 'era' || k === 'fip' ? 1 : -1]; draw(); }
+  function sheetSort(e) { const th = e.target.closest('.osr th[data-sk]'); if (!th) return false; const k = th.dataset.sk; sort = sort && sort[0] === k ? [k, -sort[1]] : [k, k === 'name' ? 1 : -1]; draw(); return true; }
   host.addEventListener('click', (e) => {
+    if (sheetSort(e)) return;
+    if (e.target.closest('.osr-line')) { sort = null; draw(); return; }
+    if (e.target.closest('.osr-add')) { addNew = !addNew; draw(); return; }
+    if (e.target.closest('.osr-go')) { const T = live(D.teams.find((x) => x.team === team)), rows = sheetRows(T).rows.filter((r) => !r.e.skip); if (!rows.length) return; OppSheet.print(rows, T.team + ' hitters', T.dates + ', ' + (T.where === 'home' ? 'home' : 'away') + '. Stats: ' + when(T)); return; }
     const a = e.target.closest('a[data-i]'); if (a) { e.preventDefault(); pick(D.teams[+a.dataset.i].team); host.closest('.hm-view').scrollIntoView(); return; }
     const h = e.target.closest('[data-h]'); if (h) { const k = h.dataset.h; open = open === k ? null : k; draw(); const b = [...host.querySelectorAll('[data-h]')].find((q) => q.dataset.h === k); if (b) b.focus({ preventScroll: true }); return; }
     const y = e.target.closest('[data-yr]'); if (y) { yr = y.dataset.yr; sort = null; all = false; draw(); return; }
     const s = e.target.closest('[data-s]'); if (s) { side = s.dataset.s; sort = null; all = false; draw(); return; }
     const T = D && D.teams.find((x) => x.team === team);
     if (e.target.closest('.o27-ed')) { edit = !edit; edMsg = ''; draw(); return; }
-    const g = e.target.closest('[data-gone]'); if (g) { change(T, g.dataset.gone, (v) => { v.gone = 1; }); return; }
-    const bk = e.target.closest('[data-put]'); if (bk) { change(T, bk.dataset.put, (v) => { delete v.gone; }); return; }
-    const hd = e.target.closest('[data-hand]'); if (hd) { change(T, hd.dataset.n, (v) => { v[hd.dataset.k] = hd.dataset.hand; }); return; }
+    const g = e.target.closest('[data-gone]'); if (g) { const e0 = mineOf(T)[kn(g.dataset.gone)]; change(T, g.dataset.gone, e0 && e0.add ? { add: null, spot: null } : { gone: 1 }); return; }
+    const bk = e.target.closest('[data-put]'); if (bk) { change(T, bk.dataset.put, { gone: null }); return; }
+    const hd = e.target.closest('[data-hand]'); if (hd) { change(T, hd.dataset.n, { [hd.dataset.k]: hd.dataset.hand }); return; }
     if (e.target.closest('.o27-more')) { all = !all; draw(); return; } sorter(e);
   });
   window.labOpp27 = (t) => { side = side || 'h'; const go = () => (D ? pick(t) : setTimeout(go, 150)); go(); };      // search opens a team here
-  host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('th')) sorter(e); });
+  host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('th') && !sheetSort(e)) sorter(e); });
   fetch('data/opp_2027.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { D = d; draw(); loadEdits().then(draw); return fetch('data/scout_2027.json').then((r) => (r.ok ? r.json() : null)).then((q) => { SCT = q; draw(); }).catch(() => {}); }).then(() => Promise.all(['juco_2027', 'parks_2027'].map((n) => fetch('data/' + n + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)))).then((q) => { [JUC, PRK] = q || []; if (D && (JUC || PRK)) draw(); }).catch(() => { host.innerHTML = '<p class="hm-sub">The opponent list could not load. Check your connection and try again.</p>'; });
 })();

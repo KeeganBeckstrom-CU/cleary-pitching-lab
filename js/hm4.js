@@ -63,7 +63,7 @@
   // print every tab, each starting on a new page (the dugout-cards button prints only the cards)
   let before = null, folds = [];
   window.addEventListener('beforeprint', () => {
-    if (printing || document.body.classList.contains('print-cards')) return;
+    if (printing || document.body.classList.contains('print-cards') || document.body.classList.contains('print-osr')) return;
     printing = true;
     before = views().map((v) => [v, v.hidden]);
     views().forEach((v) => { v.hidden = false; v.classList.add('hm-print'); });
