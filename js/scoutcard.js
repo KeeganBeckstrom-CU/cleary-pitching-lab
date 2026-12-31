@@ -27,10 +27,13 @@
     if (h.bunt >= 5) o.push('<b>He bunts.</b> ' + h.bunt + ' bunts last season.');
     return o;
   }
-  function hitter(name, h, lg, line) {
+  // pa: his season plate appearances. With it, every number says how many of them it rests on
+  function hitter(name, h, lg, pa) {
+    const n = pa && h.n, of = (k, v) => (n && v != null ? '<small>' + Math.min(k, pa) + ' of ' + pa + ' PA</small>' : ''), c = (k, one, many) => (k ? k.toLocaleString() + ' ' + (k === 1 ? one : many) : '');
+    const from = n ? '<p class="osc-note osc-from">Counted from ' + [c(n.fp, 'first pitch', 'first pitches'), c(n.pit, 'pitch', 'pitches'), c(n.sw, 'swing', 'swings'), c(n.outs, 'out in play', 'outs in play')].filter(Boolean).join(', ') + '. Pitch numbers only use at-bats where the scorer logged every pitch.</p>' : '';
     const r = reads(h, lg);
-    return '<div class="osc-card"><div class="osc-pic">' + spray(h, name) + '<p class="osc-note">' + h.bip + ' balls in play' + (h.bip < 40 ? ', a small sample' : '') + '. Redder means more balls go there.</p></div><div class="osc-txt"><h4>' + esc(name) + '</h4>' + (line ? '<p class="osc-line">' + esc(line) + '</p>' : '') + (r.length ? '<ul class="hm-insights osc-reads">' + r.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : '<p class="osc-note">Nothing far from what most hitters do.</p>') +
-      '<dl class="osc-stats">' + [['First-pitch swing', p0(h.fp)], ['Swing', p0(h.sw)], ['Miss per swing', p0(h.miss)], ['Outs on the ground', p0(h.gb)], ['Pitches per PA', h.ppa == null ? '—' : h.ppa.toFixed(2)], ['Steals', h.sb[0] + ' of ' + h.sb[1]]].map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('') + '</dl></div></div>';
+    return '<div class="osc-card"><div class="osc-pic">' + spray(h, name) + '<p class="osc-note">' + h.bip + ' balls in play' + (h.bip < 40 ? ', a small sample' : '') + '. Redder means more balls go there.</p></div><div class="osc-txt"><h4>' + esc(name) + '</h4>' + (r.length ? '<ul class="hm-insights osc-reads">' + r.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : '<p class="osc-note">Nothing far from what most hitters do.</p>') +
+      '<dl class="osc-stats">' + [['First-pitch swing', p0(h.fp) + of(n && n.tr, h.fp)], ['Swing', p0(h.sw) + of(n && n.tr, h.sw)], ['Miss per swing', p0(h.miss) + of(n && n.tr, h.miss)], ['Outs on the ground', p0(h.gb) + of(h.pa, h.gb)], ['Pitches per PA', (h.ppa == null ? '—' : h.ppa.toFixed(2)) + of(n && n.tr, h.ppa)], ['Steals', h.sb[0] + ' of ' + h.sb[1]]].map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('') + '</dl>' + from + '</div></div>';
   }
   const day = (s) => { const d = new Date(s + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
   const SLOT = ['game 1', 'game 2', 'game 3', 'game 4'];
