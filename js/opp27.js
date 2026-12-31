@@ -71,7 +71,11 @@
   const useT = (T) => (USE && USE.teams[T.team]) || null, useOf = (T, x) => mate(useT(T), 'hit', x);
   const can = (T, x, s) => (s === 'h' ? !!(spr(T, x) || useOf(T, x)) : !!window.OppUse);
   const armOf = (T, x, p) => OppUse.arm({ x, p, a: mate(sct(T), 'arms', x), v: mate(useT(T), 'arms', x), bio: SHEET && ABIO && ABIO.teams[T.team] ? ABIO.teams[T.team][x.name] : null, e: edOf(T, x), coach: SHEET, lg: SCT && SCT.lg, msg: edMsg });
-  function batter(T, x) { const q = spr(T, x), u = useOf(T, x), e = edOf(T, x), h = u ? OppUse.bat(u, useT(T)) : ''; return (e.note ? '<p class="ou-lead"><b>Notes:</b> ' + esc(e.note).replace(/\n/g, '<br>') + '</p>' : '') + (q ? ScoutCard.hitter(x.name, q, SCT.lg, paOf(x)) : '') + (h ? '<details class="ou-more-l bk-use"' + (q ? '' : ' open') + '><summary>Usage: lineup spots, positions and last games</summary>' + h + '</details>' : ''); }
+  function batter(T, x) {   // what pitchers see: one page on a computer, tabs on a phone, like the coaches' report
+    const q = spr(T, x), u = useOf(T, x), e = edOf(T, x), h = u ? OppUse.bat(u, useT(T)) : '', main = (e.note ? '<p class="ou-lead"><b>Notes:</b> ' + esc(e.note).replace(/\n/g, '<br>') + '</p>' : '') + (q ? ScoutCard.hitter(x.name, q, SCT.lg, paOf(x)) : '');
+    if (small.matches && main && h) return '<article class="ou">' + OppUse.tabs([['s', 'Scouting', main], ['u', 'Usage', h]]) + '</article>';
+    return main + (h ? '<details class="ou-more-l bk-use"' + (q ? '' : ' open') + '><summary>Usage: lineup spots, positions and last games</summary>' + h + '</details>' : '');
+  }
   // ---- the coaches' scouting sheet (js/oppsheet.js)
   const SHEET = canEdit && !!window.OppSheet, bat = (x) => /(^|\/)\s*(IF|INF|OF|C|1B|2B|3B|SS|LF|CF|RF|UT|UTL|UTIL|DH)\b/i.test(x.pos || '');
   let addNew = false, view = 'sheet', BIO = null, tsort = null; const bioOf = (T, x) => { const t = BIO && BIO.teams[T.team]; return (t && t[x.name]) || null; }; const small = window.matchMedia('(max-width: 760px)');
@@ -80,7 +84,7 @@
   const x_ann = (T) => T.new.some((x) => x.ann);
   function sheetRows(T) {
     const sn = season(T), of = (x) => (sn === 'both' ? x.hc || x.h7 || x.h : x['h' + sfx[sn]]), min = 30 * (sn === '27' ? Math.min(1, (T.g7 || 1) / 25) : 1), wantNew = addNew || !T.players.length || x_ann(T);
-    const mk = (x, o) => { const r = mk0(x, o), q = spr(T, x); const u = useOf(T, x); if (r.bio || q || u) r.prof = () => OppSheet.profile(r, T.team, q ? ScoutCard.hitter(x.name, q, SCT.lg, paOf(x)) : '', u && window.OppUse ? OppUse.bat(u, useT(T), r.bio && r.bio.pos && r.bio.pos.pos) : ''); return r; };
+    const mk = (x, o) => { const r = mk0(x, o), q = spr(T, x); const u = useOf(T, x); if (r.bio || q || u) r.prof = () => OppSheet.profile(r, T.team, q ? ScoutCard.hitter(x.name, q, SCT.lg, paOf(x)) : '', u && window.OppUse ? OppUse.bat(u, useT(T), r.bio && r.bio.pos && r.bio.pos.pos) : '', small.matches); return r; };
     const mk0 = (x, o) => { const e = edOf(T, x), q = spr(T, x); return { x, o: o || {}, s: q || {}, e, num: e.num || x.num || '', tag: tag(x), bio: bioOf(T, x), prof: null }; };
     const have = T.players.filter((x) => of(x) && of(x).pa > 0).map((x) => mk(x, of(x))), big = have.filter((r) => r.o.pa >= min || r.e.spot), rows = all || !big.length ? have : big;
     newBats(T).forEach((x) => { if (wantNew || edOf(T, x).spot) rows.push(mk(x)); });
@@ -160,7 +164,7 @@
     if (i.dataset.f) { const f = i.dataset.f, v = f === 'spot' ? i.value.replace(/\D/g, '') : i.value.trim(); change(T, i.dataset.n, { [f]: v || null }, f !== 'spot'); }
   });
   host.addEventListener('submit', (e) => { e.preventDefault(); const T = D && D.teams.find((x) => x.team === team), f = e.target, n = f.n.value.trim(); if (!T || !kn(n)) return; change(T, n, { add: 1, pos: f.p.value.trim().toUpperCase() || null, gone: null }); const i = host.querySelector('.osr-form input'); if (i) i.focus(); });
-  small.addEventListener('change', () => { if (D && SHEET) draw(); });
+  small.addEventListener('change', () => { if (D) draw(); });
   function sorter(e) { const th = e.target.closest('.o27-t th'); if (!th) return; const k = th.dataset.k; sort = sort && sort[0] === k ? [k, -sort[1]] : [k, k === 'name' || k === 'pos' || k === 'era' || k === 'fip' ? 1 : -1]; draw(); }
   const wide = () => host.querySelector('.osr-bb') && host.querySelector('.osr-bb').parentElement;
   function tableSort(e) { const h = e.target.closest('.osr-bb th[data-tk]'); if (!h) return false; const k = h.dataset.tk, cur = tsort || ['pa', -1], up = ['name', 'pos', 'num', 'yr'].includes(k); tsort = cur[0] === k ? [k, -cur[1]] : [k, up ? 1 : -1]; const x = wide().scrollLeft; draw(); wide().scrollLeft = x; const t = host.querySelector('.osr-bb th[data-tk="' + k + '"]'); if (t) t.focus({ preventScroll: true }); return true; }
