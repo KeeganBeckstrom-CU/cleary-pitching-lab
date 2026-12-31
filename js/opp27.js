@@ -11,7 +11,10 @@
   const cls = (p) => (p == null ? '' : p >= 80 ? ' class="hi"' : p <= 20 ? ' class="lo"' : '');
   const H = [['name', 'Hitter'], ['b', 'Bats'], ['pos', 'Pos'], ['yr', 'Class'], ['pa', 'PA'], ['ab', 'AB'], ['avg', 'AVG', F3], ['obp', 'OBP', F3], ['slg', 'SLG', F3], ['woba', 'wOBA', F3], ['pct', 'NAIA %ile'], ['k', 'K %', P1], ['bb', 'BB %', P1], ['hr', 'HR'], ['sb', 'SB'], ['l', 'vs LHP'], ['r', 'vs RHP']];
   const P = [['name', 'Pitcher'], ['t', 'Throws'], ['yr', 'Class'], ['ipn', 'IP'], ['gs', 'GS'], ['era', 'ERA', F2], ['fip', 'FIP', F2], ['pct', 'NAIA %ile'], ['k', 'K %', P1], ['bb', 'BB %', P1], ['hbp', 'HBP %', P1], ['hr', 'HR'], ['l', 'vs LHH'], ['r', 'vs RHH']];
-  const val = (x, k, s) => (k === 'name' ? x.name : k === 'pos' ? x.pos : k === 'b' || k === 't' ? x[k] : k === 'yr' ? ['Fr', 'So', 'Jr', 'Sr', 'Gr'].indexOf(x.yr) : (k === 'l' || k === 'r') ? (x[s][k][1] >= 15 ? x[s][k][0] / x[s][k][1] : null) : x[s][k]);
+  // every other stat we have, after the first ones (js/scoutcard.js)
+  const SC = window.ScoutCard, DEF = { h: SC.BATS, p: SC.ARMS }, more = (C, L, up) => { const have = C.map((q) => q[0]); return C.concat(up.concat(L.map((d) => d.k).filter((k) => !up.includes(k) && !have.includes(k))).map((k) => [k, L.find((d) => d.k === k).l])); };
+  const H_ = more(H, SC.bats, ['ppa', 'fps', 'sw', 'con']), P_ = more(P, SC.arms, ['whip', 'ppa', 'fps', 'miss', 'oav']), low = (s, k) => !!(DEF[s][k] && DEF[s][k].low);
+  const val = (x, k, s) => (k === 'name' ? x.name : k === 'pos' ? x.pos : k === 'b' || k === 't' ? x[k] : k === 'yr' ? ['Fr', 'So', 'Jr', 'Sr', 'Gr'].indexOf(x.yr) : (k === 'l' || k === 'r') ? (x[s][k][1] >= 15 ? x[s][k][0] / x[s][k][1] : null) : null);
   // ---- what the coaches changed by hand: players who are gone, and sides we did not have. Saved for every coach in the Cleary database (team_data, row opp_edits).
   const ROW = 'opp_edits', LOCAL = 'clearyLab.oppEdits', kn = (n) => String(n).normalize('NFKD').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[^a-z ]/g, '').trim();
   const mineOf = (T) => ED[T.team] || {}, edOf = (T, x) => mineOf(T)[kn(x.name)] || {};
@@ -47,23 +50,26 @@
   }
   const has7 = (T) => T.g7 >= 1, season = (T) => yr || (has7(T) ? 'both' : '26'), sfx = { 26: '', 27: '7', all: 'c' };
   function table(T, s) {
-    const sn = season(T), both = sn === 'both', C = s === 'h' ? H : P, vol = s === 'h' ? 'pa' : 'ipn';
+    const sn = season(T), both = sn === 'both', C = s === 'h' ? H_ : P_, vol = s === 'h' ? 'pa' : 'ipn';
     const of = (x, w) => (w === 'all' ? x[s + 'c'] || x[s + '7'] || x[s] : x[s + sfx[w]]), main = both ? 'all' : sn;
     const min = (s === 'h' ? 30 : 8) * (sn === '27' ? Math.min(1, (T.g7 || 1) / 25) : 1); let rows = T.players.filter((x) => { const o = of(x, main); return o && o[vol] > 0; });
     const big = rows.filter((x) => of(x, main)[vol] >= min), hidden = rows.length - big.length; if (!all && big.length) rows = big;
-    const so = sort || [vol, -1], V = (x, k) => val({ name: x.name, pos: x.pos, yr: x.yr, b: x.b, t: x.t, o: of(x, main) }, k, 'o'); rows = rows.slice().sort((a, b) => { const u = V(a, so[0]), v = V(b, so[0]); if (u == null) return 1; if (v == null) return -1; return (typeof u === 'string' ? u.localeCompare(v) : u - v) * so[1]; });
+    const so = sort || [vol, -1], pbp = (x) => (s === 'h' ? spr(T, x) || {} : Object.assign({}, (mate(useT(T), 'arms', x) || {}).hit, mate(sct(T), 'arms', x))), by = DEF[s][so[0]];
+    const got = (x, k, o, w) => { const d = DEF[s][k]; if (!d || k === 'l' || k === 'r') return val({ name: x.name, pos: x.pos, yr: x.yr, b: x.b, t: x.t, o }, k, 'o'); const q = (d.s || d.u) && (w === '27' || (w === '26' && sct(T) && sct(T).g27)) ? {} : pbp(x); return SC.stat(d, o, q, q); };
+    const V = (x) => got(x, so[0], of(x, main), main), short = (x) => !!(by && (by.ok ? !by.ok(of(x, main), pbp(x)) : ((by.t && by.k !== 'ipn') || by.low) && of(x, main)[vol] < min));      // too little behind it to rank: listed last
+    rows = rows.slice().sort((a, b) => { const u = V(a), v = V(b), z = short(a) - short(b); if (u == null) return v == null ? 0 : 1; if (v == null) return -1; return z || (typeof u === 'string' ? u.localeCompare(v) : u - v) * so[1] || of(b, main)[vol] - of(a, main)[vol]; });
     if (!rows.length) return '<p class="hm-note">' + (sn === '27' ? 'No 2027 games yet. Their numbers fill in here on their own once the season starts in February.' : 'Nobody on this list has 2026 NAIA ' + (s === 'h' ? 'hitting' : 'pitching') + ' stats.') + '</p>';
     const FIX = ['name', 'b', 't', 'pos', 'yr'];
     const fixed = (x, k, n) => { const sp = n > 1 ? ' rowspan="' + n + '"' : '';
       if (k === 'name') return '<td class="cname"' + sp + '>' + (can(T, x, s) ? '<button type="button" class="o27-open" data-h="' + esc(x.name) + '" aria-expanded="' + (open === x.name) + '">' + esc(x.name) + '</button>' : '<b>' + esc(x.name) + '</b>') + '<small class="o27-sub">' + [x[s === 'h' ? 'b' : 't'] ? (s === 'h' ? 'Bats ' : 'Throws ') + x[s === 'h' ? 'b' : 't'] : '', x.pos, x.yr].filter(Boolean).map(esc).join(' · ') + '</small>' + tag(x) + (edit ? '<button type="button" class="o27-rm" data-gone="' + esc(x.name) + '">Remove, he\'s gone</button>' : '') + '</td>';
       if (k === 'b' || k === 't') { if (edit) return '<td' + sp + '><span class="o27-hand" role="group" aria-label="' + (k === 'b' ? 'Bats' : 'Throws') + '">' + (k === 'b' ? ['R', 'L', 'S'] : ['R', 'L']).map((q) => '<button type="button" data-hand="' + q + '" data-k="' + k + '" data-n="' + esc(x.name) + '" aria-pressed="' + (x[k] === q) + '">' + q + '</button>').join('') + '</span></td>'; return '<td class="o27-lr ' + (x[k] || 'no') + '"' + sp + (x[k] ? ' title="' + ({ R: 'Right', L: 'Left', S: 'Switch' }[x[k]]) + '"' : ' title="Not listed on their roster page"') + '>' + (x[k] || '—') + '</td>'; }
       return '<td class="o27-info"' + sp + '>' + esc(x[k] || '—') + '</td>'; };
-    const num = (o, [k, , f]) => { if (!o) return '<td class="o27-none">—</td>'; if (k === 'ipn') return '<td>' + o.ip + '</td>'; if (k === 'l' || k === 'r') return '<td class="o27-cut">' + cut(o[k]) + '</td>'; if (k === 'pct') return '<td' + cls(o.pct) + '>' + (o.pct == null ? '—' : ord(o.pct)) + '</td>'; return '<td>' + (o[k] == null ? '—' : f ? f(o[k]) : o[k]) + '</td>'; };
-    const A = C.filter((c) => FIX.includes(c[0])), B = C.filter((c) => !FIX.includes(c[0])), th = ([k, l]) => '<th data-k="' + k + '" tabindex="0" class="' + (k === 'pos' || k === 'yr' ? 'o27-info ' : k === 'b' || k === 't' ? 'o27-lrh ' : '') + (so[0] === k ? 'sorted' + (so[1] > 0 ? ' asc' : '') : '') + '"' + '>' + l + '</th>';
-    const row = (x) => { const L = both ? [['2026', x[s]], ['2027', x[s + '7']], ['Both', x[s + 'c'] || (x[s + '7'] && x[s] ? null : x[s + '7'] || x[s])]] : [[null, of(x, sn)]];
-      return L.map(([w, o], i) => '<tr class="' + (both ? 'o27-y y' + i : '') + '">' + (i ? '' : A.map((c) => fixed(x, c[0], L.length)).join('')) + (both ? '<th scope="row" class="o27-w">' + w + '</th>' : '') + B.map((c) => num(o, c)).join('') + '</tr>').join('') +
+    const num = (x, w, o, [k, , f]) => { const on = so[0] === k ? ' class="o27-on"' : ''; if (!o) return '<td class="o27-none">—</td>'; if (k === 'ipn') return '<td' + on + '>' + o.ip + '</td>'; if (k === 'l' || k === 'r') return '<td class="o27-cut">' + cut(o[k]) + '</td>'; if (k === 'pct') return '<td' + cls(o.pct) + '>' + (o.pct == null ? '—' : ord(o.pct)) + '</td>'; const v = got(x, k, o, w); return '<td' + on + '>' + (v == null ? '—' : f ? f(v) : SC.statTxt(DEF[s][k], v)) + '</td>'; };
+    const A = C.filter((c) => FIX.includes(c[0])), B = C.filter((c) => !FIX.includes(c[0])), th = ([k, l]) => '<th data-k="' + k + '"' + (DEF[s][k] ? ' title="' + esc(DEF[s][k].n) + '"' : '') + ' tabindex="0" class="' + (k === 'pos' || k === 'yr' ? 'o27-info ' : k === 'b' || k === 't' ? 'o27-lrh ' : '') + (so[0] === k ? 'sorted' + (so[1] > 0 ? ' asc' : '') : '') + '"' + '>' + l + '</th>';
+    const row = (x) => { const L = both ? [['2026', x[s], '26'], ['2027', x[s + '7'], '27'], ['Both', x[s + 'c'] || (x[s + '7'] && x[s] ? null : x[s + '7'] || x[s]), 'all']] : [[null, of(x, sn), sn]];
+      return L.map(([w, o, wh], i) => '<tr class="' + (both ? 'o27-y y' + i : '') + '">' + (i ? '' : A.map((c) => fixed(x, c[0], L.length)).join('')) + (both ? '<th scope="row" class="o27-w">' + w + '</th>' : '') + B.map((c) => num(x, wh, o, c)).join('') + '</tr>').join('') +
         (open === x.name && can(T, x, s) ? '<tr class="o27-x"><td colspan="' + (C.length + (both ? 1 : 0)) + '"><div class="o27-xin">' + (s === 'h' ? batter(T, x) : armOf(T, x, of(x, main))) + '</div></td></tr>' : ''); };
-    return '<div class="hm-tw"><table class="hm-ctable o27-t' + (edit ? ' ed' : '') + (both ? ' both' : '') + '"><thead><tr>' + A.map(th).join('') + (both ? '<th>Season</th>' : '') + B.map(th).join('') + '</tr></thead><tbody>' + rows.map(row).join('') + '</tbody></table></div>' +
+    return SC.rankPick(SC[s === 'h' ? 'bats' : 'arms'], so[0], 'Pick one, or tap a heading.') + '<div class="hm-tw"><table class="hm-ctable o27-t' + (edit ? ' ed' : '') + (both ? ' both' : '') + '"><thead><tr>' + A.map(th).join('') + (both ? '<th>Season</th>' : '') + B.map(th).join('') + '</tr></thead><tbody>' + rows.map(row).join('') + '</tbody></table></div>' +
       (hidden && (all || big.length) ? '<button type="button" class="hm-btn sm o27-more">' + (all ? 'Show regulars only' : 'Show ' + hidden + ' more with a small sample') + '</button>' : '');
   }
   // ---- how they use him (js/oppuse.js): found by name in the usage file and the play-by-play
@@ -157,6 +163,7 @@
   }
   function pick(t) { team = t; sort = null; all = false; open = null; edit = false; addNew = false; edMsg = ''; try { sessionStorage.setItem(KEY, t || ''); } catch (e) { /* storage blocked */ } draw(); }
   host.addEventListener('change', (e) => {
+    if (e.target.matches('.osr-rank select')) { rank(e.target.value); return; }
     if (e.target.matches('.osr-sort select')) { const k = e.target.value; sort = k ? [k, k === 'name' ? 1 : -1] : null; draw(); return; }
     if (e.target.matches('select')) { pick(e.target.value); return; }
     const T = D && D.teams.find((x) => x.team === team), i = e.target; if (!T) return;
@@ -165,9 +172,15 @@
   });
   host.addEventListener('submit', (e) => { e.preventDefault(); const T = D && D.teams.find((x) => x.team === team), f = e.target, n = f.n.value.trim(); if (!T || !kn(n)) return; change(T, n, { add: 1, pos: f.p.value.trim().toUpperCase() || null, gone: null }); const i = host.querySelector('.osr-form input'); if (i) i.focus(); });
   small.addEventListener('change', () => { if (D) draw(); });
-  function sorter(e) { const th = e.target.closest('.o27-t th'); if (!th) return; const k = th.dataset.k; sort = sort && sort[0] === k ? [k, -sort[1]] : [k, k === 'name' || k === 'pos' || k === 'era' || k === 'fip' ? 1 : -1]; draw(); }
+  // picked from the Rank by list: best first, and the table slides over so its column sits next to the names
+  function rank(k) {
+    if (!k) return; const tb = !!host.querySelector('.osr-bb'), s = tb ? 'h' : side === 'u' ? 'p' : side, so = [k, low(s, k) ? 1 : -1]; if (tb) tsort = so; else sort = so; draw();
+    const h = host.querySelector(tb ? '.osr-bb th[data-tk="' + k + '"]' : '.o27-t th[data-k="' + k + '"]'), w = h && h.closest('.osr-tw, .hm-tw'), n = h && h.parentNode.querySelector(tb ? '.nm' : 'th'); if (w) w.scrollLeft += h.getBoundingClientRect().left - Math.max(w.getBoundingClientRect().left, 0) - (getComputedStyle(n).position === 'sticky' ? n.offsetWidth : 0) - 6;
+    const l = host.querySelector('.osr-rank select'); if (l) l.focus({ preventScroll: true });
+  }
+  function sorter(e) { const th = e.target.closest('.o27-t th'); if (!th) return; const k = th.dataset.k; sort = sort && sort[0] === k ? [k, -sort[1]] : [k, k === 'name' || k === 'pos' || low(side === 'u' ? 'p' : side, k) ? 1 : -1]; draw(); }
   const wide = () => host.querySelector('.osr-bb') && host.querySelector('.osr-bb').parentElement;
-  function tableSort(e) { const h = e.target.closest('.osr-bb th[data-tk]'); if (!h) return false; const k = h.dataset.tk, cur = tsort || ['pa', -1], up = ['name', 'pos', 'num', 'yr'].includes(k); tsort = cur[0] === k ? [k, -cur[1]] : [k, up ? 1 : -1]; const x = wide().scrollLeft; draw(); wide().scrollLeft = x; const t = host.querySelector('.osr-bb th[data-tk="' + k + '"]'); if (t) t.focus({ preventScroll: true }); return true; }
+  function tableSort(e) { const h = e.target.closest('.osr-bb th[data-tk]'); if (!h) return false; const k = h.dataset.tk, cur = tsort || ['pa', -1], up = ['name', 'pos', 'num', 'yr'].includes(k) || low('h', k); tsort = cur[0] === k ? [k, -cur[1]] : [k, up ? 1 : -1]; const x = wide().scrollLeft; draw(); wide().scrollLeft = x; const t = host.querySelector('.osr-bb th[data-tk="' + k + '"]'); if (t) t.focus({ preventScroll: true }); return true; }
   host.addEventListener('click', (e) => {
     const vb = e.target.closest('[data-view27]'); if (vb) { view = vb.dataset.view27; open = null; draw(); return; }
     if (tableSort(e)) return;
