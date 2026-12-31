@@ -11,9 +11,9 @@
   const cls = (p) => (p == null ? '' : p >= 80 ? ' class="hi"' : p <= 20 ? ' class="lo"' : '');
   const H = [['name', 'Hitter'], ['b', 'Bats'], ['pos', 'Pos'], ['yr', 'Class'], ['pa', 'PA'], ['ab', 'AB'], ['avg', 'AVG', F3], ['obp', 'OBP', F3], ['slg', 'SLG', F3], ['woba', 'wOBA', F3], ['pct', 'NAIA %ile'], ['k', 'K %', P1], ['bb', 'BB %', P1], ['hr', 'HR'], ['sb', 'SB'], ['l', 'vs LHP'], ['r', 'vs RHP']];
   const P = [['name', 'Pitcher'], ['t', 'Throws'], ['yr', 'Class'], ['ipn', 'IP'], ['gs', 'GS'], ['era', 'ERA', F2], ['fip', 'FIP', F2], ['pct', 'NAIA %ile'], ['k', 'K %', P1], ['bb', 'BB %', P1], ['hbp', 'HBP %', P1], ['hr', 'HR'], ['l', 'vs LHH'], ['r', 'vs RHH']];
-  // every other stat we have, after the first ones (js/scoutcard.js)
-  const SC = window.ScoutCard, DEF = { h: SC.BATS, p: SC.ARMS }, more = (C, L, up) => { const have = C.map((q) => q[0]); return C.concat(up.concat(L.map((d) => d.k).filter((k) => !up.includes(k) && !have.includes(k))).map((k) => [k, L.find((d) => d.k === k).l])); };
-  const H_ = more(H, SC.bats, ['ppa', 'fps', 'sw', 'con']), P_ = more(P, SC.arms, ['whip', 'ppa', 'fps', 'miss', 'oav']), low = (s, k) => !!(DEF[s][k] && DEF[s][k].low);
+  // then the rest of what is on his card (js/scoutcard.js)
+  const SC = window.ScoutCard, DEF = { h: SC.BATS, p: SC.ARMS }, more = (C, s, ks) => C.concat(ks.map((k) => [k, DEF[s][k].l]));
+  const H_ = more(H, 'h', ['cs', 'ppa', 'fp', 'sw', 'miss', 'gb']), P_ = more(P, 'p', ['whip', 'w', 'lo', 'sv', 'g', 'bf', 'so', 'bbn', 'h', 'wp', 'ppa', 'fps', 'sw', 'miss', 'gb', 'ips', 'nps', 'npmax', 'rest', 'fin', 'sba']), low = (s, k) => !!(DEF[s][k] && DEF[s][k].low);
   const val = (x, k, s) => (k === 'name' ? x.name : k === 'pos' ? x.pos : k === 'b' || k === 't' ? x[k] : k === 'yr' ? ['Fr', 'So', 'Jr', 'Sr', 'Gr'].indexOf(x.yr) : (k === 'l' || k === 'r') ? (x[s][k][1] >= 15 ? x[s][k][0] / x[s][k][1] : null) : null);
   // ---- what the coaches changed by hand: players who are gone, and sides we did not have. Saved for every coach in the Cleary database (team_data, row opp_edits).
   const ROW = 'opp_edits', LOCAL = 'clearyLab.oppEdits', kn = (n) => String(n).normalize('NFKD').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[^a-z ]/g, '').trim();
@@ -55,7 +55,7 @@
     const min = (s === 'h' ? 30 : 8) * (sn === '27' ? Math.min(1, (T.g7 || 1) / 25) : 1); let rows = T.players.filter((x) => { const o = of(x, main); return o && o[vol] > 0; });
     const big = rows.filter((x) => of(x, main)[vol] >= min), hidden = rows.length - big.length; if (!all && big.length) rows = big;
     const so = sort || [vol, -1], pbp = (x) => (s === 'h' ? spr(T, x) || {} : Object.assign({}, (mate(useT(T), 'arms', x) || {}).hit, mate(sct(T), 'arms', x))), by = DEF[s][so[0]];
-    const got = (x, k, o, w) => { const d = DEF[s][k]; if (!d || k === 'l' || k === 'r') return val({ name: x.name, pos: x.pos, yr: x.yr, b: x.b, t: x.t, o }, k, 'o'); const q = (d.s || d.u) && (w === '27' || (w === '26' && sct(T) && sct(T).g27)) ? {} : pbp(x); return SC.stat(d, o, q, q); };
+    const got = (x, k, o, w) => { const d = DEF[s][k]; if (!d || k === 'l' || k === 'r') return val({ name: x.name, pos: x.pos, yr: x.yr, b: x.b, t: x.t, o }, k, 'o'); const q = d.s && (w === '27' || (w === '26' && sct(T) && sct(T).g27)) ? {} : pbp(x); return SC.stat(d, o, q); };
     const V = (x) => got(x, so[0], of(x, main), main), short = (x) => !!(by && (by.ok ? !by.ok(of(x, main), pbp(x)) : ((by.t && by.k !== 'ipn') || by.low) && of(x, main)[vol] < min));      // too little behind it to rank: listed last
     rows = rows.slice().sort((a, b) => { const u = V(a), v = V(b), z = short(a) - short(b); if (u == null) return v == null ? 0 : 1; if (v == null) return -1; return z || (typeof u === 'string' ? u.localeCompare(v) : u - v) * so[1] || of(b, main)[vol] - of(a, main)[vol]; });
     if (!rows.length) return '<p class="hm-note">' + (sn === '27' ? 'No 2027 games yet. Their numbers fill in here on their own once the season starts in February.' : 'Nobody on this list has 2026 NAIA ' + (s === 'h' ? 'hitting' : 'pitching') + ' stats.') + '</p>';
@@ -69,7 +69,7 @@
     const row = (x) => { const L = both ? [['2026', x[s], '26'], ['2027', x[s + '7'], '27'], ['Both', x[s + 'c'] || (x[s + '7'] && x[s] ? null : x[s + '7'] || x[s]), 'all']] : [[null, of(x, sn), sn]];
       return L.map(([w, o, wh], i) => '<tr class="' + (both ? 'o27-y y' + i : '') + '">' + (i ? '' : A.map((c) => fixed(x, c[0], L.length)).join('')) + (both ? '<th scope="row" class="o27-w">' + w + '</th>' : '') + B.map((c) => num(x, wh, o, c)).join('') + '</tr>').join('') +
         (open === x.name && can(T, x, s) ? '<tr class="o27-x"><td colspan="' + (C.length + (both ? 1 : 0)) + '"><div class="o27-xin">' + (s === 'h' ? batter(T, x) : armOf(T, x, of(x, main))) + '</div></td></tr>' : ''); };
-    return SC.rankPick(SC[s === 'h' ? 'bats' : 'arms'], so[0], 'Pick one, or tap a heading.') + '<div class="hm-tw"><table class="hm-ctable o27-t' + (edit ? ' ed' : '') + (both ? ' both' : '') + '"><thead><tr>' + A.map(th).join('') + (both ? '<th>Season</th>' : '') + B.map(th).join('') + '</tr></thead><tbody>' + rows.map(row).join('') + '</tbody></table></div>' +
+    return SC.rankPick(SC[s === 'h' ? 'bats' : 'arms'].filter((d) => C.some((c) => c[0] === d.k)), so[0], 'Pick one, or tap a heading.') + '<div class="hm-tw"><table class="hm-ctable o27-t' + (edit ? ' ed' : '') + (both ? ' both' : '') + '"><thead><tr>' + A.map(th).join('') + (both ? '<th>Season</th>' : '') + B.map(th).join('') + '</tr></thead><tbody>' + rows.map(row).join('') + '</tbody></table></div>' +
       (hidden && (all || big.length) ? '<button type="button" class="hm-btn sm o27-more">' + (all ? 'Show regulars only' : 'Show ' + hidden + ' more with a small sample') + '</button>' : '');
   }
   // ---- how they use him (js/oppuse.js): found by name in the usage file and the play-by-play
