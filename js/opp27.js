@@ -71,7 +71,7 @@
   const useT = (T) => (USE && USE.teams[T.team]) || null, useOf = (T, x) => mate(useT(T), 'hit', x);
   const can = (T, x, s) => (s === 'h' ? !!(spr(T, x) || useOf(T, x)) : !!window.OppUse);
   const armOf = (T, x, p) => OppUse.arm({ x, p, a: mate(sct(T), 'arms', x), v: mate(useT(T), 'arms', x), bio: SHEET && ABIO && ABIO.teams[T.team] ? ABIO.teams[T.team][x.name] : null, e: edOf(T, x), coach: SHEET, lg: SCT && SCT.lg, msg: edMsg });
-  function batter(T, x) { const q = spr(T, x), u = useOf(T, x), e = edOf(T, x); return '<article class="ou">' + OppUse.tabs([['s', 'Scouting', (e.note ? '<p class="ou-lead"><b>Notes:</b> ' + esc(e.note).replace(/\n/g, '<br>') + '</p>' : '') + (q ? ScoutCard.hitter(x.name, q, SCT.lg, paOf(x)) : '')], ['u', 'Usage', u ? OppUse.bat(u, useT(T)) : '']]) + '</article>'; }
+  function batter(T, x) { const q = spr(T, x), u = useOf(T, x), e = edOf(T, x), h = u ? OppUse.bat(u, useT(T)) : ''; return (e.note ? '<p class="ou-lead"><b>Notes:</b> ' + esc(e.note).replace(/\n/g, '<br>') + '</p>' : '') + (q ? ScoutCard.hitter(x.name, q, SCT.lg, paOf(x)) : '') + (h ? '<details class="ou-more-l bk-use"' + (q ? '' : ' open') + '><summary>Usage: lineup spots, positions and last games</summary>' + h + '</details>' : ''); }
   // ---- the coaches' scouting sheet (js/oppsheet.js)
   const SHEET = canEdit && !!window.OppSheet, bat = (x) => /(^|\/)\s*(IF|INF|OF|C|1B|2B|3B|SS|LF|CF|RF|UT|UTL|UTIL|DH)\b/i.test(x.pos || '');
   let addNew = false, view = 'sheet', BIO = null, tsort = null; const bioOf = (T, x) => { const t = BIO && BIO.teams[T.team]; return (t && t[x.name]) || null; }; const small = window.matchMedia('(max-width: 760px)');
