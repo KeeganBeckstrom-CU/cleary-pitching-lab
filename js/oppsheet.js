@@ -6,15 +6,14 @@
   const D3 = (v) => (v == null || isNaN(v) ? '—' : v.toFixed(3)), P0 = (v) => (v == null ? '—' : Math.round(v) + '%'), I = (v) => (v == null ? '—' : v);
   // One line of numbers a hitter, in groups, each number under its own name; nothing stacked (Keegan, Dec 30, 2026). [key, name, what it holds]
   const cnt = (n, p) => (n == null ? '—' : n + (p == null ? '' : ' (' + Math.round(p) + '%)')), THIN = 20;
-  // a split or swing number, then how much of him it is built on: his at-bats against that hand, or the plate appearances with every pitch marked
-  const of = (v, n, d) => (v === '—' || !d ? v : v + ' <em>(' + Math.round(100 * n / d) + '%)</em>'), hv = (o, a) => of(vs(a), a ? a[1] : 0, Math.max(o.ab || 0, o.l && o.r ? o.l[1] + o.r[1] : 0)), sw = (o, s, v) => of(P0(v), s.n ? s.n.tr : 0, o.pa);
-  const vs = (a) => (a && a[1] ? D3(a[0] / a[1]) + (a[1] < THIN ? '*' : '') : '—');
+  // a split with his at-bats against that hand, or a swing number with the share of his plate appearances that have every pitch marked
+  const of = (v, n, d) => (v === '—' || !d ? v : v + ' <em>(' + Math.round(100 * n / d) + '%)</em>'), hv = (o, a) => (a && a[1] ? D3(a[0] / a[1]) + ' <em>(' + a[1] + ')</em>' : '—'), sw = (o, s, v) => of(P0(v), s.n ? s.n.tr : 0, o.pa);
   const GROUPS = [
     [['woba', 'wOBA', (o) => D3(o.woba)], ['avg', 'AVG', (o) => D3(o.avg)], ['slg', 'SLG', (o) => D3(o.slg)], ['iso', 'ISO', (o) => D3(o.slg == null ? null : o.slg - o.avg)]],
     [['d2', '2B', (o) => I(o.d2)], ['hr', 'HR', (o) => I(o.hr)], ['rbi', 'RBI', (o) => I(o.rbi)]],
     [['bbn', 'BB', (o) => cnt(o.bbn, o.bb)], ['so', 'SO', (o) => cnt(o.so, o.k)]],
     [['fp', '1st P', (o, s) => sw(o, s, s.fp), 'of PA'], ['miss', 'S/M', (o, s) => sw(o, s, s.miss), 'of PA']],
-    [['l', 'vs LHP', (o) => hv(o, o.l), 'of AB'], ['r', 'vs RHP', (o) => hv(o, o.r), 'of AB']],
+    [['l', 'vs LHP', (o) => hv(o, o.l), 'AB'], ['r', 'vs RHP', (o) => hv(o, o.r), 'AB']],
     [['sb', 'SB', (o) => (o.sb == null ? '—' : o.sb + '/' + (o.sb + o.cs))]]
   ], ALL = [].concat(...GROUPS);
   const val = (r, k) => { const o = r.o; if (k === 'name') return r.x.name; if (k === 'fp' || k === 'miss') return r.s[k]; if (k === 'l' || k === 'r') return o[k] && o[k][1] ? o[k][0] / o[k][1] : null; if (k === 'iso') return o.slg == null ? null : o.slg - o.avg; return o[k]; };
@@ -75,7 +74,7 @@
     const grp = (t, L) => (L.length ? '<tr class="gp"><td colspan="10" class="sc">' + t + '</td></tr>' + L.map((q) => vr(q, q.p)).join('') : ''), us = V.length ? '<h5>Against Cleary in 2026: ' + s.h + '-for-' + s.ab + [[s.hr, 'HR'], [s.bb, 'BB'], [s.k, 'SO']].filter((q) => q[0]).map((q) => ', ' + q[0] + ' ' + q[1]).join('') + '</h5><div class="osr-tw fit"><table class="bk-t vs"><thead><tr><th class="sc">Pitcher</th>' + ['PA', 'AB', 'H', '2B', '3B', 'HR', 'BB', 'HBP', 'SO'].map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + grp('Pitching for us in 2027', V.filter((q) => q.back)) + grp('Not pitching for us in 2027', V.filter((q) => !q.back)) + (V.length > 1 ? vr(s, 'All pitchers', 1) : '') + '</tbody></table></div>' : '<h5>Against Cleary in 2026</h5><p class="osc-note">He did not bat against us last year.</p>';
     return '<article class="bk"><header>' + (b.photo ? '<img class="bk-ph" src="' + esc(b.photo) + '" alt="' + esc(x.name) + '" width="120" height="150" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="if(this.naturalWidth===240&&this.naturalHeight===500)this.remove()" onerror="this.remove()">' : '') + (r.num !== '' ? '<span class="bk-n">' + esc(r.num) + '</span>' : '') + '<div><h4>' + esc(x.name) + '</h4><p>' + esc([x.pos, team].filter(Boolean).join(', ')) + '</p>' + '</div></header><dl>' + facts.map((q) => '<div><dt>' + q[0] + '</dt><dd>' + esc(q[1]) + '</dd></div>').join('') + '</dl>' + car + (under ? '<div class="bk-two"><div>' + us + '</div><div class="bk-hits"><h5>How he hits</h5>' + under.replace('<h4>' + esc(x.name) + '</h4>', '') + '</div></div>' : us) + '</article>';
   }
-  const KEY = '1st P: how often he swings at the first pitch. SB: steals / tries. vs LHP, vs RHP: average against lefties and righties. S/M: share of his swings that miss. ISO: SLG minus AVG. BB and SO: total, then share of his plate appearances. (of PA): share of his plate appearances with every pitch marked. (of AB): share of his at-bats against that hand. * Fewer than ' + THIN + ' at-bats.';
+  const KEY = '1st P: how often he swings at the first pitch. SB: steals / tries. vs LHP, vs RHP: average against lefties and righties. S/M: share of his swings that miss. ISO: SLG minus AVG. BB and SO: total, then share of his plate appearances. (of PA): share of his plate appearances with every pitch marked. (AB): his at-bats against that hand.';
   const lists = '<datalist id="osr-paths"><option value="Flat"><option value="Flat-ish"><option value="Diagonal"><option value="Diagonal Uphill"><option value="Uphill"><option value="Flat-ish Big Swing"></datalist>';
   function print(rows, head, sub, tbl) {
     document.querySelectorAll('.osr-print, .osr-page').forEach((n) => n.remove());
