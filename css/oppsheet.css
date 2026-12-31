@@ -73,3 +73,8 @@
 @media (max-width: 520px) { .bk-ph { width: 92px; height: 115px; } }
 @media screen and (max-width: 1440px) { .osr td, .hm .osr td:first-child { padding-left: 4px; padding-right: 4px; } .osr td.osr-who { min-width: 222px; } .osr .osr-l { font-size: 12.5px; } .osr .osr-v span { font-size: 15px; } .osr-swing { grid-template-columns: minmax(0, 1fr) 72px; } }
 @media screen and (max-width: 1240px) { .osr .osr-l em { display: none; } .osr td, .hm .osr td:first-child { padding-left: 3px; padding-right: 3px; } .osr td.osr-who { min-width: 190px; } .osr .osr-v span { font-size: 14px; } }
+.bk-two { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 32px; align-items: start; } .bk-two > div { min-width: 0; }
+.bk-hits .osc-card { grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: 10px 22px; } .bk-hits .hm-insights { margin-top: 0; } .bk-hits dl.osc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+@media (max-width: 1240px) { .bk-two { gap: 0 22px; } .bk-hits .osc-card { grid-template-columns: minmax(0, 1fr); } .bk-hits .osc-pic { max-width: 300px; } .bk-hits dl.osc-stats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .bk-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .bk-hits .osc-card { grid-template-columns: 1fr; } .bk-hits dl.osc-stats { grid-template-columns: 1fr 1fr; } }
