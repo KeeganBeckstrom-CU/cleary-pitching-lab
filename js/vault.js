@@ -34,9 +34,9 @@
     if (who !== 'coach') state.bundle = JSON.parse(await open_('p-' + who.slice(2)));
     return state;
   }
-  async function open_(name) {
-    const r = await raw(BASE + 'enc/' + state.b + '/' + name.replace(/\//g, '.') + '.bin'); if (!r.ok) throw new Error('missing');
-    const plain = new Response(await decrypt(state.k, new Uint8Array(await r.arrayBuffer())));
+  async function open_(name, s) {
+    s = s || state; const r = await raw(BASE + 'enc/' + s.b + '/' + name.replace(/\//g, '.') + '.bin'); if (!r.ok) throw new Error('missing');
+    const plain = new Response(await decrypt(s.k, new Uint8Array(await r.arrayBuffer())));
     return new Response(plain.body.pipeThrough(new DecompressionStream('gzip'))).text();
   }
   // resolves to the state, or throws: 'signin', 'nokey', 'offline'
@@ -57,6 +57,14 @@
     opening.catch(() => {}).finally(() => { opening = null; });
     return opening;
   }
+  // a page left open while the Lab is published still points at the old files, which are gone: open the new ones instead of failing
+  async function read(name) {
+    const s = await unlock();
+    try { return await open_(name, s); } catch (e) {
+      if (e.message !== 'missing') throw e; const m = await manifest(); if (m.b === s.b) throw e;
+      if (state === s) state = null; return open_(name, await unlock());
+    }
+  }
   // data files: hand back the unlocked copy; anything else goes through untouched
   window.fetch = function (input, init) {
     let u; try { u = new URL(typeof input === 'string' ? input : input.url || String(input), document.baseURI); } catch (e) { return raw(input, init); }
@@ -64,12 +72,12 @@
     const name = u.pathname.slice((BASE + 'data/').length);
     return unlock().then(async (s) => {
       if (s.bundle) return name in s.bundle ? new Response(JSON.stringify(s.bundle[name]), { status: 200 }) : new Response('', { status: 404 });
-      return new Response(await open_(name), { status: 200 });
+      return new Response(await read(name), { status: 200 });
     }).catch((e) => new Response('', { status: /signin|nokey/.test(e.message) ? 403 : 404 }));
   };
   window.LabVault = {
     unlock, sb,
-    page: (n) => unlock().then(() => open_('page.' + n)),
+    page: (n) => read('page.' + n),
     async signIn(email, password) { const c = await sb(); const { error } = await c.auth.signInWithPassword({ email, password }); if (error) throw error; },
     async signOut() { try { sessionStorage.removeItem(SAVED); } catch (e) { /* storage blocked */ } state = null; const c = await sb(); await c.auth.signOut(); },
     forget() { try { sessionStorage.removeItem(SAVED); } catch (e) { /* storage blocked */ } state = null; }
