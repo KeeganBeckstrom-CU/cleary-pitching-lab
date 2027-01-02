@@ -29,9 +29,15 @@
     const kek = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(0), info: enc.encode('cleary-lab') }, hk, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
     return new Uint8Array(await decrypt(kek, b64(w.k)));
   }
-  async function finish(m, who, bytes) {
+  // a reader's name on this public site is a code made from his own key, so neither the file list nor the key list says who he is (same sum in tools/publish.py)
+  async function code(row) {
+    if (row.id === 'coach') return 'coach';
+    const un = (s) => b64(s.replace(/-/g, '+').replace(/_/g, '/') + '='), pub = new Uint8Array([4, ...un(row.key.x), ...un(row.key.y)]);
+    return [...new Uint8Array(await crypto.subtle.digest('SHA-256', pub))].slice(0, 8).map((n) => n.toString(16).padStart(2, '0')).join('');
+  }
+  async function finish(m, who, bytes, file) {
     state = { b: m.b, who, k: await aes(bytes), bundle: null };
-    if (who !== 'coach') state.bundle = JSON.parse(await open_('p-' + who.slice(2)));
+    if (who !== 'coach') state.bundle = JSON.parse(await open_('p-' + file));
     return state;
   }
   async function open_(name, s) {
@@ -49,8 +55,10 @@
       const c = await sb(); if (!c) throw new Error('signin');
       const { data: { session } } = await c.auth.getSession(); if (!session) throw new Error('signin');
       const { data, error } = await c.from('lab_keys').select('id,key'); if (error) throw new Error(/fetch/i.test(error.message || '') ? 'offline' : 'nokey');
-      const row = (data || []).find((r) => r.id === 'coach' && m.w.coach) || (data || []).find((r) => m.w[r.id]); if (!row) throw new Error('nokey');
-      const bytes = await unwrap(row.key, m.w[row.id]), s = await finish(m, row.id, bytes);
+      const mine = (data || []).filter((r) => r.id === 'coach').concat((data || []).filter((r) => r.id !== 'coach')); let row = null, file = '';
+      for (const r of mine) { const f = await code(r); if (m.w[f]) { row = r; file = f; break; } }
+      if (!row) throw new Error('nokey');
+      const bytes = await unwrap(row.key, m.w[file]), s = await finish(m, row.id, bytes, file);
       if (row.id === 'coach') { try { sessionStorage.setItem(SAVED, JSON.stringify({ b: m.b, who: row.id, k: to64(bytes) })); } catch (e) { /* storage blocked */ } }
       return s;
     })();
@@ -79,6 +87,8 @@
     unlock, sb,
     page: (n) => read('page.' + n),
     async signIn(email, password) { const c = await sb(); const { error } = await c.auth.signInWithPassword({ email, password }); if (error) throw error; },
+    // emails a link that opens the PDP app's "Set a new password" page (one sign-in for both)
+    async forgot(email) { const c = await sb(); const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/Cleary-PDP-s/' }); if (error) throw error; },
     async signOut() { try { sessionStorage.removeItem(SAVED); } catch (e) { /* storage blocked */ } state = null; const c = await sb(); await c.auth.signOut(); },
     forget() { try { sessionStorage.removeItem(SAVED); } catch (e) { /* storage blocked */ } state = null; }
   };

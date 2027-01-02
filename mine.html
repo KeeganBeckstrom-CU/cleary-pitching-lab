@@ -14,7 +14,7 @@ main{width:min(400px,100%);padding:30px 26px;border:1px solid rgba(46,230,255,.3
 img{display:block;width:92px;margin:0 auto 14px}h1{margin:0 0 4px;font-size:25px;line-height:1.2;text-align:center}p{margin:0 0 18px;color:#a5b8d6;text-align:center}
 label{display:block;margin:0 0 14px;font-weight:600;font-size:14.5px}input{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 14px;border-radius:10px;border:1px solid rgba(122,190,255,.4);background:#020817;color:#fff;font:inherit}
 button,a.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:10px;background:#b30838;color:#fff;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}button:disabled{opacity:.6}
-.q{margin-top:10px;background:none;border:1px solid rgba(122,190,255,.4)}#err{min-height:24px;margin:12px 0 0;color:#ffb3c1}[hidden]{display:none!important}:focus-visible{outline:2px solid #2ee6ff;outline-offset:2px}
+.q{margin-top:10px;background:none;border:1px solid rgba(122,190,255,.4)}.t{margin-top:6px;min-height:44px;background:none;color:#a5b8d6;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}#err,#ok{margin:8px 0 0;color:#ffb3c1}#ok{color:#9fe8c0}#err:empty,#ok:empty{display:none}[hidden]{display:none!important}:focus-visible{outline:2px solid #2ee6ff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -23,10 +23,10 @@ button,a.b{display:flex;align-items:center;justify-content:center;width:100%;min
   <div id="wait"><h1>Opening the Lab</h1><p style="margin:0">One second.</p></div>
   <form id="in" hidden><h1>Cleary Lab</h1><p>Use your Cleary PDP app sign-in. Coaches see everyone. Players see their own numbers and our opponents.</p>
     <label>Email<input type="email" id="em" autocomplete="username" required></label><label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
-    <button id="go">Sign in</button><p id="err" role="alert"></p></form>
+    <button id="go">Sign in</button><button type="button" class="t" id="fg">Forgot password?</button><p id="err" role="alert"></p><p id="ok" role="status"></p></form>
   <div id="no" hidden><h1 id="noT"></h1><p id="noP"></p><a class="b" id="noA" href="/Cleary-PDP-s/">Open the PDP app</a><button type="button" class="q" id="out">Sign in as someone else</button></div>
 </main>
-<script src="js/vault.js?v=20261231184938"></script>
+<script src="js/vault.js?v=20270102025247"></script>
 <script>
 (function () {
   const PAGE = 'mine', $ = (i) => document.getElementById(i), show = (k) => ['wait', 'in', 'no'].forEach((x) => { $(x).hidden = x !== k; });
@@ -37,7 +37,7 @@ button,a.b{display:flex;align-items:center;justify-content:center;width:100%;min
       const s = await LabVault.unlock();
       if (s.who !== 'coach' && PAGE !== 'mine') { location.replace('mine.html'); return; }      // a player goes to his own page
       if (s.who === 'coach' && PAGE === 'mine') { location.replace('index.html'); return; }
-      const html = PAGE === 'mine' ? s.bundle['page.mine'].replace('<head>', '<head><script src="js/vault.js?v=20261231184938"><\/script>') : await LabVault.page(PAGE);
+      const html = PAGE === 'mine' ? s.bundle['page.mine'].replace('<head>', '<head><script src="js/vault.js?v=20270102025247"><\/script>') : await LabVault.page(PAGE);
       document.open(); document.write(html); document.close();
     } catch (e) {
       if (e.message === 'signin') { show('in'); return; }
@@ -49,10 +49,19 @@ button,a.b{display:flex;align-items:center;justify-content:center;width:100%;min
     }
   }
   $('in').addEventListener('submit', async (ev) => {
-    ev.preventDefault(); $('go').disabled = true; $('err').textContent = '';
+    ev.preventDefault(); $('go').disabled = true; $('err').textContent = $('ok').textContent = '';
     try { await LabVault.signIn($('em').value.trim(), $('pw').value); await run(); }
-    catch (e) { if ($('err')) $('err').textContent = /invalid/i.test(e.message || '') ? 'That email and password do not match.' : 'Could not sign in. Check your connection and try again.'; }
+    catch (e) { if ($('err')) $('err').textContent = /invalid/i.test(e.message || '') ? 'That email and password do not match. Try again, or tap Forgot password.' : 'Could not sign in. Check your connection and try again.'; }
     if ($('go')) $('go').disabled = false;      // the Lab has replaced this page by now if it worked
+  });
+  // same account as the PDP app, so the emailed link opens that app's "Set a new password" page
+  $('fg').addEventListener('click', async () => {
+    const em = $('em').value.trim(); $('err').textContent = $('ok').textContent = '';
+    if (!em || !$('em').checkValidity()) { $('err').textContent = 'Type your email above first, then tap Forgot password.'; $('em').focus(); return; }
+    $('fg').disabled = true;
+    try { await LabVault.forgot(em); $('ok').textContent = 'If that email has an account, a reset link is on its way. It opens the PDP app, where you pick a new password. Then come back here and sign in.'; }
+    catch (e) { $('err').textContent = e.status === 429 || /rate|seconds/i.test(e.message || '') ? 'Too many tries. Wait a few minutes, then try again.' : 'Could not send the link. Check your connection and try again.'; }
+    $('fg').disabled = false;
   });
   $('out').addEventListener('click', async () => { await LabVault.signOut(); show('in'); });
   run();
