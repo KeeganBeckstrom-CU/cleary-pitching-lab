@@ -22,19 +22,36 @@
   async function loadEdits() {
     try { ED = JSON.parse(localStorage.getItem(LOCAL) || '{}'); } catch (e) { ED = {}; }
     try { if (!window.LabVault) return; const c = await LabVault.sb(); if (!c) return; const { data, error } = await c.from('team_data').select('data').eq('id', ROW).maybeSingle(); if (!error && data && data.data) ED = data.data; } catch (e) { /* offline: keep this device's copy */ }
+    if (canEdit) { waiting().forEach((c) => put(ED, c.t, c.n, c.p)); flush(); }      // what this device has not sent yet goes back on top, then out
   }
   // only the fields that changed are written, onto the newest copy, so two coaches working on one opponent do not wipe out each other
   const FIELDS = ['gone', 'b', 't', 'num', 'path', 'type', 'note', 'spot', 'skip', 'add', 'pos', 'pnote'];
   function put(all, tm, name, patch) { const t = all[tm] = Object.assign({}, all[tm]), k = kn(name), v = Object.assign({ n: name }, t[k]); Object.keys(patch).forEach((f) => { if (patch[f]) v[f] = patch[f]; else delete v[f]; }); if (FIELDS.some((f) => v[f])) t[k] = v; else delete t[k]; }
-  let line_ = Promise.resolve(), left = 0;
-  function saveEdits(tm, name, patch) { left++; edMsg = 'Saving…'; say(); line_ = line_.then(() => push(tm, name, patch)).then((ok) => { left--; if (left && ok) return; edMsg = ok ? 'Saved for every coach.' : 'Saved on this device only. It could not reach the team database.'; say(); }); }
-  const say = () => host.querySelectorAll('.o27-msg').forEach((m) => { m.textContent = edMsg; });
-  async function push(tm, name, patch) {
+  // Changes wait in a list on this device until the database has them: [{ id, t: team, n: player, p: what changed }]. Sent again when the signal is back, when the page is looked at, and every 30 seconds.
+  const WAIT = 'clearyLab.oppUnsent'; let mem = [], busy = false, again = 0;
+  const waiting = () => { try { return JSON.parse(localStorage.getItem(WAIT) || '[]'); } catch (e) { return mem; } };
+  const keep = (l) => { mem = l; try { if (l.length) localStorage.setItem(WAIT, JSON.stringify(l)); else localStorage.removeItem(WAIT); } catch (e) { /* storage blocked: kept until the page closes */ } };
+  const waitTxt = () => { const n = canEdit && !busy ? waiting().length : 0; return n ? n + (n === 1 ? ' change is' : ' changes are') + ' waiting to send. Saved on this device until the signal is back.' : ''; };
+  function saveEdits(tm, name, patch) {
     try { localStorage.setItem(LOCAL, JSON.stringify(ED)); } catch (e) { /* storage blocked */ }
+    const l = waiting(), i = l.findIndex((c) => c.t === tm && kn(c.n) === kn(name)), old = i < 0 ? null : l.splice(i, 1)[0];
+    l.push({ id: Date.now() + '-' + Math.random(), t: tm, n: name, p: Object.assign({}, old && old.p, patch) }); keep(l); edMsg = 'Saving…'; say(); flush();
+  }
+  function flush() {
+    const l = waiting(); if (busy || !l.length) return; busy = true; clearTimeout(again);
+    push(l).then((ok) => {
+      busy = false; if (ok) keep(waiting().filter((c) => !l.some((x) => x.id === c.id)));
+      if (ok && waiting().length) { flush(); return; }      // typed while that one was sending
+      edMsg = ok ? 'Saved for every coach.' : 'Saved on this device, not sent yet.'; say(); if (!ok) again = setTimeout(flush, 30000);
+    });
+  }
+  if (canEdit) { window.addEventListener('online', flush); document.addEventListener('visibilitychange', () => { if (!document.hidden) flush(); }); }
+  const say = () => { host.querySelectorAll('.o27-msg').forEach((m) => { m.textContent = edMsg; }); const w = host.querySelector('.o27-wait'); if (w) w.textContent = waitTxt(); };
+  async function push(l) {
     try {
       if (!window.LabVault) return false; const c = await LabVault.sb(); if (!c) return false;
       const r = await c.from('team_data').select('data').eq('id', ROW).maybeSingle(); if (r.error) return false;
-      const now = (r.data && r.data.data) || {}; put(now, tm, name, patch);
+      const now = (r.data && r.data.data) || {}; l.forEach((x) => put(now, x.t, x.n, x.p));
       const { error } = await c.from('team_data').upsert({ id: ROW, data: now, updated_at: new Date().toISOString() }); return !error;
     } catch (e) { return false; }
   }
@@ -159,7 +176,7 @@
   }
   function draw() {
     const T = D.teams.find((x) => x.team === team);
-    host.innerHTML = '<label class="o27-pick"><span>Opponent</span><select><option value="">All opponents</option>' + D.teams.map((x) => '<option' + (x === T ? ' selected' : '') + ' value="' + esc(x.team) + '">' + esc(x.dates + ': ' + x.team) + '</option>').join('') + '</select></label>' + (T ? detail(live(T)) : overview());
+    host.innerHTML = '<label class="o27-pick"><span>Opponent</span><select><option value="">All opponents</option>' + D.teams.map((x) => '<option' + (x === T ? ' selected' : '') + ' value="' + esc(x.team) + '">' + esc(x.dates + ': ' + x.team) + '</option>').join('') + '</select></label><p class="o27-wait" role="status">' + waitTxt() + '</p>' + (T ? detail(live(T)) : overview());
   }
   function pick(t) { team = t; sort = null; all = false; open = null; edit = false; addNew = false; edMsg = ''; try { sessionStorage.setItem(KEY, t || ''); } catch (e) { /* storage blocked */ } draw(); }
   host.addEventListener('change', (e) => {

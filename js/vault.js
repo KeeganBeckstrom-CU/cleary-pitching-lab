@@ -89,7 +89,7 @@
     async signIn(email, password) { const c = await sb(); const { error } = await c.auth.signInWithPassword({ email, password }); if (error) throw error; },
     // emails a link that opens the PDP app's "Set a new password" page (one sign-in for both)
     async forgot(email) { const c = await sb(); const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/Cleary-PDP-s/' }); if (error) throw error; },
-    async signOut() { try { sessionStorage.removeItem(SAVED); } catch (e) { /* storage blocked */ } state = null; const c = await sb(); await c.auth.signOut(); },
+    async signOut() { try { sessionStorage.removeItem(SAVED); } catch (e) { /* storage blocked */ } state = null; const c = await sb(); await c.auth.signOut({ scope: 'local' }); },      // this browser only: the plain call ends his sign-in to every Cleary app on every device
     forget() { try { sessionStorage.removeItem(SAVED); } catch (e) { /* storage blocked */ } state = null; }
   };
 })();
